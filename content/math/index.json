@@ -1,0 +1,14 @@
+[
+  {
+    "id": "math-01",
+    "order": 1,
+    "title": "לוח הכפל: 2, 5, 10",
+    "topics": [
+      "multiplication",
+      "times-table-2",
+      "times-table-5",
+      "times-table-10"
+    ],
+    "difficulty": 1
+  }
+]

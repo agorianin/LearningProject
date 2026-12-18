@@ -1,0 +1,7 @@
+[
+  { "id": "math", "name": "חשבון", "planet": "כוכב המספרים", "ore": "יהלומים" },
+  { "id": "hebrew", "name": "עברית", "planet": "כוכב המילים", "ore": "זהב" },
+  { "id": "english", "name": "אנגלית", "planet": "כוכב ABC", "ore": "אמרלדים" },
+  { "id": "programming", "name": "תכנות", "planet": "כוכב הרובוטים", "ore": "גבישי אנרגיה" },
+  { "id": "science", "name": "מדעים", "planet": "כוכב המעבדה", "ore": "גבישי קרח" }
+]

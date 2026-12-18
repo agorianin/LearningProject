@@ -1,0 +1,279 @@
+{
+  "id": "english-01",
+  "subject": "english",
+  "world": 1,
+  "order": 1,
+  "title": "האותיות A עד E",
+  "topics": ["alphabet", "letters-a-e", "keyboard"],
+  "difficulty": 1,
+  "goal": "להכיר את חמש האותיות הראשונות באנגלית ולמצוא אותן במקלדת",
+  "cards": [
+    {
+      "title": "מחליפים שפה במקלדת",
+      "text": "כדי להקליד באנגלית לוחצים ביחד על `Alt` ועל `Shift`. לחיצה נוספת מחזירה לעברית. אנגלית כותבים משמאל לימין.",
+      "example": "`A B C D E`"
+    },
+    {
+      "title": "כל אות באה בשני גדלים",
+      "text": "לכל אות באנגלית יש צורה **גדולה** וצורה **קטנה**. השם של האות נשאר אותו דבר. כדי להקליד אות גדולה מחזיקים את `Shift` ולוחצים על האות.",
+      "example": "`A` היא אות גדולה, `a` היא אות קטנה"
+    },
+    {
+      "title": "האותיות A ו-B",
+      "text": "לחץ על אות כדי לשמוע אותה.",
+      "figure": {
+        "kind": "letters",
+        "items": [
+          { "big": "A", "small": "a", "word": "apple", "emoji": "🍎", "he": "תפוח" },
+          { "big": "B", "small": "b", "word": "ball", "emoji": "⚽", "he": "כדור" }
+        ]
+      }
+    },
+    {
+      "title": "האותיות C ו-D",
+      "text": "שים לב: באות הקטנה `b` הבטן פונה ימינה, ובאות הקטנה `d` הבטן פונה שמאלה.",
+      "figure": {
+        "kind": "letters",
+        "items": [
+          { "big": "C", "small": "c", "word": "cat", "emoji": "🐱", "he": "חתול" },
+          { "big": "D", "small": "d", "word": "dog", "emoji": "🐶", "he": "כלב" }
+        ]
+      }
+    },
+    {
+      "title": "האות E",
+      "text": "האות הקטנה `e` היא האות הנפוצה ביותר באנגלית.",
+      "figure": {
+        "kind": "letters",
+        "items": [{ "big": "E", "small": "e", "word": "egg", "emoji": "🥚", "he": "ביצה" }]
+      }
+    }
+  ],
+  "guided": [
+    {
+      "type": "text",
+      "prompt": "מצא במקלדת והקלד את האות: `A`",
+      "lang": "en",
+      "accept": ["a"],
+      "spelling": "strict",
+      "hint": "היא נמצאת בצד שמאל של המקלדת.",
+      "explain": "זאת האות הראשונה באנגלית."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `B`",
+      "lang": "en",
+      "accept": ["b"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "יש לה קו ארוך ובטן שפונה ימינה. מקלידים אותה בלי `Shift`.",
+      "explain": "`B` היא אות גדולה, `b` היא אות קטנה."
+    },
+    {
+      "type": "text",
+      "prompt": "באיזו אות מתחילה המילה `cat`?",
+      "figure": { "kind": "emoji", "value": "🐱" },
+      "lang": "en",
+      "accept": ["c"],
+      "spelling": "strict",
+      "hint": "אנגלית קוראים משמאל לימין. הסתכל על האות השמאלית ביותר.",
+      "explain": "`cat` מתחילה באות `c`."
+    }
+  ],
+  "practice": [
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `D`",
+      "lang": "en",
+      "accept": ["d"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה האמצעית, שתי אותיות אחרי `A`.",
+      "explain": "זאת האות `D`, כמו במילה `dog`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `e`",
+      "lang": "en",
+      "accept": ["e"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה העליונה של האותיות.",
+      "explain": "זאת האות `E`, כמו במילה `egg`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "B. As in ball.",
+      "accept": ["b"],
+      "hint": "במילה לדוגמה יש כדור ⚽",
+      "explain": "זאת האות `B`, כמו במילה `ball`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "A. As in apple.",
+      "accept": ["a"],
+      "hint": "במילה לדוגמה יש תפוח 🍎",
+      "explain": "זאת האות `A`, כמו במילה `apple`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "D. As in dog.",
+      "accept": ["d"],
+      "hint": "במילה לדוגמה יש כלב 🐶",
+      "explain": "זאת האות `D`, כמו במילה `dog`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הגדולה של `a`",
+      "lang": "en",
+      "accept": ["A"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו אוהל. מחזיקים `Shift` ולוחצים על האות.",
+      "explain": "`a` היא אות קטנה, `A` היא אות גדולה."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `D`",
+      "lang": "en",
+      "accept": ["d"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "יש לה קו ארוך ובטן שפונה שמאלה. מקלידים אותה בלי `Shift`.",
+      "explain": "`D` היא אות גדולה, `d` היא אות קטנה."
+    },
+    {
+      "type": "fill",
+      "prompt": "איזו אות חסרה?",
+      "sentence": "A B ___ D E",
+      "lang": "en",
+      "accept": ["c"],
+      "spelling": "strict",
+      "hint": "חתול באנגלית מתחיל באות הזאת 🐱",
+      "explain": "הסדר הוא `A B C D E`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה אחרי `D`?",
+      "lang": "en",
+      "accept": ["e"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `A B C D E`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה אחרי `A`?",
+      "lang": "en",
+      "accept": ["b"],
+      "spelling": "strict",
+      "hint": "כדור באנגלית מתחיל באות הזאת ⚽",
+      "explain": "הסדר הוא `A B C D E`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🍎" },
+      "sentence": "___pple",
+      "lang": "en",
+      "accept": ["a"],
+      "spelling": "strict",
+      "hint": "זאת האות הראשונה באנגלית.",
+      "explain": "תפוח באנגלית: `apple`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🐶" },
+      "sentence": "___og",
+      "lang": "en",
+      "accept": ["d"],
+      "spelling": "strict",
+      "hint": "באות הקטנה הבטן פונה שמאלה.",
+      "explain": "כלב באנגלית: `dog`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🥚" },
+      "sentence": "___gg",
+      "lang": "en",
+      "accept": ["e"],
+      "spelling": "strict",
+      "hint": "זאת האות החמישית באנגלית.",
+      "explain": "ביצה באנגלית: `egg`."
+    },
+    {
+      "type": "fill",
+      "prompt": "איזו אות קטנה חסרה?",
+      "sentence": "a b c ___ e",
+      "lang": "en",
+      "accept": ["d"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "כל האותיות בשורה קטנות. הבטן פונה שמאלה.",
+      "explain": "הסדר הוא `a b c d e`."
+    }
+  ],
+  "exam": [
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "sentence": "a ___ c d e",
+      "lang": "en",
+      "accept": ["b"],
+      "spelling": "strict",
+      "hint": "היא באה אחרי `a`.",
+      "explain": "הסדר הוא `a b c d e`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "C. As in cat.",
+      "accept": ["c"],
+      "hint": "במילה לדוגמה יש חתול 🐱",
+      "explain": "זאת האות `C`, כמו במילה `cat`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הגדולה של `e`",
+      "lang": "en",
+      "accept": ["E"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "מחזיקים `Shift` ולוחצים על האות.",
+      "explain": "`e` היא אות קטנה, `E` היא אות גדולה."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "⚽" },
+      "sentence": "___all",
+      "lang": "en",
+      "accept": ["b"],
+      "spelling": "strict",
+      "hint": "באות הקטנה הבטן פונה ימינה.",
+      "explain": "כדור באנגלית: `ball`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה לפני `B`?",
+      "lang": "en",
+      "accept": ["a"],
+      "spelling": "strict",
+      "hint": "זאת האות הראשונה.",
+      "explain": "הסדר הוא `A B C D E`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `C`",
+      "lang": "en",
+      "accept": ["c"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית אותו דבר, רק קטנה יותר. מקלידים אותה בלי `Shift`.",
+      "explain": "`C` היא אות גדולה, `c` היא אות קטנה."
+    }
+  ]
+}

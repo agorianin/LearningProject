@@ -1,0 +1,14 @@
+[
+  {
+    "id": "science-01",
+    "order": 1,
+    "title": "חי, צומח ודומם",
+    "topics": [
+      "living-things",
+      "plants",
+      "non-living",
+      "classification"
+    ],
+    "difficulty": 1
+  }
+]

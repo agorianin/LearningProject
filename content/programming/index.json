@@ -1,0 +1,13 @@
+[
+  {
+    "id": "programming-01",
+    "order": 1,
+    "title": "רצף פקודות",
+    "topics": [
+      "commands",
+      "sequence",
+      "robot-moves"
+    ],
+    "difficulty": 1
+  }
+]

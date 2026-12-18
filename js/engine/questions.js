@@ -1,0 +1,68 @@
+// Turns question templates from lesson files into concrete questions, and checks answers.
+import { evaluate } from './expr.js';
+import { checkNumber, checkText } from './answers.js';
+import { checkRobot, solve } from './robot.js';
+
+export const randomInt = (min, max, rng = Math.random) => min + Math.floor(rng() * (max - min + 1));
+
+export function shuffle(items, rng = Math.random) {
+  const a = [...items];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = randomInt(0, i, rng);
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function pickVars(question, rng) {
+  for (let attempt = 0; attempt < 500; attempt++) {
+    const vars = {};
+    for (const v of question.vars ?? []) {
+      vars[v.name] = v.values ? v.values[randomInt(0, v.values.length - 1, rng)] : randomInt(v.min, v.max, rng);
+    }
+    for (const d of question.derived ?? []) vars[d.name] = evaluate(d.expr, vars);
+    if ((question.where ?? []).every((w) => evaluate(w, vars))) return vars;
+  }
+  throw new Error(`No numbers satisfy the rules of "${question.prompt}"`);
+}
+
+function fillIn(value, vars) {
+  if (typeof value === 'string') {
+    return value.replace(/\{(\w+)\}/g, (whole, name) => (Object.hasOwn(vars, name) ? String(vars[name]) : whole));
+  }
+  if (Array.isArray(value)) return value.map((v) => fillIn(v, vars));
+  if (value && typeof value === 'object') {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, fillIn(v, vars)]));
+  }
+  return value;
+}
+
+/** Makes a concrete question: random numbers chosen, placeholders replaced, answer computed. */
+export function instantiate(question, rng = Math.random) {
+  if (question.type !== 'math') {
+    const q = structuredClone(question);
+    if (q.type === 'choice') q.options = shuffle(q.options, rng);
+    return q;
+  }
+  const { vars: _v, derived: _d, where: _w, answer, ...rest } = question;
+  const vars = pickVars(question, rng);
+  return { ...fillIn(rest, vars), answer: evaluate(answer, vars) };
+}
+
+export function check(question, raw) {
+  switch (question.type) {
+    case 'math': return checkNumber(raw, question.answer);
+    case 'robot': return checkRobot(raw, question);
+    case 'choice': return { status: raw === question.answer ? 'correct' : 'wrong' };
+    case 'listen': return checkText(raw, { ...question, lang: 'en', spelling: 'strict' });
+    default: return checkText(raw, question);
+  }
+}
+
+/** The answer as shown to the player. Robot missions return several lines. */
+export function answerText(question) {
+  if (question.type === 'math') return String(question.answer);
+  if (question.type === 'choice') return question.answer;
+  if (question.type === 'robot') return solve(question.grid).join('\n');
+  return question.accept[0];
+}

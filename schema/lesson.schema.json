@@ -1,0 +1,231 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Lesson",
+  "description": "One lesson file. Text rules: Hebrew addressed to a boy (masculine singular). Anything written left to right (math, English, code) goes inside backticks. **Double stars** make bold text. {name} inserts a number from vars or derived (math questions only).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["id", "subject", "world", "order", "title", "topics", "difficulty", "goal", "cards", "guided", "practice", "exam"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^[a-z]+-[0-9]{2,3}$", "description": "subject-NN, the same as the file name" },
+    "subject": { "type": "string", "enum": ["math", "hebrew", "english", "programming", "science"] },
+    "world": { "type": "integer", "minimum": 1, "description": "5 lessons per world: lessons 1-5 are world 1, 6-10 are world 2" },
+    "order": { "type": "integer", "minimum": 1 },
+    "title": { "type": "string", "minLength": 2, "maxLength": 40 },
+    "topics": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "description": "English slugs, used to avoid repeating topics" },
+    "difficulty": { "type": "integer", "enum": [1, 2, 3, 4, 5] },
+    "goal": { "type": "string", "minLength": 10, "maxLength": 140, "description": "Completes the sentence: in this lesson you will learn..." },
+    "cards": { "type": "array", "minItems": 3, "maxItems": 5, "items": { "$ref": "#/$defs/card" } },
+    "guided": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/$defs/question" } },
+    "practice": { "type": "array", "minItems": 14, "maxItems": 14, "items": { "$ref": "#/$defs/question" }, "description": "Ordered from easy to hard" },
+    "exam": { "type": "array", "minItems": 6, "maxItems": 6, "items": { "$ref": "#/$defs/question" }, "description": "Never shown in practice" }
+  },
+  "$defs": {
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "text"],
+      "properties": {
+        "title": { "type": "string", "maxLength": 45 },
+        "text": { "type": "string", "maxLength": 260 },
+        "example": { "type": "string", "maxLength": 160 },
+        "figure": { "$ref": "#/$defs/figure" }
+      }
+    },
+    "figure": {
+      "anyOf": [
+        { "$ref": "#/$defs/emojiFigure" },
+        { "$ref": "#/$defs/lettersFigure" },
+        { "$ref": "#/$defs/programFigure" },
+        { "$ref": "#/$defs/sumFigure" }
+      ]
+    },
+    "emojiFigure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "value"],
+      "properties": { "kind": { "const": "emoji" }, "value": { "type": "string", "maxLength": 12 } }
+    },
+    "lettersFigure": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "items"],
+      "properties": {
+        "kind": { "const": "letters" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["big", "small", "word", "emoji", "he"],
+            "properties": {
+              "big": { "type": "string" },
+              "small": { "type": "string" },
+              "word": { "type": "string" },
+              "emoji": { "type": "string" },
+              "he": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "programFigure": {
+      "type": "object",
+      "description": "A robot board, a program, or both. check 'reach': accept[0] is the label the robot ends on. check 'missing': accept[0] replaces the '?' line so the robot reaches D.",
+      "additionalProperties": false,
+      "required": ["kind"],
+      "properties": {
+        "kind": { "const": "program" },
+        "grid": { "$ref": "#/$defs/grid" },
+        "code": { "type": "array", "minItems": 1, "maxItems": 10, "items": { "type": "string" } },
+        "check": { "type": "string", "enum": ["reach", "missing"] }
+      }
+    },
+    "sumFigure": {
+      "type": "object",
+      "description": "Repeated addition, such as 5 + 5 + 5. times may be a {placeholder}.",
+      "additionalProperties": false,
+      "required": ["kind", "value", "times"],
+      "properties": { "kind": { "const": "sum" }, "value": { "type": "integer" }, "times": { "type": "string" } }
+    },
+    "grid": {
+      "type": "array",
+      "description": "Rows of the board. S start, D diamond, # rock, . empty. Any other character is a label.",
+      "minItems": 1,
+      "maxItems": 7,
+      "items": { "type": "string", "minLength": 1, "maxLength": 9 }
+    },
+    "question": {
+      "anyOf": [
+        { "$ref": "#/$defs/mathQuestion" },
+        { "$ref": "#/$defs/textQuestion" },
+        { "$ref": "#/$defs/fillQuestion" },
+        { "$ref": "#/$defs/listenQuestion" },
+        { "$ref": "#/$defs/robotQuestion" },
+        { "$ref": "#/$defs/choiceQuestion" }
+      ]
+    },
+    "mathQuestion": {
+      "type": "object",
+      "description": "The answer is a number computed from vars.",
+      "additionalProperties": false,
+      "required": ["type", "prompt", "answer", "hint", "explain"],
+      "properties": {
+        "type": { "const": "math" },
+        "prompt": { "type": "string", "maxLength": 200 },
+        "figure": { "$ref": "#/$defs/figure" },
+        "vars": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "description": "Either min and max, or values.",
+            "additionalProperties": false,
+            "required": ["name"],
+            "properties": {
+              "name": { "type": "string", "pattern": "^[a-z]$" },
+              "min": { "type": "integer" },
+              "max": { "type": "integer" },
+              "values": { "type": "array", "minItems": 1, "items": { "type": "integer" } }
+            }
+          }
+        },
+        "derived": {
+          "type": "array",
+          "description": "Numbers computed from earlier ones, in order.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "expr"],
+            "properties": { "name": { "type": "string", "pattern": "^[a-z]$" }, "expr": { "type": "string" } }
+          }
+        },
+        "where": { "type": "array", "description": "Conditions such as a > b", "items": { "type": "string" } },
+        "answer": { "type": "string", "description": "Expression using + - * / % and the names above" },
+        "hint": { "$ref": "#/$defs/hint" },
+        "explain": { "$ref": "#/$defs/explain" }
+      }
+    },
+    "textQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "prompt", "accept", "hint", "explain"],
+      "properties": {
+        "type": { "const": "text" },
+        "prompt": { "type": "string", "maxLength": 200 },
+        "figure": { "$ref": "#/$defs/figure" },
+        "lang": { "$ref": "#/$defs/lang" },
+        "accept": { "$ref": "#/$defs/accept" },
+        "spelling": { "$ref": "#/$defs/spelling" },
+        "caseSensitive": { "type": "boolean" },
+        "hint": { "$ref": "#/$defs/hint" },
+        "explain": { "$ref": "#/$defs/explain" }
+      }
+    },
+    "fillQuestion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "prompt", "sentence", "accept", "hint", "explain"],
+      "properties": {
+        "type": { "const": "fill" },
+        "prompt": { "type": "string", "maxLength": 120 },
+        "figure": { "$ref": "#/$defs/figure" },
+        "sentence": { "type": "string", "maxLength": 160, "description": "Contains ___ exactly once. No backticks; lang sets the direction." },
+        "lang": { "$ref": "#/$defs/lang" },
+        "accept": { "$ref": "#/$defs/accept" },
+        "spelling": { "$ref": "#/$defs/spelling" },
+        "caseSensitive": { "type": "boolean" },
+        "hint": { "$ref": "#/$defs/hint" },
+        "explain": { "$ref": "#/$defs/explain" }
+      }
+    },
+    "listenQuestion": {
+      "type": "object",
+      "description": "The browser reads `say` aloud in English. At most 4 in practice and 2 in exam.",
+      "additionalProperties": false,
+      "required": ["type", "prompt", "say", "accept", "hint", "explain"],
+      "properties": {
+        "type": { "const": "listen" },
+        "prompt": { "type": "string", "maxLength": 120 },
+        "say": { "type": "string", "maxLength": 80 },
+        "accept": { "$ref": "#/$defs/accept" },
+        "hint": { "$ref": "#/$defs/hint" },
+        "explain": { "$ref": "#/$defs/explain" }
+      }
+    },
+    "robotQuestion": {
+      "type": "object",
+      "description": "The player types commands. Any route that reaches D within maxCommands is accepted.",
+      "additionalProperties": false,
+      "required": ["type", "prompt", "grid", "maxCommands", "hint", "explain"],
+      "properties": {
+        "type": { "const": "robot" },
+        "prompt": { "type": "string", "maxLength": 200 },
+        "grid": { "$ref": "#/$defs/grid" },
+        "maxCommands": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "hint": { "$ref": "#/$defs/hint" },
+        "explain": { "$ref": "#/$defs/explain" }
+      }
+    },
+    "choiceQuestion": {
+      "type": "object",
+      "description": "Use rarely: at most 2 in practice and exam together.",
+      "additionalProperties": false,
+      "required": ["type", "prompt", "options", "answer", "hint", "explain"],
+      "properties": {
+        "type": { "const": "choice" },
+        "prompt": { "type": "string", "maxLength": 200 },
+        "figure": { "$ref": "#/$defs/figure" },
+        "options": { "type": "array", "minItems": 3, "maxItems": 4, "items": { "type": "string", "maxLength": 60 } },
+        "answer": { "type": "string", "description": "Exactly one of the options" },
+        "hint": { "$ref": "#/$defs/hint" },
+        "explain": { "$ref": "#/$defs/explain" }
+      }
+    },
+    "lang": { "type": "string", "enum": ["he", "en"], "description": "Language of the answer. Default he." },
+    "spelling": { "type": "string", "enum": ["strict", "lenient"], "description": "strict for Hebrew and English lessons. lenient (default) accepts one slip in words of 4+ letters." },
+    "accept": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "type": "string", "minLength": 1 }, "description": "Every correct way to write the answer. The first one is shown to the player." },
+    "hint": { "type": "string", "minLength": 4, "maxLength": 160, "description": "Helps him think. Does not state the answer." },
+    "explain": { "type": "string", "minLength": 4, "maxLength": 200, "description": "Shown after the question." }
+  }
+}
