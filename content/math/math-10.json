@@ -1,0 +1,240 @@
+{
+  "id": "math-10",
+  "subject": "math",
+  "world": 2,
+  "order": 10,
+  "title": "שברים: חצי, שליש, רבע",
+  "topics": ["fractions", "half", "third", "quarter", "fraction-of-quantity"],
+  "difficulty": 3,
+  "goal": "להבין מהו שבר ולמצוא חצי, שליש ורבע של כמות",
+  "cards": [
+    {
+      "title": "שבר הוא חלק של שלם",
+      "text": "כשמחלקים משהו לחלקים **שווים**, כל חלק הוא שבר. אם החלקים לא שווים, זה לא שבר.",
+      "figure": { "kind": "fraction", "parts": "2", "filled": "1" }
+    },
+    {
+      "title": "חצי, שליש, רבע",
+      "text": "חילקת ל-2 חלקים שווים? כל חלק הוא חצי. ל-3 חלקים: שליש. ל-4 חלקים: רבע.",
+      "figure": { "kind": "fraction", "parts": "3", "filled": "1" }
+    },
+    {
+      "title": "איך כותבים שבר?",
+      "text": "למטה כותבים לכמה חלקים חילקו, ולמעלה כמה חלקים לקחנו. למספר למטה קוראים **מכנה**, ולמספר למעלה **מונה**.",
+      "figure": { "kind": "fraction", "parts": "4", "filled": "3" }
+    },
+    {
+      "title": "שבר של כמות",
+      "text": "כדי למצוא חצי מחלקים ל-2. כדי למצוא שליש מחלקים ל-3. כדי למצוא רבע מחלקים ל-4.",
+      "example": "רבע מ-12 הוא `12 : 4 = 3`"
+    },
+    {
+      "title": "יותר חלקים, חלקים קטנים יותר",
+      "text": "ככל שמחלקים ליותר חלקים, כל חלק קטן יותר. לכן רבע קטן משליש, ושליש קטן מחצי.",
+      "example": "רבע פיצה קטן מחצי פיצה."
+    }
+  ],
+  "guided": [
+    {
+      "type": "math",
+      "prompt": "לכמה חלקים שווים חילקו את המלבן?",
+      "figure": { "kind": "fraction", "parts": "{b}", "filled": "1" },
+      "vars": [{ "name": "b", "min": 2, "max": 6 }],
+      "answer": "b",
+      "hint": "ספור את כל החלקים, גם הצבועים וגם הלבנים.",
+      "explain": "המספר הזה הוא המכנה."
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה חצי מ-{n}?",
+      "vars": [{ "name": "a", "min": 3, "max": 10 }],
+      "derived": [{ "name": "n", "expr": "a * 2" }],
+      "answer": "a",
+      "hint": "חלק ל-2.",
+      "explain": "`{n} : 2 = {a}`"
+    },
+    {
+      "type": "text",
+      "prompt": "איזה חלק צבוע: חצי, שליש או רבע?",
+      "figure": { "kind": "fraction", "parts": "4", "filled": "1" },
+      "accept": ["רבע"],
+      "hint": "ספור לכמה חלקים שווים חילקו.",
+      "explain": "חילקו ל-4 חלקים שווים, ואחד מהם צבוע."
+    }
+  ],
+  "practice": [
+    {
+      "type": "text",
+      "prompt": "איזה חלק מהמלבן צבוע? כתוב במילה אחת",
+      "figure": { "kind": "fraction", "parts": "2", "filled": "1" },
+      "accept": ["חצי", "מחצית"],
+      "hint": "לכמה חלקים שווים חילקו?",
+      "explain": "חלק אחד מתוך 2."
+    },
+    {
+      "type": "text",
+      "prompt": "איזה חלק מהמלבן צבוע? כתוב במילה אחת",
+      "figure": { "kind": "fraction", "parts": "3", "filled": "1" },
+      "accept": ["שליש"],
+      "hint": "לכמה חלקים שווים חילקו?",
+      "explain": "חלק אחד מתוך 3."
+    },
+    {
+      "type": "math",
+      "prompt": "כמה חלקים צבועים במלבן?",
+      "figure": { "kind": "fraction", "parts": "{b}", "filled": "{a}" },
+      "vars": [{ "name": "b", "min": 4, "max": 8 }, { "name": "a", "min": 2, "max": 7 }],
+      "where": ["a < b"],
+      "answer": "a",
+      "hint": "ספור רק את החלקים הכתומים.",
+      "explain": "המספר הזה הוא המונה."
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה שליש מ-{n}?",
+      "vars": [{ "name": "a", "min": 2, "max": 10 }],
+      "derived": [{ "name": "n", "expr": "a * 3" }],
+      "answer": "a",
+      "hint": "חלק ל-3.",
+      "explain": "`{n} : 3 = {a}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה רבע מ-{n}?",
+      "vars": [{ "name": "a", "min": 2, "max": 10 }],
+      "derived": [{ "name": "n", "expr": "a * 4" }],
+      "answer": "a",
+      "hint": "חלק ל-4. אפשר גם לקחת חצי, ושוב חצי.",
+      "explain": "`{n} : 4 = {a}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה רבעים יש בשלם אחד?",
+      "figure": { "kind": "fraction", "parts": "4", "filled": "4" },
+      "answer": "4",
+      "hint": "לכמה חלקים מחלקים כדי לקבל רבע?",
+      "explain": "4 רבעים הם שלם אחד."
+    },
+    {
+      "type": "math",
+      "prompt": "כמה רבעים יש בחצי?",
+      "figure": { "kind": "fraction", "parts": "4", "filled": "2" },
+      "answer": "2",
+      "hint": "הסתכל: החצי הצבוע מורכב מכמה רבעים?",
+      "explain": "חצי שווה ל-2 רבעים."
+    },
+    {
+      "type": "text",
+      "prompt": "מה גדול יותר: שליש או רבע?",
+      "accept": ["שליש"],
+      "hint": "איפה יש פחות חלקים? שם כל חלק גדול יותר.",
+      "explain": "כשמחלקים ל-3 החלקים גדולים יותר מאשר כשמחלקים ל-4."
+    },
+    {
+      "type": "math",
+      "prompt": "מצאת {n} אבני חן ונתת רבע מהן לחבר. כמה אבנים נתת?",
+      "vars": [{ "name": "a", "min": 2, "max": 9 }],
+      "derived": [{ "name": "n", "expr": "a * 4" }],
+      "answer": "a",
+      "hint": "צריך למצוא רבע מ-{n}.",
+      "explain": "`{n} : 4 = {a}`"
+    },
+    {
+      "type": "math",
+      "prompt": "בצנצנת {n} עוגיות. אכלתם שליש מהן. כמה עוגיות **נשארו**?",
+      "vars": [{ "name": "a", "min": 2, "max": 9 }],
+      "derived": [{ "name": "n", "expr": "a * 3" }],
+      "answer": "a * 2",
+      "hint": "קודם מצא כמה אכלתם. שים לב מה שואלים.",
+      "explain": "אכלתם {a}, ונשארו `{n} - {a}`."
+    },
+    {
+      "type": "math",
+      "prompt": "חצי מהמספר שלי הוא {a}. מה המספר שלי?",
+      "vars": [{ "name": "a", "min": 4, "max": 20 }],
+      "answer": "a * 2",
+      "hint": "השלם הוא 2 חצאים.",
+      "explain": "`{a} + {a}`"
+    },
+    {
+      "type": "math",
+      "prompt": "רבע מהמספר שלי הוא {a}. מה המספר שלי?",
+      "vars": [{ "name": "a", "min": 2, "max": 10 }],
+      "answer": "a * 4",
+      "hint": "כמה רבעים יש בשלם?",
+      "explain": "`{a} × 4`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה דקות יש ברבע שעה?",
+      "figure": { "kind": "emoji", "value": "🕒" },
+      "answer": "15",
+      "hint": "בשעה יש 60 דקות. חלק אותן ל-4.",
+      "explain": "`60 : 4 = 15`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה 3 רבעים מ-{n}?",
+      "figure": { "kind": "fraction", "parts": "4", "filled": "3" },
+      "vars": [{ "name": "a", "min": 2, "max": 8 }],
+      "derived": [{ "name": "n", "expr": "a * 4" }],
+      "answer": "a * 3",
+      "hint": "קודם מצא רבע אחד: `{n} : 4`. אחר כך קח 3 כאלה.",
+      "explain": "רבע אחד הוא {a}, ו-3 רבעים הם `{a} × 3`."
+    }
+  ],
+  "exam": [
+    {
+      "type": "text",
+      "prompt": "כתוב במילה אחת: איזה חלק מהמלבן צבוע?",
+      "figure": { "kind": "fraction", "parts": "4", "filled": "1" },
+      "accept": ["רבע"],
+      "hint": "ספור את כל החלקים.",
+      "explain": "חלק אחד מתוך 4."
+    },
+    {
+      "type": "math",
+      "prompt": "מצא חצי מהמספר {n}.",
+      "vars": [{ "name": "a", "min": 6, "max": 20 }],
+      "derived": [{ "name": "n", "expr": "a * 2" }],
+      "answer": "a",
+      "hint": "חלק ל-2.",
+      "explain": "`{n} : 2 = {a}`"
+    },
+    {
+      "type": "math",
+      "prompt": "מצא שליש מהמספר {n}.",
+      "vars": [{ "name": "a", "min": 3, "max": 10 }],
+      "derived": [{ "name": "n", "expr": "a * 3" }],
+      "answer": "a",
+      "hint": "חלק ל-3.",
+      "explain": "`{n} : 3 = {a}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה חלקים **לא** צבועים במלבן?",
+      "figure": { "kind": "fraction", "parts": "{b}", "filled": "{a}" },
+      "vars": [{ "name": "b", "min": 4, "max": 8 }, { "name": "a", "min": 1, "max": 7 }],
+      "where": ["a < b"],
+      "answer": "b - a",
+      "hint": "ספור את החלקים הלבנים.",
+      "explain": "יש {b} חלקים, ו-{a} מהם צבועים."
+    },
+    {
+      "type": "text",
+      "prompt": "מה קטן יותר: חצי או רבע?",
+      "accept": ["רבע"],
+      "hint": "איפה החלקים קטנים יותר?",
+      "explain": "רבע הוא חצי של חצי."
+    },
+    {
+      "type": "math",
+      "prompt": "היו {n} בלוקים. השתמשת ברבע מהם. כמה בלוקים נשארו?",
+      "vars": [{ "name": "a", "min": 2, "max": 9 }],
+      "derived": [{ "name": "n", "expr": "a * 4" }],
+      "answer": "a * 3",
+      "hint": "קודם מצא כמה השתמשת.",
+      "explain": "השתמשת ב-{a}, ונשארו `{n} - {a}`."
+    }
+  ]
+}

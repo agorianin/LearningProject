@@ -9,5 +9,112 @@
       "keyboard"
     ],
     "difficulty": 1
+  },
+  {
+    "id": "english-02",
+    "order": 2,
+    "title": "האותיות F עד J",
+    "topics": [
+      "letters-f-to-j",
+      "uppercase",
+      "lowercase"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "english-03",
+    "order": 3,
+    "title": "האותיות K עד O",
+    "topics": [
+      "letters-k-to-o",
+      "uppercase",
+      "lowercase"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "english-04",
+    "order": 4,
+    "title": "האותיות P עד T",
+    "topics": [
+      "letters-p-to-t",
+      "uppercase",
+      "lowercase"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "english-05",
+    "order": 5,
+    "title": "האותיות U עד Z",
+    "topics": [
+      "letters-u-to-z",
+      "uppercase",
+      "lowercase"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "english-06",
+    "order": 6,
+    "title": "אותיות גדולות וקטנות והסדר",
+    "topics": [
+      "capital-letters",
+      "small-letters",
+      "alphabetical-order"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "english-07",
+    "order": 7,
+    "title": "מילים ראשונות",
+    "topics": [
+      "first-words",
+      "reading-short-words",
+      "cat",
+      "dog",
+      "sun",
+      "hat",
+      "bed",
+      "cup",
+      "pen",
+      "bus",
+      "bag"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "english-08",
+    "order": 8,
+    "title": "המספרים 1 עד 10",
+    "topics": [
+      "numbers",
+      "one-to-ten",
+      "counting"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "english-09",
+    "order": 9,
+    "title": "צבעים",
+    "topics": [
+      "colors",
+      "adjectives-before-nouns"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "english-10",
+    "order": 10,
+    "title": "חיות והמשפט This is a",
+    "topics": [
+      "animals",
+      "this-is-a",
+      "a-or-an",
+      "simple-sentences"
+    ],
+    "difficulty": 3
   }
 ]

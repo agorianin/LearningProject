@@ -1,0 +1,258 @@
+{
+  "id": "math-04",
+  "subject": "math",
+  "world": 1,
+  "order": 4,
+  "title": "חילוק: הפעולה ההפוכה לכפל",
+  "topics": ["division", "division-as-inverse-of-multiplication", "equal-sharing"],
+  "difficulty": 3,
+  "goal": "לפתור תרגילי חילוק בעזרת לוח הכפל",
+  "cards": [
+    {
+      "title": "מה זה חילוק?",
+      "text": "בחילוק מחלקים כמות לקבוצות שוות. את סימן החילוק כותבים כשתי נקודות.",
+      "example": "12 יהלומים ל-3 ילדים: `12 : 3 = 4`. כל ילד מקבל 4."
+    },
+    {
+      "title": "כפל וחילוק הם חברים",
+      "text": "חילוק מבטל כפל. אם אתה יודע תרגיל כפל אחד, אתה יודע גם שני תרגילי חילוק.",
+      "example": "`3 × 4 = 12`, ולכן `12 : 4 = 3` וגם `12 : 3 = 4`"
+    },
+    {
+      "title": "הטריק: שואלים שאלת כפל",
+      "text": "רוצה לפתור תרגיל חילוק? שאל: איזה מספר כפול המחלק נותן את המספר הגדול?",
+      "example": "`35 : 5 = ?` שואלים: `? × 5 = 35`. התשובה היא 7."
+    },
+    {
+      "title": "חילוק ב-1 ובמספר עצמו",
+      "text": "כל מספר לחלק ל-1 נשאר אותו מספר. כל מספר (חוץ מ-0) לחלק לעצמו הוא 1.",
+      "example": "`9 : 1 = 9`, `9 : 9 = 1`"
+    },
+    {
+      "title": "בודקים את עצמנו",
+      "text": "אחרי שפתרת, כפול את התשובה במחלק. אם קיבלת את המספר הגדול, צדקת!",
+      "example": "`24 : 6 = 4`. בדיקה: `4 × 6 = 24`"
+    }
+  ],
+  "guided": [
+    {
+      "type": "math",
+      "prompt": "אם `{a} × {b} = {p}`, כמה זה `{p} : {b}`?",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }, { "name": "b", "min": 2, "max": 5 }],
+      "derived": [{ "name": "p", "expr": "a * b" }],
+      "where": ["a != b"],
+      "answer": "a",
+      "hint": "איזה מספר כפול {b} נותן {p}? זה כתוב בתרגיל.",
+      "explain": "`{a} × {b} = {p}`, ולכן `{p} : {b} = {a}`."
+    },
+    {
+      "type": "math",
+      "prompt": "חלק {p} יהלומים לשני ילדים, כך שלכל ילד יהיה אותו מספר. כמה יקבל כל ילד?",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }],
+      "derived": [{ "name": "p", "expr": "a * 2" }],
+      "answer": "a",
+      "hint": "כמה זה חצי מ-{p}?",
+      "explain": "`{p} : 2 = {a}`"
+    },
+    {
+      "type": "math",
+      "prompt": "שאל שאלת כפל: `? × 5 = {p}`. כמה זה `{p} : 5`?",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }],
+      "derived": [{ "name": "p", "expr": "a * 5" }],
+      "answer": "a",
+      "hint": "ספור קפיצות של 5 עד {p}.",
+      "explain": "`{a} × 5 = {p}`, ולכן `{p} : 5 = {a}`."
+    }
+  ],
+  "practice": [
+    {
+      "type": "math",
+      "prompt": "כמה זה `{p} : 2`?",
+      "vars": [{ "name": "a", "min": 3, "max": 10 }],
+      "derived": [{ "name": "p", "expr": "a * 2" }],
+      "answer": "a",
+      "hint": "איזה מספר כפול 2 נותן {p}?",
+      "explain": "`{a} × 2 = {p}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה `{p} : 10`?",
+      "vars": [{ "name": "a", "min": 2, "max": 10 }],
+      "derived": [{ "name": "p", "expr": "a * 10" }],
+      "answer": "a",
+      "hint": "איזה מספר כפול 10 נותן {p}?",
+      "explain": "`{a} × 10 = {p}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה `{p} : 5`?",
+      "vars": [{ "name": "a", "min": 2, "max": 10 }],
+      "derived": [{ "name": "p", "expr": "a * 5" }],
+      "answer": "a",
+      "hint": "איזה מספר כפול 5 נותן {p}?",
+      "explain": "`{a} × 5 = {p}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה `{p} : 3`?",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }],
+      "derived": [{ "name": "p", "expr": "a * 3" }],
+      "answer": "a",
+      "hint": "איזה מספר כפול 3 נותן {p}?",
+      "explain": "`{a} × 3 = {p}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה `{p} : 4`?",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }],
+      "derived": [{ "name": "p", "expr": "a * 4" }],
+      "answer": "a",
+      "hint": "איזה מספר כפול 4 נותן {p}? אפשר גם לקחת חצי, ושוב חצי.",
+      "explain": "`{a} × 4 = {p}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה `{p} : 6`?",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }],
+      "derived": [{ "name": "p", "expr": "a * 6" }],
+      "answer": "a",
+      "hint": "איזה מספר כפול 6 נותן {p}?",
+      "explain": "`{a} × 6 = {p}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה `{p} : {b}`?",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }, { "name": "b", "min": 7, "max": 9 }],
+      "derived": [{ "name": "p", "expr": "a * b" }],
+      "answer": "a",
+      "hint": "איזה מספר כפול {b} נותן {p}?",
+      "explain": "`{a} × {b} = {p}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה `{a} : {a}`?",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }],
+      "answer": "1",
+      "hint": "כמה פעמים נכנס המספר {a} בתוך עצמו?",
+      "explain": "מספר לחלק לעצמו הוא 1."
+    },
+    {
+      "type": "math",
+      "prompt": "איזה מספר חסר? `{p} : ? = {a}`",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }, { "name": "b", "min": 2, "max": 6 }],
+      "derived": [{ "name": "p", "expr": "a * b" }],
+      "answer": "b",
+      "hint": "איזה מספר כפול {a} נותן {p}?",
+      "explain": "`{p} : {b} = {a}`, כי `{a} × {b} = {p}`."
+    },
+    {
+      "type": "math",
+      "prompt": "איזה מספר חסר? `? : {b} = {a}`",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }, { "name": "b", "min": 2, "max": 6 }],
+      "derived": [{ "name": "p", "expr": "a * b" }],
+      "answer": "a * b",
+      "hint": "הפעם חסר המספר הגדול. כפול `{a} × {b}`.",
+      "explain": "`{p} : {b} = {a}`, כי `{a} × {b} = {p}`."
+    },
+    {
+      "type": "math",
+      "prompt": "{p} אסטרונאוטים התחלקו שווה בשווה ל-{b} חלליות. כמה אסטרונאוטים בכל חללית?",
+      "vars": [{ "name": "a", "min": 3, "max": 8 }, { "name": "b", "min": 2, "max": 6 }],
+      "derived": [{ "name": "p", "expr": "a * b" }],
+      "answer": "a",
+      "hint": "צריך לחשב `{p} : {b}`.",
+      "explain": "`{p} : {b} = {a}`"
+    },
+    {
+      "type": "math",
+      "prompt": "יש לך {p} בלוקים. בכל שורה של הקיר נכנסים {b} בלוקים. כמה שורות תבנה?",
+      "vars": [{ "name": "a", "min": 4, "max": 9 }, { "name": "b", "min": 3, "max": 6 }],
+      "derived": [{ "name": "p", "expr": "a * b" }],
+      "answer": "a",
+      "hint": "כמה פעמים נכנס {b} ב-{p}?",
+      "explain": "`{p} : {b} = {a}` שורות."
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה `{p} : {b} + {d}`?",
+      "vars": [
+        { "name": "a", "min": 3, "max": 9 },
+        { "name": "b", "min": 2, "max": 5 },
+        { "name": "d", "min": 2, "max": 9 }
+      ],
+      "derived": [{ "name": "p", "expr": "a * b" }],
+      "answer": "a + d",
+      "hint": "קודם חשב `{p} : {b}`, ואז הוסף {d}.",
+      "explain": "`{p} : {b} = {a}`, ואז מוסיפים {d}."
+    },
+    {
+      "type": "math",
+      "prompt": "איזה מספר לחלק ל-{b} נותן בדיוק {b}?",
+      "vars": [{ "name": "b", "min": 4, "max": 9 }],
+      "derived": [{ "name": "p", "expr": "b * b" }],
+      "answer": "b * b",
+      "hint": "כפול את {b} בעצמו.",
+      "explain": "`{p} : {b} = {b}`, כי `{b} × {b} = {p}`."
+    }
+  ],
+  "exam": [
+    {
+      "type": "math",
+      "prompt": "השלם: `{p} : 4 = ?`",
+      "vars": [{ "name": "a", "min": 4, "max": 9 }],
+      "derived": [{ "name": "p", "expr": "a * 4" }],
+      "answer": "a",
+      "hint": "איזה מספר כפול 4 נותן {p}?",
+      "explain": "`{a} × 4 = {p}`"
+    },
+    {
+      "type": "math",
+      "prompt": "השלם: `{p} : 7 = ?`",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }],
+      "derived": [{ "name": "p", "expr": "a * 7" }],
+      "answer": "a",
+      "hint": "איזה מספר כפול 7 נותן {p}?",
+      "explain": "`{a} × 7 = {p}`"
+    },
+    {
+      "type": "math",
+      "prompt": "השלם את המספר החסר: `? : 6 = {a}`",
+      "vars": [{ "name": "a", "min": 3, "max": 8 }],
+      "derived": [{ "name": "p", "expr": "a * 6" }],
+      "answer": "a * 6",
+      "hint": "כפול {a} ב-6.",
+      "explain": "`{p} : 6 = {a}`"
+    },
+    {
+      "type": "math",
+      "prompt": "ב-{b} קופסאות יש ביחד {p} עוגיות, ובכל קופסה אותו מספר. כמה עוגיות בקופסה אחת?",
+      "vars": [{ "name": "a", "min": 4, "max": 9 }, { "name": "b", "min": 3, "max": 6 }],
+      "derived": [{ "name": "p", "expr": "a * b" }],
+      "answer": "a",
+      "hint": "צריך לחלק.",
+      "explain": "`{p} : {b} = {a}`"
+    },
+    {
+      "type": "math",
+      "prompt": "מצאת {p} אבני חן. כל 8 אבנים נכנסות לשק אחד. כמה שקים תמלא?",
+      "vars": [{ "name": "a", "min": 3, "max": 9 }],
+      "derived": [{ "name": "p", "expr": "a * 8" }],
+      "answer": "a",
+      "hint": "כמה פעמים נכנס 8 ב-{p}?",
+      "explain": "`{p} : 8 = {a}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זה `{p} : {b} - {d}`?",
+      "vars": [
+        { "name": "a", "min": 5, "max": 9 },
+        { "name": "b", "min": 2, "max": 5 },
+        { "name": "d", "min": 1, "max": 4 }
+      ],
+      "derived": [{ "name": "p", "expr": "a * b" }],
+      "answer": "a - d",
+      "hint": "קודם חילוק, אחר כך חיסור.",
+      "explain": "`{p} : {b} = {a}`, ואז מחסרים {d}."
+    }
+  ]
+}

@@ -16,46 +16,90 @@ const WORDS = {
 // Limit on all work done in one run, so loops that go nowhere cannot freeze the page.
 const MAX_WORK = 2000;
 
+const OPENERS = new Set(['חזור', 'אם', 'פקודה']);
+const RESERVED = new Set([...Object.keys(WORDS), ...OPENERS, 'סוף', 'אחרת', 'פנוי', 'חסום']);
+const tidy = (line) => line.replace(/[\u200e\u200f]/g, '').replace(/([\u05d0-\u05ea])(\d)/g, '$1 $2').replace(/\s+/g, ' ').trim();
+
 /**
- * One command per line: "ימינה 3". Loops: "חזור 3" ... "סוף".
+ * One command per line:
+ *   ימינה 3                                  moves
+ *   חזור 3 ... סוף                           loop
+ *   אם פנוי ימינה ... [אחרת ...] סוף         condition; חסום means a rock or the edge of the board
+ *   פקודה מדרגה ... סוף                      defines a command, used later as: מדרגה, or מדרגה 3
+ * Every line counts as a command, except סוף and אחרת.
  * Returns { program, commandCount } or { error: { line, text, reason } }.
  */
 export function parseProgram(source) {
-  const lines = (Array.isArray(source) ? source : String(source).split('\n')).map((l) =>
-    l.replace(/[\u200e\u200f]/g, '').replace(/([\u05d0-\u05ea])(\d)/g, '$1 $2').replace(/\s+/g, ' ').trim());
+  const lines = (Array.isArray(source) ? source : String(source).split('\n')).map(tidy);
   const root = [];
-  const stack = [{ body: root, line: 0 }];
+  const stack = [{ kind: 'root', body: root, line: 0 }];
+  const own = new Map();
   let commandCount = 0;
 
   for (const [i, text] of lines.entries()) {
     if (text === '') continue;
-    const fail = (reason) => ({ error: { line: i + 1, text, reason } });
-    const m = /^(\S+)(?: (\d+))?$/.exec(text);
-    if (!m) return fail('unknown');
-    const [, word, num] = m;
-    const count = num === undefined ? 1 : Number(num);
-    if (word === 'סוף') {
-      if (stack.length === 1) return fail('extra-end');
+    const line = i + 1;
+    const fail = (reason) => ({ error: { line, text, reason } });
+    const top = stack.at(-1);
+    const [word, ...rest] = text.split(' ');
+    const open = (kind, body, extra) => { stack.push({ kind, body, line, ...extra }); commandCount++; };
+
+    if (text === 'סוף') {
+      if (top.kind === 'root') return fail('extra-end');
       stack.pop();
+      if (top.kind === 'define') own.set(top.name, top.body);
       continue;
     }
+    if (text === 'אחרת') {
+      if (top.kind !== 'if') return fail('else');
+      stack[stack.length - 1] = { ...top, kind: 'else', body: top.node.otherwise };
+      continue;
+    }
+    if (word === 'אם') {
+      const [state, direction] = rest;
+      if (rest.length !== 2 || !['פנוי', 'חסום'].includes(state) || !Object.hasOwn(WORDS, direction)) return fail('condition');
+      const node = { test: { move: WORDS[direction], free: state === 'פנוי' }, then: [], otherwise: [], line };
+      top.body.push(node);
+      open('if', node.then, { node });
+      continue;
+    }
+    if (word === 'פקודה') {
+      const [name] = rest;
+      if (rest.length !== 1 || top.kind !== 'root' || !/^[\u05d0-\u05ea]+$/.test(name) || RESERVED.has(name) || own.has(name)) return fail('define');
+      open('define', [], { name });
+      continue;
+    }
+    if (rest.length > 1 || (rest.length === 1 && !/^\d+$/.test(rest[0]))) return fail('unknown');
+    const count = rest.length ? Number(rest[0]) : 1;
     if (word === 'חזור') {
-      if (num === undefined || count < 1) return fail('repeat-count');
-      const node = { repeat: count, body: [], line: i + 1 };
-      stack.at(-1).body.push(node);
-      stack.push(node);
-      commandCount++;
+      if (!rest.length || count < 1) return fail('repeat-count');
+      const node = { repeat: count, body: [], line };
+      top.body.push(node);
+      open('repeat', node.body);
       continue;
     }
-    if (!Object.hasOwn(WORDS, word)) return fail('unknown');
-    stack.at(-1).body.push({ move: WORDS[word], steps: count, line: i + 1 });
+    if (own.has(word)) top.body.push({ repeat: count, body: own.get(word), line });
+    else if (Object.hasOwn(WORDS, word)) top.body.push({ move: WORDS[word], steps: count, line });
+    else return fail('unknown');
     commandCount++;
   }
   if (stack.length > 1) {
-    const open = stack.at(-1);
-    return { error: { line: open.line, text: lines[open.line - 1], reason: 'missing-end' } };
+    const { line } = stack.at(-1);
+    return { error: { line, text: lines[line - 1], reason: 'missing-end' } };
   }
   return { program: root, commandCount };
+}
+
+/** How deep each line sits inside loops, conditions and definitions, for showing programs. */
+export function indents(lines) {
+  let depth = 0;
+  return lines.map((line) => {
+    const [word] = tidy(line).split(' ');
+    if (word === 'סוף' || word === 'אחרת') depth = Math.max(0, depth - 1);
+    const own = depth;
+    if (OPENERS.has(word) || word === 'אחרת') depth++;
+    return own;
+  });
 }
 
 export function findCell(grid, char) {
@@ -81,7 +125,12 @@ export function simulate(grid, program) {
 
   function run(nodes) {
     for (const node of nodes) {
-      if (node.repeat) {
+      if (node.test) {
+        const { dr, dc } = DIRECTIONS[node.test.move];
+        const next = cellAt(grid, at.r + dr, at.c + dc);
+        const free = next !== undefined && next !== '#';
+        if (!tired(node.line)) run(free === node.test.free ? node.then : node.otherwise);
+      } else if (node.body) {
         for (let i = 0; i < node.repeat && !tired(node.line); i++) run(node.body);
       } else {
         const { dr, dc } = DIRECTIONS[node.move];
@@ -127,6 +176,21 @@ export function solve(grid) {
     }
   }
   return null;
+}
+
+/** Checks a command typed in place of the "?" line. Any command that brings the robot to D is right. */
+export function checkMissing(raw, { grid, code }) {
+  if (String(raw).trim() === '') return { status: 'retry', reason: 'empty' };
+  if (/[a-z]/i.test(raw) && !/[\u05d0-\u05ea]/.test(raw)) return { status: 'retry', reason: 'keyboard-he' };
+  const parsed = parseProgram(code.map((line) => (line === '?' ? String(raw) : line)));
+  if (parsed.error) {
+    const line = code.indexOf('?') + 1;
+    return parsed.error.line === line && parsed.error.reason === 'unknown'
+      ? { status: 'retry', reason: 'command', detail: parsed.error } : { status: 'wrong' };
+  }
+  const run = simulate(grid, parsed.program);
+  if (run.reached) return { status: 'correct' };
+  return { status: 'wrong', reason: run.crash ? `crash-${run.crash.reason}` : 'not-there' };
 }
 
 /** Checks a typed program against a mission. Typing errors are retries, not mistakes. */

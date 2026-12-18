@@ -1,0 +1,275 @@
+{
+  "id": "english-09",
+  "subject": "english",
+  "world": 2,
+  "order": 9,
+  "title": "צבעים",
+  "topics": ["colors", "adjectives-before-nouns"],
+  "difficulty": 2,
+  "goal": "לדעת את שמות הצבעים באנגלית ולתאר איתם דברים",
+  "cards": [
+    {
+      "title": "שלושה צבעים",
+      "text": "לחץ על צבע כדי לשמוע אותו, ואמור אותו בקול.",
+      "figure": {
+        "kind": "words",
+        "items": [
+          { "word": "red", "emoji": "🔴", "he": "אדום" },
+          { "word": "blue", "emoji": "🔵", "he": "כחול" },
+          { "word": "green", "emoji": "🟢", "he": "ירוק" }
+        ]
+      }
+    },
+    {
+      "title": "עוד שלושה צבעים",
+      "text": "המילה `orange` היא גם כתום וגם תפוז!",
+      "figure": {
+        "kind": "words",
+        "items": [
+          { "word": "yellow", "emoji": "🟡", "he": "צהוב" },
+          { "word": "orange", "emoji": "🟠", "he": "כתום" },
+          { "word": "purple", "emoji": "🟣", "he": "סגול" }
+        ]
+      }
+    },
+    {
+      "title": "כהה ובהיר",
+      "text": "לחץ, הקשב ואמור בקול.",
+      "figure": {
+        "kind": "words",
+        "items": [
+          { "word": "black", "emoji": "⚫", "he": "שחור" },
+          { "word": "white", "emoji": "⚪", "he": "לבן" },
+          { "word": "brown", "emoji": "🟤", "he": "חום" }
+        ]
+      }
+    },
+    {
+      "title": "הצבע בא קודם",
+      "text": "בעברית הצבע בא אחרי הדבר. באנגלית הצבע בא **לפני** הדבר.",
+      "example": "`a red ball` הוא כדור אדום"
+    },
+    {
+      "title": "שואלים ועונים",
+      "text": "כך שואלים מה הצבע, וכך עונים.",
+      "example": "`What color is it? It is blue.`"
+    }
+  ],
+  "guided": [
+    {
+      "type": "text",
+      "prompt": "איזה צבע הוא `red`? כתוב בעברית",
+      "accept": ["אדום"],
+      "hint": "הצבע של עגבנייה.",
+      "explain": "`red` הוא אדום."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "🔵" },
+      "sentence": "bl___e",
+      "lang": "en",
+      "accept": ["u"],
+      "spelling": "strict",
+      "hint": "האות נראית כמו כוס.",
+      "explain": "המילה המלאה: `blue`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזה צבע זה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🟢" },
+      "lang": "en",
+      "accept": ["green"],
+      "spelling": "strict",
+      "hint": "חמש אותיות, והראשונות הן `gr`.",
+      "explain": "זה `green`."
+    }
+  ],
+  "practice": [
+    {
+      "type": "text",
+      "prompt": "איזה צבע הוא `yellow`? כתוב בעברית",
+      "accept": ["צהוב"],
+      "hint": "הצבע של לימון.",
+      "explain": "`yellow` הוא צהוב."
+    },
+    {
+      "type": "text",
+      "prompt": "איזה צבע הוא `black`? כתוב בעברית",
+      "accept": ["שחור"],
+      "hint": "הצבע של לילה בלי ירח.",
+      "explain": "`black` הוא שחור."
+    },
+    {
+      "type": "text",
+      "prompt": "איזה צבע הוא `white`? כתוב בעברית",
+      "accept": ["לבן"],
+      "hint": "הצבע של שלג.",
+      "explain": "`white` הוא לבן."
+    },
+    {
+      "type": "text",
+      "prompt": "איזה צבע זה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🔴" },
+      "lang": "en",
+      "accept": ["red"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות, והראשונה היא `r`.",
+      "explain": "זה `red`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזה צבע זה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🔵" },
+      "lang": "en",
+      "accept": ["blue"],
+      "spelling": "strict",
+      "hint": "ארבע אותיות, והראשונות הן `bl`.",
+      "explain": "זה `blue`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "green",
+      "accept": ["green"],
+      "hint": "הצבע של דשא.",
+      "explain": "`green` פירושה ירוק."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "orange",
+      "accept": ["orange"],
+      "hint": "גם צבע וגם פרי.",
+      "explain": "`orange` פירושה כתום."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "black",
+      "accept": ["black"],
+      "hint": "הצבע של לילה בלי ירח.",
+      "explain": "`black` פירושה שחור."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "🟡" },
+      "sentence": "y___llow",
+      "lang": "en",
+      "accept": ["e"],
+      "spelling": "strict",
+      "hint": "האות שבה מתחילה המילה `egg`.",
+      "explain": "המילה המלאה: `yellow`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזה צבע זה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "⚪" },
+      "lang": "en",
+      "accept": ["white"],
+      "spelling": "strict",
+      "hint": "מתחילה ב-`wh` ומסתיימת ב-`e`.",
+      "explain": "זה `white`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם: **תפוח אדום**",
+      "figure": { "kind": "emoji", "value": "🍎" },
+      "sentence": "a ___ apple",
+      "lang": "en",
+      "accept": ["red"],
+      "spelling": "strict",
+      "hint": "באנגלית הצבע בא לפני הדבר.",
+      "explain": "`a red apple` הוא תפוח אדום."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם: **חתול שחור**",
+      "sentence": "a ___ cat",
+      "lang": "en",
+      "accept": ["black"],
+      "spelling": "strict",
+      "hint": "איך אומרים שחור? חמש אותיות, והראשונות הן `bl`.",
+      "explain": "`a black cat` הוא חתול שחור."
+    },
+    {
+      "type": "text",
+      "prompt": "מה הצבע של הבננה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🍌" },
+      "lang": "en",
+      "accept": ["yellow"],
+      "spelling": "strict",
+      "hint": "שש אותיות, והראשונה היא `y`.",
+      "explain": "הבננה צהובה: `yellow`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזה צבע מקבלים כשמערבבים כחול וצהוב? כתוב באנגלית",
+      "lang": "en",
+      "accept": ["green"],
+      "spelling": "strict",
+      "hint": "זה גם הצבע של עלים.",
+      "explain": "כחול וצהוב ביחד הם ירוק: `green`."
+    }
+  ],
+  "exam": [
+    {
+      "type": "text",
+      "prompt": "איזה צבע הוא `blue`? כתוב בעברית",
+      "accept": ["כחול"],
+      "hint": "הצבע של הים.",
+      "explain": "`blue` הוא כחול."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "yellow",
+      "accept": ["yellow"],
+      "hint": "הצבע של לימון.",
+      "explain": "`yellow` פירושה צהוב."
+    },
+    {
+      "type": "text",
+      "prompt": "איזה צבע זה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🟠" },
+      "lang": "en",
+      "accept": ["orange"],
+      "spelling": "strict",
+      "hint": "גם שם של פרי. האות הראשונה היא `o`.",
+      "explain": "זה `orange`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "🟢" },
+      "sentence": "gre___n",
+      "lang": "en",
+      "accept": ["e"],
+      "spelling": "strict",
+      "hint": "האות שלפניה מופיעה פעמיים.",
+      "explain": "המילה המלאה: `green`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם: **כלב לבן**",
+      "sentence": "a ___ dog",
+      "lang": "en",
+      "accept": ["white"],
+      "spelling": "strict",
+      "hint": "מתחילה ב-`wh`.",
+      "explain": "`a white dog` הוא כלב לבן."
+    },
+    {
+      "type": "fill",
+      "prompt": "מה הצבע? השלם את המשפט",
+      "figure": { "kind": "emoji", "value": "⚫" },
+      "sentence": "It is ___.",
+      "lang": "en",
+      "accept": ["black"],
+      "spelling": "strict",
+      "hint": "חמש אותיות, והראשונות הן `bl`.",
+      "explain": "`It is black` פירושו: זה שחור."
+    }
+  ]
+}

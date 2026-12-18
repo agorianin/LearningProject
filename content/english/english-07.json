@@ -1,0 +1,289 @@
+{
+  "id": "english-07",
+  "subject": "english",
+  "world": 2,
+  "order": 7,
+  "title": "מילים ראשונות",
+  "topics": [
+    "first-words",
+    "reading-short-words",
+    "cat",
+    "dog",
+    "sun",
+    "hat",
+    "bed",
+    "cup",
+    "pen",
+    "bus",
+    "bag"
+  ],
+  "difficulty": 2,
+  "goal": "לקרוא ולכתוב מילים קצרות באנגלית: חתול, כלב, שמש ועוד",
+  "cards": [
+    {
+      "title": "קוראים אות אחרי אות",
+      "text": "מחברים את הצלילים של האותיות משמאל לימין, לאט ואז מהר.",
+      "example": "`c - a - t`, ביחד: `cat`"
+    },
+    {
+      "title": "חיות ושמש",
+      "text": "לחץ על מילה כדי לשמוע אותה. אמור אותה בקול אחרי המחשב.",
+      "figure": {
+        "kind": "words",
+        "items": [
+          { "word": "cat", "emoji": "🐱", "he": "חתול" },
+          { "word": "dog", "emoji": "🐶", "he": "כלב" },
+          { "word": "sun", "emoji": "☀️", "he": "שמש" }
+        ]
+      }
+    },
+    {
+      "title": "דברים בבית",
+      "text": "לחץ, הקשב ואמור בקול.",
+      "figure": {
+        "kind": "words",
+        "items": [
+          { "word": "hat", "emoji": "🎩", "he": "כובע" },
+          { "word": "bed", "emoji": "🛏️", "he": "מיטה" },
+          { "word": "cup", "emoji": "☕", "he": "כוס" }
+        ]
+      }
+    },
+    {
+      "title": "דברים בדרך לבית הספר",
+      "text": "לחץ, הקשב ואמור בקול.",
+      "figure": {
+        "kind": "words",
+        "items": [
+          { "word": "pen", "emoji": "🖊️", "he": "עט" },
+          { "word": "bus", "emoji": "🚌", "he": "אוטובוס" },
+          { "word": "bag", "emoji": "🎒", "he": "תיק" }
+        ]
+      }
+    },
+    {
+      "title": "אות אחת משנה הכול",
+      "text": "מחליפים רק את האות הראשונה, ומקבלים מילה חדשה.",
+      "example": "`cat` הוא חתול, `hat` הוא כובע"
+    }
+  ],
+  "guided": [
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "🐱" },
+      "sentence": "c___t",
+      "lang": "en",
+      "accept": ["a"],
+      "spelling": "strict",
+      "hint": "זאת האות הראשונה באלף-בית האנגלי.",
+      "explain": "המילה המלאה: `cat`."
+    },
+    {
+      "type": "text",
+      "prompt": "מה הפירוש של `dog`? כתוב בעברית",
+      "accept": ["כלב"],
+      "hint": "חיה שנובחת.",
+      "explain": "`dog` הוא כלב."
+    },
+    {
+      "type": "text",
+      "prompt": "מה רואים בתמונה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "☀️" },
+      "lang": "en",
+      "accept": ["sun"],
+      "spelling": "strict",
+      "hint": "מתחילה באות שנראית כמו נחש, ואחריה `u`.",
+      "explain": "כותבים `sun`."
+    }
+  ],
+  "practice": [
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "🐶" },
+      "sentence": "d___g",
+      "lang": "en",
+      "accept": ["o"],
+      "spelling": "strict",
+      "hint": "האות נראית כמו עיגול.",
+      "explain": "המילה המלאה: `dog`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "☀️" },
+      "sentence": "su___",
+      "lang": "en",
+      "accept": ["n"],
+      "spelling": "strict",
+      "hint": "לאות הקטנה יש גבעה אחת.",
+      "explain": "המילה המלאה: `sun`."
+    },
+    {
+      "type": "text",
+      "prompt": "מה הפירוש של `hat`? כתוב בעברית",
+      "accept": ["כובע"],
+      "hint": "שמים אותו על הראש.",
+      "explain": "`hat` הוא כובע."
+    },
+    {
+      "type": "text",
+      "prompt": "מה הפירוש של `bed`? כתוב בעברית",
+      "accept": ["מיטה"],
+      "hint": "ישנים עליה בלילה.",
+      "explain": "`bed` היא מיטה."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "cat",
+      "accept": ["cat"],
+      "hint": "חיה שאומרת מיאו.",
+      "explain": "`cat` פירושה חתול."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "bus",
+      "accept": ["bus"],
+      "hint": "נוסעים בו הרבה אנשים ביחד.",
+      "explain": "`bus` פירושה אוטובוס."
+    },
+    {
+      "type": "text",
+      "prompt": "מה רואים בתמונה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🐶" },
+      "lang": "en",
+      "accept": ["dog"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות, והראשונה היא `d`.",
+      "explain": "כותבים `dog`."
+    },
+    {
+      "type": "text",
+      "prompt": "מה רואים בתמונה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🎩" },
+      "lang": "en",
+      "accept": ["hat"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות, והראשונה היא `h`.",
+      "explain": "כותבים `hat`."
+    },
+    {
+      "type": "text",
+      "prompt": "מה רואים בתמונה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🛏️" },
+      "lang": "en",
+      "accept": ["bed"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות, והראשונה היא `b`.",
+      "explain": "כותבים `bed`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "🚌" },
+      "sentence": "b___s",
+      "lang": "en",
+      "accept": ["u"],
+      "spelling": "strict",
+      "hint": "האות נראית כמו כוס.",
+      "explain": "המילה המלאה: `bus`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "pen",
+      "accept": ["pen"],
+      "hint": "כותבים איתו.",
+      "explain": "`pen` פירושה עט."
+    },
+    {
+      "type": "text",
+      "prompt": "סדר את האותיות למילה: `p, u, c`",
+      "lang": "en",
+      "accept": ["cup"],
+      "spelling": "strict",
+      "hint": "שותים ממנה. האות הראשונה היא `c`.",
+      "explain": "`cup` פירושה כוס."
+    },
+    {
+      "type": "text",
+      "prompt": "מה רואים בתמונה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🎒" },
+      "lang": "en",
+      "accept": ["bag", "backpack"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות, והראשונה היא `b`.",
+      "explain": "כותבים `bag`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את המילה לפי התמונה",
+      "figure": { "kind": "emoji", "value": "☀️" },
+      "sentence": "The ___ is hot.",
+      "lang": "en",
+      "accept": ["sun"],
+      "spelling": "strict",
+      "hint": "היא זורחת בשמיים. שלוש אותיות.",
+      "explain": "`The sun is hot` פירושו: השמש חמה."
+    }
+  ],
+  "exam": [
+    {
+      "type": "text",
+      "prompt": "מה הפירוש של `bus`? כתוב בעברית",
+      "accept": ["אוטובוס"],
+      "hint": "כלי תחבורה גדול.",
+      "explain": "`bus` הוא אוטובוס."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "dog",
+      "accept": ["dog"],
+      "hint": "חיה שנובחת.",
+      "explain": "`dog` פירושה כלב."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "🖊️" },
+      "sentence": "p___n",
+      "lang": "en",
+      "accept": ["e"],
+      "spelling": "strict",
+      "hint": "האות שבה מתחילה המילה `egg`.",
+      "explain": "המילה המלאה: `pen`."
+    },
+    {
+      "type": "text",
+      "prompt": "מה רואים בתמונה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🐱" },
+      "lang": "en",
+      "accept": ["cat", "kitten"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות, והראשונה היא `c`.",
+      "explain": "כותבים `cat`."
+    },
+    {
+      "type": "text",
+      "prompt": "סדר את האותיות למילה: `t, h, a`",
+      "lang": "en",
+      "accept": ["hat"],
+      "spelling": "strict",
+      "hint": "שמים אותו על הראש. האות הראשונה היא `h`.",
+      "explain": "`hat` פירושה כובע."
+    },
+    {
+      "type": "text",
+      "prompt": "איך אומרים **כוס** באנגלית?",
+      "lang": "en",
+      "accept": ["cup", "glass"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות, והראשונה היא `c`.",
+      "explain": "`cup` היא כוס."
+    }
+  ]
+}

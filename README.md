@@ -17,6 +17,11 @@ appear on the published site. To move it, use the backup buttons on the parent s
 
 The first person to open the parent screen (הורים) chooses its PIN, so set it before handing the game over.
 
+## Publish it
+
+Every push to `main` is checked and then published to GitHub Pages by `.github/workflows/deploy.yml`.
+This needs one setting, once: in the repository, **Settings → Pages → Source → GitHub Actions**.
+
 ## Commands
 
 | Command | What it does |

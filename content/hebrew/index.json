@@ -9,5 +9,106 @@
       "singular-plural"
     ],
     "difficulty": 1
+  },
+  {
+    "id": "hebrew-02",
+    "order": 2,
+    "title": "עבר, הווה, עתיד",
+    "topics": [
+      "verbs",
+      "tenses",
+      "past",
+      "present",
+      "future"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "hebrew-03",
+    "order": 3,
+    "title": "שורש ומשפחות מילים",
+    "topics": [
+      "roots",
+      "word-families"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "hebrew-04",
+    "order": 4,
+    "title": "שם תואר והתאמה",
+    "topics": [
+      "adjectives",
+      "agreement"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "hebrew-05",
+    "order": 5,
+    "title": "מילים נרדפות והפכים",
+    "topics": [
+      "synonyms",
+      "antonyms",
+      "vocabulary"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "hebrew-06",
+    "order": 6,
+    "title": "אותיות שנשמעות דומה",
+    "topics": [
+      "spelling",
+      "homophones",
+      "similar-letters"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "hebrew-07",
+    "order": 7,
+    "title": "אותיות סופיות ואותיות שימוש",
+    "topics": [
+      "final-letters",
+      "prefix-letters",
+      "spelling"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "hebrew-08",
+    "order": 8,
+    "title": "המשפט וסימני הפיסוק",
+    "topics": [
+      "sentences",
+      "punctuation",
+      "question-words",
+      "word-order"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "hebrew-09",
+    "order": 9,
+    "title": "הבנת הנקרא: סיפור",
+    "topics": [
+      "reading-comprehension",
+      "stories",
+      "sequence",
+      "characters"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "hebrew-10",
+    "order": 10,
+    "title": "הבנת הנקרא: טקסט מידע",
+    "topics": [
+      "reading-comprehension",
+      "informational-text",
+      "facts"
+    ],
+    "difficulty": 3
   }
 ]

@@ -1,0 +1,263 @@
+{
+  "id": "english-06",
+  "subject": "english",
+  "world": 2,
+  "order": 6,
+  "title": "אותיות גדולות וקטנות והסדר",
+  "topics": ["capital-letters", "small-letters", "alphabetical-order"],
+  "difficulty": 2,
+  "goal": "להתאים בין אותיות גדולות לקטנות ולדעת את סדר האלף-בית האנגלי",
+  "cards": [
+    {
+      "title": "26 אותיות",
+      "text": "עכשיו אתה מכיר את כל האלף-בית האנגלי. כדאי לשיר אותו לפי הסדר!",
+      "example": "`A B C D E F G H I J K L M N O P Q R S T U V W X Y Z`"
+    },
+    {
+      "title": "אותיות שקל לזהות",
+      "text": "יש אותיות שנראות כמעט אותו דבר בגדול ובקטן.",
+      "example": "`Cc Kk Oo Pp Ss Vv Ww Xx Zz`"
+    },
+    {
+      "title": "אותיות שמשנות צורה",
+      "text": "ויש אותיות שנראות אחרת לגמרי. אותן צריך לזכור.",
+      "example": "`Aa Bb Dd Ee Gg Qq Rr`"
+    },
+    {
+      "title": "ארבע אותיות מבלבלות",
+      "text": "הסתכל לאן פונה הבטן: ימינה או שמאלה, והאם הקו עולה למעלה או יורד למטה.",
+      "example": "`b d p q`"
+    },
+    {
+      "title": "מתי כותבים אות גדולה?",
+      "text": "שם של אדם תמיד מתחיל באות גדולה. גם המילה הראשונה במשפט.",
+      "example": "`Dan` ולא `dan`"
+    }
+  ],
+  "guided": [
+    {
+      "type": "text",
+      "prompt": "כתוב באותיות קטנות: `CAT`",
+      "lang": "en",
+      "accept": ["cat"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "מקלידים את אותן אותיות, בלי `Shift`.",
+      "explain": "`CAT` ו-`cat` הן אותה מילה: חתול."
+    },
+    {
+      "type": "fill",
+      "prompt": "איזו אות חסרה?",
+      "sentence": "D E ___ G H",
+      "lang": "en",
+      "accept": ["f"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `D E F G H`."
+    },
+    {
+      "type": "text",
+      "prompt": "השם כתוב באות קטנה. כתוב אותו נכון: `dan`",
+      "lang": "en",
+      "accept": ["Dan"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "רק האות הראשונה צריכה להיות גדולה.",
+      "explain": "שם של אדם מתחיל באות גדולה."
+    }
+  ],
+  "practice": [
+    {
+      "type": "text",
+      "prompt": "כתוב באותיות קטנות: `DOG`",
+      "lang": "en",
+      "accept": ["dog"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "מקלידים את אותן אותיות, בלי `Shift`.",
+      "explain": "`DOG` ו-`dog` הן אותה מילה: כלב."
+    },
+    {
+      "type": "text",
+      "prompt": "כתוב באותיות גדולות: `egg`",
+      "lang": "en",
+      "accept": ["EGG"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "מחזיקים את `Shift` כל הזמן.",
+      "explain": "`egg` ו-`EGG` הן אותה מילה: ביצה."
+    },
+    {
+      "type": "text",
+      "prompt": "כתוב באותיות קטנות: `BRQ`",
+      "lang": "en",
+      "accept": ["brq"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "אלה אותיות שמשנות צורה. חשוב על כל אחת לבד.",
+      "explain": "`B` היא `b`, `R` היא `r`, `Q` היא `q`."
+    },
+    {
+      "type": "fill",
+      "prompt": "איזו אות חסרה?",
+      "sentence": "L M N ___ P",
+      "lang": "en",
+      "accept": ["o"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `L M N O P`."
+    },
+    {
+      "type": "fill",
+      "prompt": "איזו אות חסרה?",
+      "sentence": "S T ___ V W",
+      "lang": "en",
+      "accept": ["u"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `S T U V W`."
+    },
+    {
+      "type": "fill",
+      "prompt": "איזו אות קטנה חסרה?",
+      "sentence": "e f g ___ i",
+      "lang": "en",
+      "accept": ["h"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "כל האותיות בשורה קטנות. אמור אותן בקול לפי הסדר.",
+      "explain": "הסדר הוא `e f g h i`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות נמצאת בין `P` ל-`R`?",
+      "lang": "en",
+      "accept": ["q"],
+      "spelling": "strict",
+      "hint": "זאת האות שתמיד אוהבת ללכת עם `u`.",
+      "explain": "הסדר הוא `P Q R`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה ראשונה לפי הסדר? `K, D, T`",
+      "lang": "en",
+      "accept": ["d"],
+      "spelling": "strict",
+      "hint": "התחל לשיר מהאות `A`. לאיזו מהן תגיע ראשונה?",
+      "explain": "`D` היא האות הרביעית."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה אחרונה לפי הסדר? `H, W, M`",
+      "lang": "en",
+      "accept": ["w"],
+      "spelling": "strict",
+      "hint": "איזו מהן הכי קרובה לסוף?",
+      "explain": "הסדר הוא `H`, `M`, `W`."
+    },
+    {
+      "type": "text",
+      "prompt": "מה האות האחרונה באלף-בית האנגלי?",
+      "lang": "en",
+      "accept": ["z"],
+      "spelling": "strict",
+      "hint": "איתה מתחילה המילה זברה באנגלית.",
+      "explain": "האלף-בית מתחיל ב-`A` ומסתיים ב-`Z`."
+    },
+    {
+      "type": "math",
+      "prompt": "כמה אותיות יש באלף-בית האנגלי?",
+      "answer": "26",
+      "hint": "ארבע יותר מהאלף-בית העברי, שיש בו 22.",
+      "explain": "באנגלית יש 26 אותיות."
+    },
+    {
+      "type": "text",
+      "prompt": "לאיזו אות קטנה יש בטן שפונה ימינה ורגל שיורדת למטה? `b, d, p, q`",
+      "lang": "en",
+      "accept": ["p"],
+      "spelling": "strict",
+      "hint": "איתה מתחילה המילה פיצה באנגלית.",
+      "explain": "ל-`p` וגם ל-`q` יש רגל שיורדת, אבל הבטן של `q` פונה שמאלה."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו מילה באה ראשונה במילון? `cat, apple, ball`",
+      "lang": "en",
+      "accept": ["apple"],
+      "spelling": "strict",
+      "hint": "במילון המילים מסודרות לפי האות הראשונה.",
+      "explain": "`apple` מתחילה ב-`a`, שהיא האות הראשונה."
+    },
+    {
+      "type": "text",
+      "prompt": "השם כתוב באות קטנה. כתוב אותו נכון: `anna`",
+      "lang": "en",
+      "accept": ["Anna"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "רק האות הראשונה צריכה להיות גדולה.",
+      "explain": "שם של אדם מתחיל באות גדולה."
+    }
+  ],
+  "exam": [
+    {
+      "type": "text",
+      "prompt": "כתוב באותיות קטנות: `HAT`",
+      "lang": "en",
+      "accept": ["hat"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "מקלידים בלי `Shift`.",
+      "explain": "`HAT` ו-`hat` הן אותה מילה: כובע."
+    },
+    {
+      "type": "text",
+      "prompt": "כתוב באותיות גדולות: `bed`",
+      "lang": "en",
+      "accept": ["BED"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "מחזיקים את `Shift` כל הזמן.",
+      "explain": "`bed` ו-`BED` הן אותה מילה: מיטה."
+    },
+    {
+      "type": "fill",
+      "prompt": "איזו אות חסרה?",
+      "sentence": "G H ___ J K",
+      "lang": "en",
+      "accept": ["i"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `G H I J K`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות נמצאת בין `L` ל-`N`?",
+      "lang": "en",
+      "accept": ["m"],
+      "spelling": "strict",
+      "hint": "איתה מתחילה המילה ירח באנגלית.",
+      "explain": "הסדר הוא `L M N`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה ראשונה לפי הסדר? `S, G, N`",
+      "lang": "en",
+      "accept": ["g"],
+      "spelling": "strict",
+      "hint": "התחל לשיר מהאות `A`.",
+      "explain": "הסדר הוא `G`, `N`, `S`."
+    },
+    {
+      "type": "text",
+      "prompt": "השם כתוב באות קטנה. כתוב אותו נכון: `tom`",
+      "lang": "en",
+      "accept": ["Tom"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "רק האות הראשונה צריכה להיות גדולה.",
+      "explain": "שם של אדם מתחיל באות גדולה."
+    }
+  ]
+}

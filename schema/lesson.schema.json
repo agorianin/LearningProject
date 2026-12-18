@@ -14,6 +14,22 @@
     "topics": { "type": "array", "minItems": 1, "items": { "type": "string", "pattern": "^[a-z0-9-]+$" }, "description": "English slugs, used to avoid repeating topics" },
     "difficulty": { "type": "integer", "enum": [1, 2, 3, 4, 5] },
     "goal": { "type": "string", "minLength": 10, "maxLength": 140, "description": "Completes the sentence: in this lesson you will learn..." },
+    "passages": {
+      "type": "array",
+      "description": "Reading texts. Questions show one by its id.",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "text"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z]+$" },
+          "title": { "type": "string", "maxLength": 45 },
+          "text": { "type": "string", "minLength": 60, "maxLength": 750 }
+        }
+      }
+    },
     "cards": { "type": "array", "minItems": 3, "maxItems": 5, "items": { "$ref": "#/$defs/card" } },
     "guided": { "type": "array", "minItems": 3, "maxItems": 3, "items": { "$ref": "#/$defs/question" } },
     "practice": { "type": "array", "minItems": 14, "maxItems": 14, "items": { "$ref": "#/$defs/question" }, "description": "Ordered from easy to hard" },
@@ -35,8 +51,12 @@
       "anyOf": [
         { "$ref": "#/$defs/emojiFigure" },
         { "$ref": "#/$defs/lettersFigure" },
+        { "$ref": "#/$defs/wordsFigure" },
         { "$ref": "#/$defs/programFigure" },
-        { "$ref": "#/$defs/sumFigure" }
+        { "$ref": "#/$defs/sumFigure" },
+        { "$ref": "#/$defs/stepsFigure" },
+        { "$ref": "#/$defs/columnFigure" },
+        { "$ref": "#/$defs/fractionFigure" }
       ]
     },
     "emojiFigure": {
@@ -82,12 +102,64 @@
         "check": { "type": "string", "enum": ["reach", "missing"] }
       }
     },
+    "wordsFigure": {
+      "type": "object",
+      "description": "English words with a picture and the Hebrew meaning. Clicking a word says it aloud.",
+      "additionalProperties": false,
+      "required": ["kind", "items"],
+      "properties": {
+        "kind": { "const": "words" },
+        "items": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["word", "emoji", "he"],
+            "properties": {
+              "word": { "type": "string", "maxLength": 24 },
+              "emoji": { "type": "string" },
+              "he": { "type": "string", "maxLength": 24 }
+            }
+          }
+        }
+      }
+    },
     "sumFigure": {
       "type": "object",
       "description": "Repeated addition, such as 5 + 5 + 5. times may be a {placeholder}.",
       "additionalProperties": false,
       "required": ["kind", "value", "times"],
       "properties": { "kind": { "const": "sum" }, "value": { "type": "integer" }, "times": { "type": "string" } }
+    },
+    "stepsFigure": {
+      "type": "object",
+      "description": "Numbered lines in plain words, for algorithms the robot does not run, such as variables. Placeholders allowed.",
+      "additionalProperties": false,
+      "required": ["kind", "lines"],
+      "properties": {
+        "kind": { "const": "steps" },
+        "lines": { "type": "array", "minItems": 1, "maxItems": 8, "items": { "type": "string", "maxLength": 60 } }
+      }
+    },
+    "columnFigure": {
+      "type": "object",
+      "description": "Column addition or subtraction. rows are whole numbers or {placeholders}.",
+      "additionalProperties": false,
+      "required": ["kind", "rows", "op"],
+      "properties": {
+        "kind": { "const": "column" },
+        "rows": { "type": "array", "minItems": 2, "maxItems": 3, "items": { "type": "string", "maxLength": 6 } },
+        "op": { "type": "string", "enum": ["+", "-"] }
+      }
+    },
+    "fractionFigure": {
+      "type": "object",
+      "description": "A bar cut into equal parts, some of them filled. Numbers or {placeholders}.",
+      "additionalProperties": false,
+      "required": ["kind", "parts", "filled"],
+      "properties": { "kind": { "const": "fraction" }, "parts": { "type": "string" }, "filled": { "type": "string" } }
     },
     "grid": {
       "type": "array",
@@ -113,6 +185,7 @@
       "required": ["type", "prompt", "answer", "hint", "explain"],
       "properties": {
         "type": { "const": "math" },
+        "passage": { "type": "string", "description": "id of a passage to show next to the question" },
         "prompt": { "type": "string", "maxLength": 200 },
         "figure": { "$ref": "#/$defs/figure" },
         "vars": {
@@ -152,6 +225,7 @@
       "required": ["type", "prompt", "accept", "hint", "explain"],
       "properties": {
         "type": { "const": "text" },
+        "passage": { "type": "string", "description": "id of a passage to show next to the question" },
         "prompt": { "type": "string", "maxLength": 200 },
         "figure": { "$ref": "#/$defs/figure" },
         "lang": { "$ref": "#/$defs/lang" },
@@ -168,6 +242,7 @@
       "required": ["type", "prompt", "sentence", "accept", "hint", "explain"],
       "properties": {
         "type": { "const": "fill" },
+        "passage": { "type": "string", "description": "id of a passage to show next to the question" },
         "prompt": { "type": "string", "maxLength": 120 },
         "figure": { "$ref": "#/$defs/figure" },
         "sentence": { "type": "string", "maxLength": 160, "description": "Contains ___ exactly once. No backticks; lang sets the direction." },
@@ -195,7 +270,7 @@
     },
     "robotQuestion": {
       "type": "object",
-      "description": "The player types commands. Any route that reaches D within maxCommands is accepted.",
+      "description": "The player types commands. Any route that reaches D within maxCommands is accepted. Loops, conditions and own commands are described in js/engine/robot.js. Give a solution when plain moves need more than maxCommands.",
       "additionalProperties": false,
       "required": ["type", "prompt", "grid", "maxCommands", "hint", "explain"],
       "properties": {
@@ -203,6 +278,7 @@
         "prompt": { "type": "string", "maxLength": 200 },
         "grid": { "$ref": "#/$defs/grid" },
         "maxCommands": { "type": "integer", "minimum": 1, "maximum": 12 },
+        "solution": { "type": "array", "minItems": 1, "maxItems": 12, "items": { "type": "string" } },
         "hint": { "$ref": "#/$defs/hint" },
         "explain": { "$ref": "#/$defs/explain" }
       }
@@ -214,6 +290,7 @@
       "required": ["type", "prompt", "options", "answer", "hint", "explain"],
       "properties": {
         "type": { "const": "choice" },
+        "passage": { "type": "string", "description": "id of a passage to show next to the question" },
         "prompt": { "type": "string", "maxLength": 200 },
         "figure": { "$ref": "#/$defs/figure" },
         "options": { "type": "array", "minItems": 3, "maxItems": 4, "items": { "type": "string", "maxLength": 60 } },

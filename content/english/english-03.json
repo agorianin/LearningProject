@@ -1,0 +1,272 @@
+{
+  "id": "english-03",
+  "subject": "english",
+  "world": 1,
+  "order": 3,
+  "title": "האותיות K עד O",
+  "topics": ["letters-k-to-o", "uppercase", "lowercase"],
+  "difficulty": 1,
+  "goal": "להכיר את האותיות `K L M N O`, לשמוע אותן ולהקליד אותן",
+  "cards": [
+    {
+      "title": "עוד חמש אותיות",
+      "text": "הגענו לאמצע האלף-בית! אחרי `J` באות האותיות האלה.",
+      "example": "`K L M N O`"
+    },
+    {
+      "title": "האותיות K ו-L",
+      "text": "לחץ על אות כדי לשמוע אותה. ה-`l` הקטנה היא קו אחד גבוה. אל תתבלבל עם `I` גדולה!",
+      "figure": {
+        "kind": "letters",
+        "items": [
+          { "big": "K", "small": "k", "word": "key", "emoji": "🔑", "he": "מפתח" },
+          { "big": "L", "small": "l", "word": "lion", "emoji": "🦁", "he": "אריה" }
+        ]
+      }
+    },
+    {
+      "title": "האותיות M ו-N",
+      "text": "ל-`m` הקטנה יש שתי גבעות, ול-`n` הקטנה יש רק גבעה אחת.",
+      "figure": {
+        "kind": "letters",
+        "items": [
+          { "big": "M", "small": "m", "word": "moon", "emoji": "🌙", "he": "ירח" },
+          { "big": "N", "small": "n", "word": "nose", "emoji": "👃", "he": "אף" }
+        ]
+      }
+    },
+    {
+      "title": "האות O",
+      "text": "האות `O` נראית אותו דבר בגדול ובקטן. היא גם דומה למספר 0, אבל היא אות.",
+      "figure": {
+        "kind": "letters",
+        "items": [{ "big": "O", "small": "o", "word": "orange", "emoji": "🍊", "he": "תפוז" }]
+      }
+    }
+  ],
+  "guided": [
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `K`",
+      "lang": "en",
+      "accept": ["k"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה האמצעית, מימין ל-`J`.",
+      "explain": "זאת האות `K`, כמו במילה `key`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `M`",
+      "lang": "en",
+      "accept": ["m"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "יש לה שתי גבעות. מקלידים אותה בלי `Shift`.",
+      "explain": "`M` היא אות גדולה, `m` היא אות קטנה."
+    },
+    {
+      "type": "text",
+      "prompt": "באיזו אות מתחילה המילה `lion`?",
+      "figure": { "kind": "emoji", "value": "🦁" },
+      "lang": "en",
+      "accept": ["l"],
+      "spelling": "strict",
+      "hint": "אנגלית קוראים משמאל לימין. הסתכל על האות השמאלית ביותר.",
+      "explain": "`lion` מתחילה באות `L`. הפירוש הוא אריה."
+    }
+  ],
+  "practice": [
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `L`",
+      "lang": "en",
+      "accept": ["l"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה האמצעית, מימין ל-`K`.",
+      "explain": "זאת האות `L`, כמו במילה `lion`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `N`",
+      "lang": "en",
+      "accept": ["n"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה התחתונה, מימין ל-`B`.",
+      "explain": "זאת האות `N`, כמו במילה `nose`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "K. As in key.",
+      "accept": ["k"],
+      "hint": "במילה לדוגמה יש מפתח 🔑",
+      "explain": "זאת האות `K`, כמו במילה `key`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "M. As in moon.",
+      "accept": ["m"],
+      "hint": "במילה לדוגמה יש ירח 🌙",
+      "explain": "זאת האות `M`, כמו במילה `moon`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "O. As in orange.",
+      "accept": ["o"],
+      "hint": "במילה לדוגמה יש תפוז 🍊",
+      "explain": "זאת האות `O`, כמו במילה `orange`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הגדולה של `k`",
+      "lang": "en",
+      "accept": ["K"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "קו ארוך, זרוע אחת למעלה ורגל אחת למטה. מחזיקים `Shift` ולוחצים על האות.",
+      "explain": "`k` היא אות קטנה, `K` היא אות גדולה."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `N`",
+      "lang": "en",
+      "accept": ["n"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "יש לה גבעה אחת. מקלידים אותה בלי `Shift`.",
+      "explain": "`N` היא אות גדולה, `n` היא אות קטנה."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `L`",
+      "lang": "en",
+      "accept": ["l"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "קו אחד ישר וגבוה. מקלידים אותה בלי `Shift`.",
+      "explain": "`L` היא אות גדולה, `l` היא אות קטנה."
+    },
+    {
+      "type": "fill",
+      "prompt": "איזו אות חסרה?",
+      "sentence": "K L M ___ O",
+      "lang": "en",
+      "accept": ["n"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `K L M N O`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה אחרי `K`?",
+      "lang": "en",
+      "accept": ["l"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `J K L M N`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה אחרי `J`?",
+      "lang": "en",
+      "accept": ["k"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `I J K L M`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🌙" },
+      "sentence": "___oon",
+      "lang": "en",
+      "accept": ["m"],
+      "spelling": "strict",
+      "hint": "באנגלית המילה ירח מתחילה באות שבאה אחרי `L`.",
+      "explain": "ירח באנגלית: `moon`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "👃" },
+      "sentence": "___ose",
+      "lang": "en",
+      "accept": ["n"],
+      "spelling": "strict",
+      "hint": "באנגלית המילה אף מתחילה באות שבאה אחרי `M`.",
+      "explain": "אף באנגלית: `nose`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו מילה מתחילה באות `M`? כתוב אותה: `lion, key, moon`",
+      "lang": "en",
+      "accept": ["moon"],
+      "spelling": "strict",
+      "hint": "אנגלית קוראים משמאל לימין. הסתכל על האות השמאלית ביותר בכל מילה.",
+      "explain": "המילה `moon` מתחילה ב-`m`, שהיא `M` קטנה."
+    }
+  ],
+  "exam": [
+    {
+      "type": "fill",
+      "prompt": "איזו אות קטנה חסרה?",
+      "sentence": "k ___ m n o",
+      "lang": "en",
+      "accept": ["l"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "כל האותיות בשורה קטנות. אמור אותן בקול לפי הסדר.",
+      "explain": "הסדר הוא `k l m n o`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "L. As in lion.",
+      "accept": ["l"],
+      "hint": "במילה לדוגמה יש אריה 🦁",
+      "explain": "זאת האות `L`, כמו במילה `lion`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הגדולה של `n`",
+      "lang": "en",
+      "accept": ["N"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "שני קווים ישרים, וקו אלכסוני ביניהם. מחזיקים `Shift` ולוחצים על האות.",
+      "explain": "`n` היא אות קטנה, `N` היא אות גדולה."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🔑" },
+      "sentence": "___ey",
+      "lang": "en",
+      "accept": ["k"],
+      "spelling": "strict",
+      "hint": "באנגלית המילה מפתח מתחילה באות שבאה אחרי `J`.",
+      "explain": "מפתח באנגלית: `key`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה לפני `O`?",
+      "lang": "en",
+      "accept": ["n"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר, ועצור רגע לפני האות הזאת.",
+      "explain": "הסדר הוא `L M N O P`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `K`",
+      "lang": "en",
+      "accept": ["k"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "קו ארוך ושתי זרועות קטנות. מקלידים אותה בלי `Shift`.",
+      "explain": "`K` היא אות גדולה, `k` היא אות קטנה."
+    }
+  ]
+}

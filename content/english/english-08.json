@@ -1,0 +1,269 @@
+{
+  "id": "english-08",
+  "subject": "english",
+  "world": 2,
+  "order": 8,
+  "title": "המספרים 1 עד 10",
+  "topics": ["numbers", "one-to-ten", "counting"],
+  "difficulty": 2,
+  "goal": "לספור באנגלית מ-1 עד 10, ולקרוא ולכתוב את המספרים במילים",
+  "cards": [
+    {
+      "title": "1, 2, 3",
+      "text": "לחץ על כל מילה ואמור אותה בקול.",
+      "figure": {
+        "kind": "words",
+        "items": [
+          { "word": "one", "emoji": "1️⃣", "he": "אחת" },
+          { "word": "two", "emoji": "2️⃣", "he": "שתיים" },
+          { "word": "three", "emoji": "3️⃣", "he": "שלוש" }
+        ]
+      }
+    },
+    {
+      "title": "4, 5, 6",
+      "text": "שים לב: `four` וגם `five` מתחילות באות `f`.",
+      "figure": {
+        "kind": "words",
+        "items": [
+          { "word": "four", "emoji": "4️⃣", "he": "ארבע" },
+          { "word": "five", "emoji": "5️⃣", "he": "חמש" },
+          { "word": "six", "emoji": "6️⃣", "he": "שש" }
+        ]
+      }
+    },
+    {
+      "title": "7, 8, 9, 10",
+      "text": "עוד ארבעה מספרים, ואתה יודע לספור עד עשר!",
+      "figure": {
+        "kind": "words",
+        "items": [
+          { "word": "seven", "emoji": "7️⃣", "he": "שבע" },
+          { "word": "eight", "emoji": "8️⃣", "he": "שמונה" },
+          { "word": "nine", "emoji": "9️⃣", "he": "תשע" },
+          { "word": "ten", "emoji": "🔟", "he": "עשר" }
+        ]
+      }
+    },
+    {
+      "title": "אותיות ששותקות",
+      "text": "בחלק מהמילים יש אותיות שלא שומעים. צריך לזכור איך כותבים אותן.",
+      "example": "ב-`two` לא שומעים את `w`. ב-`eight` לא שומעים את `gh`."
+    },
+    {
+      "title": "יותר מאחד? מוסיפים s",
+      "text": "כשיש יותר מדבר אחד מוסיפים בסוף המילה את האות `s`.",
+      "example": "`one cat`, `two cats`, `three cats`"
+    }
+  ],
+  "guided": [
+    {
+      "type": "math",
+      "prompt": "איזה מספר זה? `three`",
+      "answer": "3",
+      "hint": "זה המספר שבא אחרי `two`.",
+      "explain": "`three` הוא 3."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "1️⃣" },
+      "sentence": "o___e",
+      "lang": "en",
+      "accept": ["n"],
+      "spelling": "strict",
+      "hint": "לאות הקטנה יש גבעה אחת.",
+      "explain": "המילה המלאה: `one`."
+    },
+    {
+      "type": "text",
+      "prompt": "כתוב את המספר במילה באנגלית: 2",
+      "lang": "en",
+      "accept": ["two"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות: `t`, אחריה אות ששותקת, ואז `o`.",
+      "explain": "2 הוא `two`."
+    }
+  ],
+  "practice": [
+    {
+      "type": "math",
+      "prompt": "איזה מספר זה? `five`",
+      "answer": "5",
+      "hint": "כמה אצבעות יש ביד אחת?",
+      "explain": "`five` הוא 5."
+    },
+    {
+      "type": "math",
+      "prompt": "איזה מספר זה? `eight`",
+      "answer": "8",
+      "hint": "כמה זרועות יש לתמנון?",
+      "explain": "`eight` הוא 8."
+    },
+    {
+      "type": "math",
+      "prompt": "איזה מספר זה? `nine`",
+      "answer": "9",
+      "hint": "זה המספר שבא לפני `ten`.",
+      "explain": "`nine` הוא 9."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "seven",
+      "accept": ["seven", "7"],
+      "hint": "כמספר הימים בשבוע.",
+      "explain": "`seven` פירושה שבע."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "four",
+      "accept": ["four", "4"],
+      "hint": "כמספר הרגליים של כלב.",
+      "explain": "`four` פירושה ארבע."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "ten",
+      "accept": ["ten", "10"],
+      "hint": "כמספר האצבעות בשתי הידיים.",
+      "explain": "`ten` פירושה עשר."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "5️⃣" },
+      "sentence": "f___ve",
+      "lang": "en",
+      "accept": ["i"],
+      "spelling": "strict",
+      "hint": "לאות הקטנה יש נקודה למעלה.",
+      "explain": "המילה המלאה: `five`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "6️⃣" },
+      "sentence": "si___",
+      "lang": "en",
+      "accept": ["x"],
+      "spelling": "strict",
+      "hint": "שני קווים שנפגשים באמצע.",
+      "explain": "המילה המלאה: `six`."
+    },
+    {
+      "type": "text",
+      "prompt": "כתוב את המספר במילה באנגלית: 1",
+      "lang": "en",
+      "accept": ["one"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות, והראשונה היא `o`.",
+      "explain": "1 הוא `one`."
+    },
+    {
+      "type": "text",
+      "prompt": "כתוב את המספר במילה באנגלית: 6",
+      "lang": "en",
+      "accept": ["six"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות, והראשונה היא `s`.",
+      "explain": "6 הוא `six`."
+    },
+    {
+      "type": "text",
+      "prompt": "כמה יש בתמונה? כתוב במילה באנגלית",
+      "figure": { "kind": "emoji", "value": "🐱🐱🐱" },
+      "lang": "en",
+      "accept": ["three"],
+      "spelling": "strict",
+      "hint": "חמש אותיות, והראשונות הן `th`.",
+      "explain": "יש 3, ובאנגלית `three`."
+    },
+    {
+      "type": "text",
+      "prompt": "כמה יש בתמונה? כתוב במילה באנגלית",
+      "figure": { "kind": "emoji", "value": "⭐⭐⭐⭐⭐" },
+      "lang": "en",
+      "accept": ["five"],
+      "spelling": "strict",
+      "hint": "ארבע אותיות, והראשונה היא `f`.",
+      "explain": "יש 5, ובאנגלית `five`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזה מספר בא אחרי `six`? כתוב במילה באנגלית",
+      "lang": "en",
+      "accept": ["seven"],
+      "spelling": "strict",
+      "hint": "ספור בקול: `four`, `five`, `six`...",
+      "explain": "אחרי `six` בא `seven`."
+    },
+    {
+      "type": "text",
+      "prompt": "כמה זה `two + two`? כתוב במילה באנגלית",
+      "lang": "en",
+      "accept": ["four"],
+      "spelling": "strict",
+      "hint": "קודם חשב כמה זה, ואז כתוב באנגלית. האות הראשונה היא `f`.",
+      "explain": "`two + two = four`"
+    }
+  ],
+  "exam": [
+    {
+      "type": "math",
+      "prompt": "איזה מספר זה? `seven`",
+      "answer": "7",
+      "hint": "כמספר הימים בשבוע.",
+      "explain": "`seven` הוא 7."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "three",
+      "accept": ["three", "3"],
+      "hint": "זה המספר שבא אחרי `two`.",
+      "explain": "`three` פירושה שלוש."
+    },
+    {
+      "type": "text",
+      "prompt": "כתוב את המספר במילה באנגלית: 10",
+      "lang": "en",
+      "accept": ["ten"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות, והראשונה היא `t`.",
+      "explain": "10 הוא `ten`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "9️⃣" },
+      "sentence": "ni___e",
+      "lang": "en",
+      "accept": ["n"],
+      "spelling": "strict",
+      "hint": "לאות הקטנה יש גבעה אחת.",
+      "explain": "המילה המלאה: `nine`."
+    },
+    {
+      "type": "text",
+      "prompt": "כמה יש בתמונה? כתוב במילה באנגלית",
+      "figure": { "kind": "emoji", "value": "🐟🐟" },
+      "lang": "en",
+      "accept": ["two"],
+      "spelling": "strict",
+      "hint": "יש במילה אות ששותקת.",
+      "explain": "יש 2, ובאנגלית `two`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזה מספר בא לפני `five`? כתוב במילה באנגלית",
+      "lang": "en",
+      "accept": ["four"],
+      "spelling": "strict",
+      "hint": "ספור בקול: `one`, `two`, `three`...",
+      "explain": "לפני `five` בא `four`."
+    }
+  ]
+}

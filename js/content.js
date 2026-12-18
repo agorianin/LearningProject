@@ -1,4 +1,6 @@
 // Downloads lesson files. Paths are relative, so the game works under any folder or address.
+import { withPassages } from './engine/questions.js';
+
 const ROOT = new URL('../content/', import.meta.url);
 
 async function getJson(path) {
@@ -16,7 +18,7 @@ export async function loadCatalog() {
 const cache = new Map();
 export function loadLesson(id) {
   if (!cache.has(id)) {
-    const request = getJson(`${id.split('-')[0]}/${id}.json`);
+    const request = getJson(`${id.split('-')[0]}/${id}.json`).then(withPassages);
     cache.set(id, request);
     request.catch(() => cache.delete(id));
   }

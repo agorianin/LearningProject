@@ -1,0 +1,272 @@
+{
+  "id": "english-02",
+  "subject": "english",
+  "world": 1,
+  "order": 2,
+  "title": "האותיות F עד J",
+  "topics": ["letters-f-to-j", "uppercase", "lowercase"],
+  "difficulty": 1,
+  "goal": "להכיר את האותיות `F G H I J`, לשמוע אותן ולהקליד אותן",
+  "cards": [
+    {
+      "title": "חמש אותיות חדשות",
+      "text": "אחרי `E` באות חמש אותיות חדשות. אמור אותן בקול לפי הסדר, כמו שיר.",
+      "example": "`F G H I J`"
+    },
+    {
+      "title": "האותיות F ו-G",
+      "text": "לחץ על אות כדי לשמוע אותה. שים לב: ל-`g` הקטנה יש זנב שיורד מתחת לשורה.",
+      "figure": {
+        "kind": "letters",
+        "items": [
+          { "big": "F", "small": "f", "word": "fish", "emoji": "🐟", "he": "דג" },
+          { "big": "G", "small": "g", "word": "goat", "emoji": "🐐", "he": "עז" }
+        ]
+      }
+    },
+    {
+      "title": "האותיות H ו-I",
+      "text": "האות `H` נשמעת כמו ה בעברית. האות `I` הגדולה היא קו ישר, ולקטנה יש נקודה למעלה.",
+      "figure": {
+        "kind": "letters",
+        "items": [
+          { "big": "H", "small": "h", "word": "hat", "emoji": "🎩", "he": "כובע" },
+          { "big": "I", "small": "i", "word": "ice", "emoji": "🧊", "he": "קרח" }
+        ]
+      }
+    },
+    {
+      "title": "האות J",
+      "text": "האות `J` נשמעת כמו ג עם גרש, כמו בתחילת המילה ג׳ירפה. גם לקטנה יש נקודה, וגם זנב.",
+      "figure": {
+        "kind": "letters",
+        "items": [{ "big": "J", "small": "j", "word": "juice", "emoji": "🧃", "he": "מיץ" }]
+      }
+    }
+  ],
+  "guided": [
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `F`",
+      "lang": "en",
+      "accept": ["f"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה האמצעית, מימין ל-`D`.",
+      "explain": "זאת האות `F`, כמו במילה `fish`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `G`",
+      "lang": "en",
+      "accept": ["g"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "יש לה זנב שיורד מתחת לשורה. מקלידים אותה בלי `Shift`.",
+      "explain": "`G` היא אות גדולה, `g` היא אות קטנה."
+    },
+    {
+      "type": "text",
+      "prompt": "באיזו אות מתחילה המילה `hat`?",
+      "figure": { "kind": "emoji", "value": "🎩" },
+      "lang": "en",
+      "accept": ["h"],
+      "spelling": "strict",
+      "hint": "אנגלית קוראים משמאל לימין. הסתכל על האות השמאלית ביותר.",
+      "explain": "`hat` מתחילה באות `H`. הפירוש הוא כובע."
+    }
+  ],
+  "practice": [
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `H`",
+      "lang": "en",
+      "accept": ["h"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה האמצעית, מימין ל-`G`.",
+      "explain": "זאת האות `H`, כמו במילה `hat`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `J`",
+      "lang": "en",
+      "accept": ["j"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה האמצעית, מימין ל-`H`.",
+      "explain": "זאת האות `J`, כמו במילה `juice`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "F. As in fish.",
+      "accept": ["f"],
+      "hint": "במילה לדוגמה יש דג 🐟",
+      "explain": "זאת האות `F`, כמו במילה `fish`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "G. As in goat.",
+      "accept": ["g"],
+      "hint": "במילה לדוגמה יש עז 🐐",
+      "explain": "זאת האות `G`, כמו במילה `goat`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "I. As in ice.",
+      "accept": ["i"],
+      "hint": "במילה לדוגמה יש קרח 🧊",
+      "explain": "זאת האות `I`, כמו במילה `ice`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הגדולה של `h`",
+      "lang": "en",
+      "accept": ["H"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו סולם עם שלב אחד. מחזיקים `Shift` ולוחצים על האות.",
+      "explain": "`h` היא אות קטנה, `H` היא אות גדולה."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `F`",
+      "lang": "en",
+      "accept": ["f"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו מקל הליכה עם קו קטן באמצע. מקלידים אותה בלי `Shift`.",
+      "explain": "`F` היא אות גדולה, `f` היא אות קטנה."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `J`",
+      "lang": "en",
+      "accept": ["j"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "יש לה נקודה למעלה וזנב שיורד למטה. מקלידים אותה בלי `Shift`.",
+      "explain": "`J` היא אות גדולה, `j` היא אות קטנה."
+    },
+    {
+      "type": "fill",
+      "prompt": "איזו אות חסרה?",
+      "sentence": "F G ___ I J",
+      "lang": "en",
+      "accept": ["h"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `F G H I J`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה אחרי `F`?",
+      "lang": "en",
+      "accept": ["g"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `E F G H I`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה אחרי `E`?",
+      "lang": "en",
+      "accept": ["f"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `D E F G H`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🐐" },
+      "sentence": "___oat",
+      "lang": "en",
+      "accept": ["g"],
+      "spelling": "strict",
+      "hint": "באנגלית המילה עז מתחילה באות שבאה אחרי `F`.",
+      "explain": "עז באנגלית: `goat`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🧃" },
+      "sentence": "___uice",
+      "lang": "en",
+      "accept": ["j"],
+      "spelling": "strict",
+      "hint": "באנגלית המילה מיץ מתחילה באות שבאה אחרי `I`.",
+      "explain": "מיץ באנגלית: `juice`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו מילה מתחילה באות `F`? כתוב אותה: `hat, fish, goat`",
+      "lang": "en",
+      "accept": ["fish"],
+      "spelling": "strict",
+      "hint": "אנגלית קוראים משמאל לימין. הסתכל על האות השמאלית ביותר בכל מילה.",
+      "explain": "המילה `fish` מתחילה ב-`f`, שהיא `F` קטנה."
+    }
+  ],
+  "exam": [
+    {
+      "type": "fill",
+      "prompt": "איזו אות קטנה חסרה?",
+      "sentence": "f g h ___ j",
+      "lang": "en",
+      "accept": ["i"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "כל האותיות בשורה קטנות. אמור אותן בקול לפי הסדר.",
+      "explain": "הסדר הוא `f g h i j`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "H. As in hat.",
+      "accept": ["h"],
+      "hint": "במילה לדוגמה יש כובע 🎩",
+      "explain": "זאת האות `H`, כמו במילה `hat`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הגדולה של `g`",
+      "lang": "en",
+      "accept": ["G"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו `C` עם מדף קטן. מחזיקים `Shift` ולוחצים על האות.",
+      "explain": "`g` היא אות קטנה, `G` היא אות גדולה."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🐟" },
+      "sentence": "___ish",
+      "lang": "en",
+      "accept": ["f"],
+      "spelling": "strict",
+      "hint": "באנגלית המילה דג מתחילה באות שבאה אחרי `E`.",
+      "explain": "דג באנגלית: `fish`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה לפני `J`?",
+      "lang": "en",
+      "accept": ["i"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר, ועצור רגע לפני האות הזאת.",
+      "explain": "הסדר הוא `G H I J K`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `H`",
+      "lang": "en",
+      "accept": ["h"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו כיסא. מקלידים אותה בלי `Shift`.",
+      "explain": "`H` היא אות גדולה, `h` היא אות קטנה."
+    }
+  ]
+}

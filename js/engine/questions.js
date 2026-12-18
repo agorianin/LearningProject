@@ -1,7 +1,7 @@
 // Turns question templates from lesson files into concrete questions, and checks answers.
 import { evaluate } from './expr.js';
 import { checkNumber, checkText } from './answers.js';
-import { checkRobot, solve } from './robot.js';
+import { checkMissing, checkRobot, solve } from './robot.js';
 
 export const randomInt = (min, max, rng = Math.random) => min + Math.floor(rng() * (max - min + 1));
 
@@ -37,6 +37,13 @@ function fillIn(value, vars) {
   return value;
 }
 
+/** Puts each reading passage into the questions that refer to it by id. */
+export function withPassages(lesson) {
+  if (!lesson.passages) return lesson;
+  const attach = (q) => (q.passage ? { ...q, passage: lesson.passages.find((p) => p.id === q.passage) } : q);
+  return { ...lesson, guided: lesson.guided.map(attach), practice: lesson.practice.map(attach), exam: lesson.exam.map(attach) };
+}
+
 /** Makes a concrete question: random numbers chosen, placeholders replaced, answer computed. */
 export function instantiate(question, rng = Math.random) {
   if (question.type !== 'math') {
@@ -55,7 +62,7 @@ export function check(question, raw) {
     case 'robot': return checkRobot(raw, question);
     case 'choice': return { status: raw === question.answer ? 'correct' : 'wrong' };
     case 'listen': return checkText(raw, { ...question, lang: 'en', spelling: 'strict' });
-    default: return checkText(raw, question);
+    default: return question.figure?.check === 'missing' ? checkMissing(raw, question.figure) : checkText(raw, question);
   }
 }
 
@@ -63,6 +70,6 @@ export function check(question, raw) {
 export function answerText(question) {
   if (question.type === 'math') return String(question.answer);
   if (question.type === 'choice') return question.answer;
-  if (question.type === 'robot') return solve(question.grid).join('\n');
+  if (question.type === 'robot') return (question.solution ?? solve(question.grid)).join('\n');
   return question.accept[0];
 }

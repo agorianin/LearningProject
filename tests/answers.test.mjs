@@ -54,3 +54,11 @@ test('numbers', () => {
   assert.equal(checkNumber('8', 7).status, 'wrong');
   assert.deepEqual(checkNumber('שבע', 7), { status: 'retry', reason: 'digits' });
 });
+
+test('a punctuation mark can be the answer', () => {
+  const q = { accept: ['סימן שאלה', '?'] };
+  assert.equal(checkText('?', q).status, 'correct');
+  assert.equal(checkText('סימן שאלה', q).status, 'correct');
+  assert.equal(checkText('!', q).status, 'wrong');
+  assert.equal(checkText('?', { accept: ['כן'] }).status, 'retry');
+});

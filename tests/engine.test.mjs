@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { evaluate } from '../js/engine/expr.js';
-import { checkRobot, parseProgram, simulate, solve } from '../js/engine/robot.js';
-import { instantiate } from '../js/engine/questions.js';
+import { checkRobot, indents, parseProgram, simulate, solve } from '../js/engine/robot.js';
+import { answerText, check, instantiate, withPassages } from '../js/engine/questions.js';
 
 test('expressions', () => {
   assert.equal(evaluate('2 + 3 * 4'), 14);
@@ -67,4 +67,48 @@ test('math templates: rules hold and every placeholder is filled', () => {
     assert.ok(!JSON.stringify(q).includes('{a}'));
   }
   assert.throws(() => instantiate({ ...template, where: ['a > 100'] }));
+});
+
+const run = (grid, lines) => simulate(grid, parseProgram(lines).program);
+
+test('robot conditions look one step ahead', () => {
+  const steps = ['חזור 4', 'אם פנוי ימינה', 'ימינה 1', 'אחרת', 'למטה 1', 'סוף', 'סוף'];
+  assert.equal(parseProgram(steps).commandCount, 4);
+  assert.equal(run(['S.#', '..D'], steps.with(0, 'חזור 3')).reached, true); // right, down, right
+  assert.equal(run(['S.#', '..D'], steps).crash.reason, 'edge'); // one round too many
+  assert.equal(run(['S.#', '..D'], ['חזור 3', 'אם חסום ימינה', 'למטה 1', 'אחרת', 'ימינה 1', 'סוף', 'סוף']).cell, 'D');
+  assert.equal(run(['S'], ['אם פנוי ימינה', 'ימינה 1', 'סוף']).crash, null); // the edge counts as blocked
+  for (const bad of [['אם ימינה'], ['אם פנוי הצידה'], ['אחרת'], ['חזור 2', 'אחרת', 'סוף']]) assert.ok(parseProgram(bad).error, bad.join());
+});
+
+test('robot own commands can be defined once and repeated', () => {
+  const stairs = ['פקודה מדרגה', 'ימינה 1', 'למטה 1', 'סוף', 'מדרגה 3'];
+  assert.equal(parseProgram(stairs).commandCount, 4);
+  assert.equal(run(['S...', '....', '....', '...D'], stairs).reached, true);
+  assert.equal(parseProgram(['מדרגה']).error.reason, 'unknown');
+  for (const bad of [['פקודה'], ['פקודה ימינה', 'סוף'], ['פקודה א', 'סוף', 'פקודה א', 'סוף'], ['פקודה א', 'א', 'סוף']]) {
+    assert.ok(parseProgram(bad).error, bad.join());
+  }
+});
+
+test('a missing command is judged by where the robot ends', () => {
+  const q = { type: 'text', accept: ['למטה 1'], figure: { check: 'missing', grid: ['S.', '.D'], code: ['ימינה 1', '?'] } };
+  for (const good of ['למטה 1', 'למטה', 'מטה 1']) assert.equal(check(q, good).status, 'correct', good);
+  assert.deepEqual(check(q, 'למטה 2'), { status: 'wrong', reason: 'crash-edge' });
+  assert.equal(check(q, 'חזור 2').status, 'wrong');
+  assert.equal(check(q, 'קפוץ').reason, 'command');
+  assert.equal(check(q, 'lnyv').reason, 'keyboard-he');
+});
+
+test('a mission can name its own solution, and passages reach their questions', () => {
+  const q = { type: 'robot', grid: ['S..', '...', '..D'], maxCommands: 3, solution: ['חזור 2', 'ימינה 1', 'למטה 1', 'סוף'] };
+  assert.equal(check(q, answerText(q)).status, 'correct');
+  const ask = { type: 'text', passage: 'a' };
+  const lesson = withPassages({ passages: [{ id: 'a', title: 'ת', text: 'סיפור' }], guided: [ask], practice: [{ type: 'text' }], exam: [] });
+  assert.equal(lesson.guided[0].passage.text, 'סיפור');
+  assert.equal(lesson.practice[0].passage, undefined);
+});
+
+test('programs are indented inside blocks', () => {
+  assert.deepEqual(indents(['חזור 2', 'אם פנוי ימינה', 'ימינה', 'אחרת', 'למטה', 'סוף', 'סוף', 'ימינה']), [0, 1, 2, 1, 2, 1, 0, 0]);
 });

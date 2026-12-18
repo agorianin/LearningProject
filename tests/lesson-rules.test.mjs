@@ -39,3 +39,11 @@ broken('wrong robot destination', robots, (l) => { l.practice[4].accept = ['ד']
 broken('wrong missing command', robots, (l) => { l.practice[8].accept = ['למטה 1']; }, /does not reach D/);
 broken('choice answer not an option', robots, (l) => { l.practice[6].answer = 'לישון'; }, /not one of the options/);
 broken('card without example', math, (l) => delete l.cards[0].example, /needs an example/);
+broken('unknown passage', hebrew, (l) => { l.practice[0].passage = 'a'; }, /unknown passage "a"/);
+broken('unused passage', hebrew, (l) => { l.passages = [{ id: 'a', title: 'סיפור', text: 'א'.repeat(80) }]; }, /never used/);
+broken('robot solution that fails', robots, (l) => { l.practice[11].maxCommands = 2; l.practice[11].solution = ['חזור 2', 'ימינה 1', 'סוף']; }, /own solution is rejected/);
+broken('needless robot solution', robots, (l) => { l.practice[11].solution = ['ימינה 1', 'למעלה 2', 'שמאלה 1']; }, /plain moves are enough/);
+broken('bad fraction picture', math, (l) => { l.practice[0].figure = { kind: 'fraction', parts: '4', filled: '5' }; }, /fraction figure/);
+broken('math inside a steps picture', math, (l) => { l.practice[0].figure = { kind: 'steps', lines: ['קופסה = 3 - 1'] }; }, /steps figure: math outside/);
+broken('marks in a title', english, (l) => { l.title = 'האות `A`'; }, /titles are shown as plain text/);
+broken('an answer that is always the same', hebrew, (l) => { for (const q of l.practice.slice(0, 3)) Object.assign(q, { type: 'text', prompt: 'לאיזו אות?', accept: ['א'] }); }, /always "א"/);

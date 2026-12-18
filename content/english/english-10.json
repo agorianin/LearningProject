@@ -1,0 +1,271 @@
+{
+  "id": "english-10",
+  "subject": "english",
+  "world": 2,
+  "order": 10,
+  "title": "חיות והמשפט This is a",
+  "topics": ["animals", "this-is-a", "a-or-an", "simple-sentences"],
+  "difficulty": 3,
+  "goal": "לכתוב שמות של חיות באנגלית ולבנות משפט שלם ראשון",
+  "cards": [
+    {
+      "title": "חיות בחווה",
+      "text": "לחץ על כל חיה כדי לשמוע את השם שלה.",
+      "figure": {
+        "kind": "words",
+        "items": [
+          { "word": "cow", "emoji": "🐮", "he": "פרה" },
+          { "word": "horse", "emoji": "🐴", "he": "סוס" },
+          { "word": "duck", "emoji": "🦆", "he": "ברווז" }
+        ]
+      }
+    },
+    {
+      "title": "עוד חיות",
+      "text": "לחץ, הקשב ואמור בקול.",
+      "figure": {
+        "kind": "words",
+        "items": [
+          { "word": "bird", "emoji": "🐦", "he": "ציפור" },
+          { "word": "frog", "emoji": "🐸", "he": "צפרדע" },
+          { "word": "fish", "emoji": "🐟", "he": "דג" },
+          { "word": "lion", "emoji": "🦁", "he": "אריה" }
+        ]
+      }
+    },
+    {
+      "title": "המשפט הראשון שלך",
+      "text": "`This is a` פירושו זה או זאת. אחריו כותבים את שם הדבר. המשפט מתחיל באות גדולה ומסתיים בנקודה.",
+      "example": "`This is a cat.` פירושו: זה חתול."
+    },
+    {
+      "title": "מתי a ומתי an?",
+      "text": "לפני מילה שמתחילה בצליל של `a, e, i, o, u` כותבים `an`. לפני שאר המילים כותבים `a`.",
+      "example": "`a dog`, אבל `an egg`"
+    },
+    {
+      "title": "מוסיפים צבע",
+      "text": "הצבע נכנס בין `a` לבין שם החיה.",
+      "example": "`This is a black cat.` פירושו: זה חתול שחור."
+    }
+  ],
+  "guided": [
+    {
+      "type": "text",
+      "prompt": "מה הפירוש של `cow`? כתוב בעברית",
+      "accept": ["פרה"],
+      "hint": "היא נותנת חלב.",
+      "explain": "`cow` היא פרה."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות החסרה",
+      "figure": { "kind": "emoji", "value": "🦆" },
+      "sentence": "d___ck",
+      "lang": "en",
+      "accept": ["u"],
+      "spelling": "strict",
+      "hint": "האות נראית כמו כוס.",
+      "explain": "המילה המלאה: `duck`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את המילה הראשונה במשפט",
+      "figure": { "kind": "emoji", "value": "🐱" },
+      "sentence": "___ is a cat.",
+      "lang": "en",
+      "accept": ["this"],
+      "spelling": "strict",
+      "hint": "ארבע אותיות, והראשונות הן `Th`.",
+      "explain": "`This is a cat` פירושו: זה חתול."
+    }
+  ],
+  "practice": [
+    {
+      "type": "text",
+      "prompt": "מה הפירוש של `bird`? כתוב בעברית",
+      "accept": ["ציפור", "צפור"],
+      "hint": "יש לה כנפיים ומקור.",
+      "explain": "`bird` היא ציפור."
+    },
+    {
+      "type": "text",
+      "prompt": "מה הפירוש של `horse`? כתוב בעברית",
+      "accept": ["סוס"],
+      "hint": "רוכבים עליו.",
+      "explain": "`horse` הוא סוס."
+    },
+    {
+      "type": "text",
+      "prompt": "מה רואים בתמונה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🐸" },
+      "lang": "en",
+      "accept": ["frog"],
+      "spelling": "strict",
+      "hint": "ארבע אותיות, והראשונות הן `fr`.",
+      "explain": "כותבים `frog`."
+    },
+    {
+      "type": "text",
+      "prompt": "מה רואים בתמונה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🐮" },
+      "lang": "en",
+      "accept": ["cow"],
+      "spelling": "strict",
+      "hint": "שלוש אותיות, והראשונה היא `c`.",
+      "explain": "כותבים `cow`."
+    },
+    {
+      "type": "text",
+      "prompt": "מה רואים בתמונה? כתוב באנגלית",
+      "figure": { "kind": "emoji", "value": "🐟" },
+      "lang": "en",
+      "accept": ["fish"],
+      "spelling": "strict",
+      "hint": "ארבע אותיות, והראשונה היא `f`.",
+      "explain": "כותבים `fish`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "duck",
+      "accept": ["duck"],
+      "hint": "עוף ששוחה במים ואומר גע גע.",
+      "explain": "`duck` פירושה ברווז."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "bird",
+      "accept": ["bird"],
+      "hint": "יש לה כנפיים ומקור.",
+      "explain": "`bird` פירושה ציפור."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "lion",
+      "accept": ["lion"],
+      "hint": "מלך החיות.",
+      "explain": "`lion` פירושה אריה."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את המשפט",
+      "figure": { "kind": "emoji", "value": "🐴" },
+      "sentence": "This is a ___.",
+      "lang": "en",
+      "accept": ["horse"],
+      "spelling": "strict",
+      "hint": "חמש אותיות, והראשונה היא `h`.",
+      "explain": "`This is a horse` פירושו: זה סוס."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את המשפט",
+      "figure": { "kind": "emoji", "value": "🐶" },
+      "sentence": "This ___ a dog.",
+      "lang": "en",
+      "accept": ["is"],
+      "spelling": "strict",
+      "hint": "שתי אותיות. המילה נמצאת בכל משפט כזה.",
+      "explain": "`This is a dog` פירושו: זה כלב."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם: `a` או `an`?",
+      "figure": { "kind": "emoji", "value": "🥚" },
+      "sentence": "This is ___ egg.",
+      "lang": "en",
+      "accept": ["an"],
+      "spelling": "strict",
+      "hint": "באיזה צליל מתחילה המילה `egg`?",
+      "explain": "`egg` מתחילה ב-`e`, ולכן כותבים `an`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם: `a` או `an`?",
+      "figure": { "kind": "emoji", "value": "🐸" },
+      "sentence": "This is ___ frog.",
+      "lang": "en",
+      "accept": ["a"],
+      "spelling": "strict",
+      "hint": "באיזה צליל מתחילה המילה `frog`?",
+      "explain": "`frog` מתחילה ב-`f`, ולכן כותבים `a`."
+    },
+    {
+      "type": "text",
+      "prompt": "סדר את המילים למשפט: `is, duck, This, a`",
+      "lang": "en",
+      "accept": ["This is a duck"],
+      "hint": "המילה עם האות הגדולה באה ראשונה.",
+      "explain": "`This is a duck` פירושו: זה ברווז."
+    },
+    {
+      "type": "text",
+      "prompt": "כתוב משפט שלם באנגלית על התמונה. התחל ב-`This`",
+      "figure": { "kind": "emoji", "value": "🐟" },
+      "lang": "en",
+      "accept": ["This is a fish", "This is fish"],
+      "hint": "ארבע מילים: `This`, אחר כך `is`, אחר כך `a`, ואז שם החיה.",
+      "explain": "`This is a fish` פירושו: זה דג."
+    }
+  ],
+  "exam": [
+    {
+      "type": "text",
+      "prompt": "מה הפירוש של `duck`? כתוב בעברית",
+      "accept": ["ברווז", "ברוז"],
+      "hint": "עוף ששוחה במים.",
+      "explain": "`duck` הוא ברווז."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב וכתוב את המילה",
+      "say": "frog",
+      "accept": ["frog"],
+      "hint": "חיה ירוקה שקופצת ואומרת קווה קווה.",
+      "explain": "`frog` פירושה צפרדע."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את המשפט",
+      "figure": { "kind": "emoji", "value": "🐮" },
+      "sentence": "This is a ___.",
+      "lang": "en",
+      "accept": ["cow"],
+      "spelling": "strict",
+      "hint": "היא נותנת חלב. שלוש אותיות.",
+      "explain": "`This is a cow` פירושו: זאת פרה."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם: `a` או `an`?",
+      "figure": { "kind": "emoji", "value": "🍊" },
+      "sentence": "This is ___ orange.",
+      "lang": "en",
+      "accept": ["an"],
+      "spelling": "strict",
+      "hint": "באיזה צליל מתחילה המילה `orange`?",
+      "explain": "`orange` מתחילה ב-`o`, ולכן כותבים `an`."
+    },
+    {
+      "type": "text",
+      "prompt": "סדר את המילים למשפט: `a, This, lion, is`",
+      "lang": "en",
+      "accept": ["This is a lion"],
+      "hint": "המילה עם האות הגדולה באה ראשונה.",
+      "explain": "`This is a lion` פירושו: זה אריה."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם: **זה כלב חום**",
+      "sentence": "This is a ___ dog.",
+      "lang": "en",
+      "accept": ["brown"],
+      "spelling": "strict",
+      "hint": "איך אומרים חום? חמש אותיות, והראשונות הן `br`.",
+      "explain": "`This is a brown dog` פירושו: זה כלב חום."
+    }
+  ]
+}

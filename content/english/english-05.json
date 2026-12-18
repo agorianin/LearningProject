@@ -1,0 +1,273 @@
+{
+  "id": "english-05",
+  "subject": "english",
+  "world": 1,
+  "order": 5,
+  "title": "האותיות U עד Z",
+  "topics": ["letters-u-to-z", "uppercase", "lowercase"],
+  "difficulty": 1,
+  "goal": "להכיר את האותיות האחרונות, `U V W X Y Z`, ולסיים את כל האלף-בית האנגלי",
+  "cards": [
+    {
+      "title": "שש האותיות האחרונות",
+      "text": "עוד שש אותיות, ואתה מכיר את כל האותיות באנגלית!",
+      "example": "`U V W X Y Z`"
+    },
+    {
+      "title": "האותיות U ו-V",
+      "text": "ה-`u` עגולה למטה, וה-`v` מחודדת למטה. לחץ על אות כדי לשמוע אותה.",
+      "figure": {
+        "kind": "letters",
+        "items": [
+          { "big": "U", "small": "u", "word": "umbrella", "emoji": "☂️", "he": "מטרייה" },
+          { "big": "V", "small": "v", "word": "violin", "emoji": "🎻", "he": "כינור" }
+        ]
+      }
+    },
+    {
+      "title": "האותיות W ו-X",
+      "text": "השם של `W` באנגלית הוא דאבל יו, כלומר `U` כפולה. האות `X` מופיעה בדרך כלל באמצע מילה או בסופה.",
+      "figure": {
+        "kind": "letters",
+        "items": [
+          { "big": "W", "small": "w", "word": "watch", "emoji": "⌚", "he": "שעון יד" },
+          { "big": "X", "small": "x", "word": "box", "emoji": "📦", "he": "קופסה" }
+        ]
+      }
+    },
+    {
+      "title": "האותיות Y ו-Z",
+      "text": "האות `Z` היא האחרונה. היא נשמעת כמו ז.",
+      "figure": {
+        "kind": "letters",
+        "items": [
+          { "big": "Y", "small": "y", "word": "yo-yo", "emoji": "🪀", "he": "יו-יו" },
+          { "big": "Z", "small": "z", "word": "zebra", "emoji": "🦓", "he": "זברה" }
+        ]
+      }
+    }
+  ],
+  "guided": [
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `U`",
+      "lang": "en",
+      "accept": ["u"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה העליונה, מימין ל-`Y`.",
+      "explain": "זאת האות `U`, כמו במילה `umbrella`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `Y`",
+      "lang": "en",
+      "accept": ["y"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו `v` עם זנב. מקלידים אותה בלי `Shift`.",
+      "explain": "`Y` היא אות גדולה, `y` היא אות קטנה."
+    },
+    {
+      "type": "text",
+      "prompt": "באיזו אות מתחילה המילה `zebra`?",
+      "figure": { "kind": "emoji", "value": "🦓" },
+      "lang": "en",
+      "accept": ["z"],
+      "spelling": "strict",
+      "hint": "אנגלית קוראים משמאל לימין. הסתכל על האות השמאלית ביותר.",
+      "explain": "`zebra` מתחילה באות `Z`. הפירוש הוא זברה."
+    }
+  ],
+  "practice": [
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `W`",
+      "lang": "en",
+      "accept": ["w"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה העליונה, מימין ל-`Q`.",
+      "explain": "זאת האות `W`, כמו במילה `watch`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `X`",
+      "lang": "en",
+      "accept": ["x"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה התחתונה, מימין ל-`Z`.",
+      "explain": "זאת האות `X`, כמו בסוף המילה `box`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "V. As in violin.",
+      "accept": ["v"],
+      "hint": "במילה לדוגמה יש כינור 🎻",
+      "explain": "זאת האות `V`, כמו במילה `violin`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "Z. As in zebra.",
+      "accept": ["z"],
+      "hint": "במילה לדוגמה יש זברה 🦓",
+      "explain": "זאת האות `Z`, כמו במילה `zebra`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "U. As in umbrella.",
+      "accept": ["u"],
+      "hint": "במילה לדוגמה יש מטרייה ☂️",
+      "explain": "זאת האות `U`, כמו במילה `umbrella`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "Y. As in yo-yo.",
+      "accept": ["y"],
+      "hint": "במילה לדוגמה יש יו-יו 🪀",
+      "explain": "זאת האות `Y`, כמו במילה `yo-yo`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הגדולה של `y`",
+      "lang": "en",
+      "accept": ["Y"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו מזלג עם שתי שיניים. מחזיקים `Shift` ולוחצים על האות.",
+      "explain": "`y` היא אות קטנה, `Y` היא אות גדולה."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `U`",
+      "lang": "en",
+      "accept": ["u"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו כוס, עם רגל קטנה מימין. מקלידים אותה בלי `Shift`.",
+      "explain": "`U` היא אות גדולה, `u` היא אות קטנה."
+    },
+    {
+      "type": "fill",
+      "prompt": "איזו אות חסרה?",
+      "sentence": "U V ___ X Y Z",
+      "lang": "en",
+      "accept": ["w"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `U V W X Y Z`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה אחרי `T`?",
+      "lang": "en",
+      "accept": ["u"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `S T U V W`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה אחרי `X`?",
+      "lang": "en",
+      "accept": ["y"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `V W X Y Z`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🎻" },
+      "sentence": "___iolin",
+      "lang": "en",
+      "accept": ["v"],
+      "spelling": "strict",
+      "hint": "באנגלית המילה כינור מתחילה באות שבאה אחרי `U`.",
+      "explain": "כינור באנגלית: `violin`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות האחרונה",
+      "figure": { "kind": "emoji", "value": "📦" },
+      "sentence": "bo___",
+      "lang": "en",
+      "accept": ["x"],
+      "spelling": "strict",
+      "hint": "שני קווים שנפגשים באמצע.",
+      "explain": "קופסה באנגלית: `box`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו מילה מתחילה באות `W`? כתוב אותה: `violin, zebra, watch`",
+      "lang": "en",
+      "accept": ["watch"],
+      "spelling": "strict",
+      "hint": "אנגלית קוראים משמאל לימין. הסתכל על האות השמאלית ביותר בכל מילה.",
+      "explain": "המילה `watch` מתחילה ב-`w`, שהיא `W` קטנה."
+    }
+  ],
+  "exam": [
+    {
+      "type": "fill",
+      "prompt": "איזו אות קטנה חסרה?",
+      "sentence": "u ___ w x y z",
+      "lang": "en",
+      "accept": ["v"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "כל האותיות בשורה קטנות. אמור אותן בקול לפי הסדר.",
+      "explain": "הסדר הוא `u v w x y z`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "W. As in watch.",
+      "accept": ["w"],
+      "hint": "במילה לדוגמה יש שעון יד ⌚",
+      "explain": "זאת האות `W`, כמו במילה `watch`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הגדולה של `u`",
+      "lang": "en",
+      "accept": ["U"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו כוס גדולה. מחזיקים `Shift` ולוחצים על האות.",
+      "explain": "`u` היא אות קטנה, `U` היא אות גדולה."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🦓" },
+      "sentence": "___ebra",
+      "lang": "en",
+      "accept": ["z"],
+      "spelling": "strict",
+      "hint": "באנגלית המילה זברה מתחילה באות שבאה אחרי `Y`.",
+      "explain": "זברה באנגלית: `zebra`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה לפני `Y`?",
+      "lang": "en",
+      "accept": ["x"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר, ועצור רגע לפני האות הזאת.",
+      "explain": "הסדר הוא `V W X Y Z`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `W`",
+      "lang": "en",
+      "accept": ["w"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו `v` כפולה. מקלידים אותה בלי `Shift`.",
+      "explain": "`W` היא אות גדולה, `w` היא אות קטנה."
+    }
+  ]
+}

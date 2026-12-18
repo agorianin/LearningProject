@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 import { normalize } from '../js/engine/answers.js';
 import { LESSONS_PER_WORLD } from '../js/engine/progress.js';
-import { answerText, check, instantiate } from '../js/engine/questions.js';
+import { answerText, check, instantiate, withPassages } from '../js/engine/questions.js';
 import { findCell, parseProgram, simulate, solve } from '../js/engine/robot.js';
 import { schemaErrors } from './schema-check.mjs';
 
@@ -31,11 +31,17 @@ function gridErrors(grid, { goal }) {
 
 function figureErrors(figure, question) {
   if (!figure) return [];
+  if (figure.kind === 'steps') return figure.lines.flatMap(textErrors).map((e) => `steps figure: ${e}`);
+  if (figure.kind === 'column') return figure.rows.every((r) => /^\d+$/.test(r)) ? [] : ['column figure needs whole numbers'];
+  if (figure.kind === 'fraction') {
+    const [parts, filled] = [Number(figure.parts), Number(figure.filled)];
+    return Number.isInteger(parts) && Number.isInteger(filled) && parts >= 1 && parts <= 12 && filled >= 0 && filled <= parts ? [] : ['fraction figure needs up to 12 parts'];
+  }
   if (figure.kind !== 'program') return [];
   const errors = [];
   if (!figure.grid && !figure.code) return ['program figure needs a grid, code, or both'];
   if (figure.grid) errors.push(...gridErrors(figure.grid, { goal: figure.check === 'missing' }));
-  const code = figure.code?.map((l) => (l === '?' ? 'ימינה 1' : l));
+  const code = figure.code?.map((l) => (l === '?' ? (figure.check === 'missing' && question.accept?.[0]) || 'ימינה 1' : l));
   if (code && parseProgram(code).error) errors.push('program figure has an invalid command');
   if (figure.check && !errors.length) {
     if (!figure.grid || !figure.code) return ['check needs both grid and code'];
@@ -77,7 +83,8 @@ function questionErrors(q) {
     if (problems.length) return [...errors, ...problems];
     const solution = solve(q.grid);
     if (!solution) return [...errors, 'the diamond cannot be reached'];
-    if (solution.length > q.maxCommands) errors.push(`needs ${solution.length} commands, allows ${q.maxCommands}`);
+    if (q.solution && solution.length <= q.maxCommands) errors.push('plain moves are enough, so drop the solution or allow fewer commands');
+    if (!q.solution && solution.length > q.maxCommands) errors.push(`needs ${solution.length} commands, allows ${q.maxCommands}`);
     if (check(q, answerText(q)).status !== 'correct') errors.push('its own solution is rejected');
     return errors;
   }
@@ -98,15 +105,25 @@ function questionErrors(q) {
 
 /** Text that identifies a question, used to find repeats across a whole subject. */
 export const fingerprint = (q) =>
-  normalize([q.prompt, q.sentence, q.say].filter(Boolean).join(' '), { caseSensitive: true }) + JSON.stringify(q.figure ?? q.grid ?? '');
+  normalize([q.prompt, q.sentence, q.say].filter(Boolean).join(' '), { caseSensitive: true }) + JSON.stringify(q.figure ?? q.grid ?? '') + (q.passage?.id ?? '');
 
-export function lessonErrors(lesson, { fileName, seen = new Map() } = {}) {
-  const errors = schemaErrors(schema, lesson);
+export function lessonErrors(source, { fileName, seen = new Map() } = {}) {
+  const errors = schemaErrors(schema, source);
   if (errors.length) return errors;
+  const used = new Set(['guided', 'practice', 'exam'].flatMap((part) => source[part]).map((q) => q.passage).filter(Boolean));
+  const known = new Set((source.passages ?? []).map((p) => p.id));
+  for (const id of used) if (!known.has(id)) errors.push(`unknown passage "${id}"`);
+  for (const id of known) if (!used.has(id)) errors.push(`passage "${id}" is never used`);
+  for (const p of source.passages ?? []) errors.push(...textErrors(p.text).map((e) => `passage ${p.id}: ${e}`));
+  if (errors.length) return errors;
+  const lesson = withPassages(source);
   if (fileName && fileName !== `${lesson.id}.json`) errors.push(`id ${lesson.id} does not match the file name`);
   if (!lesson.id.startsWith(`${lesson.subject}-`)) errors.push('id does not start with the subject');
   if (Number(lesson.id.split('-')[1]) !== lesson.order) errors.push('id number does not match order');
   if (lesson.world !== Math.ceil(lesson.order / LESSONS_PER_WORLD)) errors.push('world does not match order');
+
+  const titles = [lesson.title, ...lesson.cards.map((c) => c.title), ...(source.passages ?? []).map((p) => p.title)];
+  for (const title of titles.filter((x) => /`|\*\*/.test(x))) errors.push(`titles are shown as plain text, so drop the marks: "${title}"`);
 
   for (const [i, card] of lesson.cards.entries()) {
     if (!card.example && !card.figure) errors.push(`cards[${i + 1}]: needs an example or a figure`);
@@ -127,6 +144,11 @@ export function lessonErrors(lesson, { fileName, seen = new Map() } = {}) {
       if (seen.has(print)) errors.push(`${at}: repeats ${seen.get(print)}`);
       else seen.set(print, `${lesson.id} ${at}`);
     }
+  }
+  const answers = {};
+  for (const q of [...lesson.guided, ...lesson.practice, ...lesson.exam]) if (q.accept) (answers[q.prompt] ??= []).push(q.accept[0]);
+  for (const [prompt, all] of Object.entries(answers)) {
+    if (all.length > 2 && new Set(all).size === 1) errors.push(`"${prompt}" is asked ${all.length} times and the answer is always "${all[0]}"`);
   }
   const count = (part, type) => lesson[part].filter((q) => q.type === type).length;
   if (count('practice', 'choice') + count('exam', 'choice') > 2) errors.push('more than 2 choice questions');

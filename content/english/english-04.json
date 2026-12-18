@@ -1,0 +1,277 @@
+{
+  "id": "english-04",
+  "subject": "english",
+  "world": 1,
+  "order": 4,
+  "title": "האותיות P עד T",
+  "topics": ["letters-p-to-t", "uppercase", "lowercase"],
+  "difficulty": 1,
+  "goal": "להכיר את האותיות `P Q R S T`, לשמוע אותן ולהקליד אותן",
+  "cards": [
+    {
+      "title": "האותיות הבאות",
+      "text": "אחרי `O` באות חמש האותיות האלה. אמור אותן בקול כמה פעמים.",
+      "example": "`P Q R S T`"
+    },
+    {
+      "title": "האותיות P ו-Q",
+      "text": "באות הקטנה `p` הבטן פונה ימינה, ובאות הקטנה `q` הבטן פונה שמאלה. לחץ כדי לשמוע.",
+      "figure": {
+        "kind": "letters",
+        "items": [
+          { "big": "P", "small": "p", "word": "pizza", "emoji": "🍕", "he": "פיצה" },
+          { "big": "Q", "small": "q", "word": "queen", "emoji": "👸", "he": "מלכה" }
+        ]
+      }
+    },
+    {
+      "title": "האותיות Q ו-U הן חברות",
+      "text": "כמעט תמיד אחרי `q` באה `u`. ביחד הן נשמעות כמו קוו.",
+      "example": "`queen` היא מלכה"
+    },
+    {
+      "title": "האותיות R ו-S",
+      "text": "האות `S` נראית כמו נחש, וגם נשמעת כמו נחש: סססס.",
+      "figure": {
+        "kind": "letters",
+        "items": [
+          { "big": "R", "small": "r", "word": "robot", "emoji": "🤖", "he": "רובוט" },
+          { "big": "S", "small": "s", "word": "sun", "emoji": "☀️", "he": "שמש" }
+        ]
+      }
+    },
+    {
+      "title": "האות T",
+      "text": "ה-`t` הקטנה נראית כמו צלב קטן.",
+      "figure": {
+        "kind": "letters",
+        "items": [{ "big": "T", "small": "t", "word": "tree", "emoji": "🌳", "he": "עץ" }]
+      }
+    }
+  ],
+  "guided": [
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `P`",
+      "lang": "en",
+      "accept": ["p"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה העליונה, מימין ל-`O`.",
+      "explain": "זאת האות `P`, כמו במילה `pizza`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `R`",
+      "lang": "en",
+      "accept": ["r"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "גזע קטן עם ענף אחד. מקלידים אותה בלי `Shift`.",
+      "explain": "`R` היא אות גדולה, `r` היא אות קטנה."
+    },
+    {
+      "type": "text",
+      "prompt": "באיזו אות מתחילה המילה `sun`?",
+      "figure": { "kind": "emoji", "value": "☀️" },
+      "lang": "en",
+      "accept": ["s"],
+      "spelling": "strict",
+      "hint": "אנגלית קוראים משמאל לימין. הסתכל על האות השמאלית ביותר.",
+      "explain": "`sun` מתחילה באות `S`. הפירוש הוא שמש."
+    }
+  ],
+  "practice": [
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `S`",
+      "lang": "en",
+      "accept": ["s"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה האמצעית, מימין ל-`A`.",
+      "explain": "זאת האות `S`, כמו במילה `sun`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הזאת: `Q`",
+      "lang": "en",
+      "accept": ["q"],
+      "spelling": "strict",
+      "hint": "במקלדת היא נמצאת בשורה העליונה, הראשונה משמאל.",
+      "explain": "זאת האות `Q`, כמו במילה `queen`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "P. As in pizza.",
+      "accept": ["p"],
+      "hint": "במילה לדוגמה יש פיצה 🍕",
+      "explain": "זאת האות `P`, כמו במילה `pizza`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "T. As in tree.",
+      "accept": ["t"],
+      "hint": "במילה לדוגמה יש עץ 🌳",
+      "explain": "זאת האות `T`, כמו במילה `tree`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "R. As in robot.",
+      "accept": ["r"],
+      "hint": "במילה לדוגמה יש רובוט 🤖",
+      "explain": "זאת האות `R`, כמו במילה `robot`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הגדולה של `r`",
+      "lang": "en",
+      "accept": ["R"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו `P` עם רגל. מחזיקים `Shift` ולוחצים על האות.",
+      "explain": "`r` היא אות קטנה, `R` היא אות גדולה."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `Q`",
+      "lang": "en",
+      "accept": ["q"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "רגל שיורדת למטה, ובטן שפונה שמאלה. מקלידים אותה בלי `Shift`.",
+      "explain": "`Q` היא אות גדולה, `q` היא אות קטנה."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `T`",
+      "lang": "en",
+      "accept": ["t"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו צלב קטן. מקלידים אותה בלי `Shift`.",
+      "explain": "`T` היא אות גדולה, `t` היא אות קטנה."
+    },
+    {
+      "type": "fill",
+      "prompt": "איזו אות חסרה?",
+      "sentence": "P Q R ___ T",
+      "lang": "en",
+      "accept": ["s"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `P Q R S T`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה אחרי `P`?",
+      "lang": "en",
+      "accept": ["q"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `O P Q R S`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה אחרי `S`?",
+      "lang": "en",
+      "accept": ["t"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר.",
+      "explain": "הסדר הוא `R S T U V`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🤖" },
+      "sentence": "___obot",
+      "lang": "en",
+      "accept": ["r"],
+      "spelling": "strict",
+      "hint": "באנגלית המילה רובוט מתחילה באות שבאה אחרי `Q`.",
+      "explain": "רובוט באנגלית: `robot`."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "☀️" },
+      "sentence": "___un",
+      "lang": "en",
+      "accept": ["s"],
+      "spelling": "strict",
+      "hint": "באנגלית המילה שמש מתחילה באות שבאה אחרי `R`.",
+      "explain": "שמש באנגלית: `sun`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו מילה מתחילה באות `T`? כתוב אותה: `pizza, tree, robot`",
+      "lang": "en",
+      "accept": ["tree"],
+      "spelling": "strict",
+      "hint": "אנגלית קוראים משמאל לימין. הסתכל על האות השמאלית ביותר בכל מילה.",
+      "explain": "המילה `tree` מתחילה ב-`t`, שהיא `T` קטנה."
+    }
+  ],
+  "exam": [
+    {
+      "type": "fill",
+      "prompt": "איזו אות קטנה חסרה?",
+      "sentence": "p q ___ s t",
+      "lang": "en",
+      "accept": ["r"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "כל האותיות בשורה קטנות. אמור אותן בקול לפי הסדר.",
+      "explain": "הסדר הוא `p q r s t`."
+    },
+    {
+      "type": "listen",
+      "prompt": "הקשב והקלד את האות",
+      "say": "S. As in sun.",
+      "accept": ["s"],
+      "hint": "במילה לדוגמה יש שמש ☀️",
+      "explain": "זאת האות `S`, כמו במילה `sun`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הגדולה של `q`",
+      "lang": "en",
+      "accept": ["Q"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "היא נראית כמו `O` עם זנב קטן. מחזיקים `Shift` ולוחצים על האות.",
+      "explain": "`q` היא אות קטנה, `Q` היא אות גדולה."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את האות הראשונה",
+      "figure": { "kind": "emoji", "value": "🌳" },
+      "sentence": "___ree",
+      "lang": "en",
+      "accept": ["t"],
+      "spelling": "strict",
+      "hint": "באנגלית המילה עץ מתחילה באות שבאה אחרי `S`.",
+      "explain": "עץ באנגלית: `tree`."
+    },
+    {
+      "type": "text",
+      "prompt": "איזו אות באה לפני `Q`?",
+      "lang": "en",
+      "accept": ["p"],
+      "spelling": "strict",
+      "hint": "אמור בקול את האותיות לפי הסדר, ועצור רגע לפני האות הזאת.",
+      "explain": "הסדר הוא `N O P Q R`."
+    },
+    {
+      "type": "text",
+      "prompt": "הקלד את האות הקטנה של `P`",
+      "lang": "en",
+      "accept": ["p"],
+      "spelling": "strict",
+      "caseSensitive": true,
+      "hint": "רגל שיורדת למטה, ובטן שפונה ימינה. מקלידים אותה בלי `Shift`.",
+      "explain": "`P` היא אות גדולה, `p` היא אות קטנה."
+    }
+  ]
+}

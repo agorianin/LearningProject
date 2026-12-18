@@ -1,5 +1,5 @@
 // Pictures that go with cards and questions: letters, robot boards, programs, sums.
-import { findCell } from '../engine/robot.js';
+import { findCell, indents } from '../engine/robot.js';
 import { calmMotion, h, wait } from './dom.js';
 import { blockUrl, gem, sprite } from './sprites.js';
 import { play } from './sound.js';
@@ -43,8 +43,21 @@ export function board(grid) {
   };
 }
 
-export const program = (lines) => h('ol', { class: 'code', dir: 'rtl' },
-  lines.map((line) => h('li', { class: line === '?' ? 'code-missing' : null }, line)));
+/** Numbered lines. Robot programs are indented inside loops and conditions. */
+export function program(lines, { indent = true, inline = false } = {}) {
+  const depth = indent ? indents(lines) : [];
+  return h('ol', { class: `code${inline ? ' code-inline' : ''}`, dir: 'rtl' }, lines.map((line, i) =>
+    h('li', { class: line === '?' ? 'code-missing' : null }, h('span', { style: { '--depth': depth[i] ?? 0 } }, line))));
+}
+
+// Digits one under the other, as on paper.
+const column = ({ rows, op }) => h('div', { class: 'figure figure-column', dir: 'ltr' },
+  rows.map((row, i) => h('div', { class: 'column-row' },
+    h('span', { class: 'column-op' }, i === rows.length - 1 ? op : ''), [...row].map((digit) => h('span', {}, digit)))));
+
+// A bar cut into equal parts, some of them filled.
+const fraction = ({ parts, filled }) => h('div', { class: 'figure figure-fraction', dir: 'ltr' },
+  Array.from({ length: Number(parts) }, (_, i) => h('span', { class: i < Number(filled) ? 'is-filled' : null })));
 
 export function figureView(figure) {
   if (!figure) return null;
@@ -60,6 +73,18 @@ export function figureView(figure) {
           h('span', { class: 'letter-emoji', 'aria-hidden': 'true' }, item.emoji),
           h('span', { class: 'letter-word' }, item.word),
           h('span', { class: 'letter-he', dir: 'rtl', lang: 'he' }, item.he))));
+    case 'words':
+      return h('div', { class: 'figure letters', dir: 'ltr' }, figure.items.map((item) =>
+        h('button', { class: 'letter word-card', type: 'button', lang: 'en', onclick: () => say(item.word) },
+          h('span', { class: 'letter-emoji', 'aria-hidden': 'true' }, item.emoji),
+          h('span', { class: 'letter-word' }, item.word),
+          h('span', { class: 'letter-he', dir: 'rtl', lang: 'he' }, item.he))));
+    case 'steps':
+      return h('div', { class: 'figure' }, program(figure.lines, { indent: false }));
+    case 'column':
+      return column(figure);
+    case 'fraction':
+      return fraction(figure);
     case 'program':
       return h('div', { class: 'figure figure-program' },
         figure.code && program(figure.code), figure.grid && board(figure.grid).el);

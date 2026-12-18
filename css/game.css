@@ -277,7 +277,10 @@ kbd {
 .example { background: #20304f; color: #fff; font-size: 1.6rem; padding: .9rem 1.2rem; }
 .example .run-code { background: #3c5078; }
 
-.question { display: grid; gap: 1rem; justify-items: start; }
+.question, .question-body { display: grid; gap: 1rem; justify-items: start; align-content: start; }
+.question.has-passage { grid-template-columns: 1.25fr 1fr; gap: 2rem; align-items: start; }
+.passage { background: #fff; padding: 1rem 1.3rem; border-inline-start: .5rem solid var(--ore); font-size: 1.25rem; line-height: 1.7; display: grid; gap: .5rem; }
+.passage h3 { font-size: 1.7rem; }
 .prompt { font-size: 1.75rem; font-weight: 500; line-height: 1.4; text-wrap: pretty; }
 .answer-input {
   font: 700 2rem/1.2 var(--body);
@@ -318,6 +321,12 @@ kbd {
 
 .figure-emoji { font-size: 4.5rem; line-height: 1.1; }
 .figure-sum { font: 700 2rem var(--body); background: #20304f; color: #fff; padding: .4rem 1.1rem; }
+.figure-column { font: 700 2.4rem/1.2 var(--body); background: #fff; padding: .5rem 1rem; border-block-end: .3rem solid var(--ink); }
+.column-row { display: flex; justify-content: flex-end; }
+.column-row span { inline-size: 1.05em; text-align: center; }
+.figure-fraction { display: flex; border: .25rem solid var(--ink); background: var(--ink); gap: .25rem; inline-size: min(26rem, 100%); block-size: 4rem; }
+.figure-fraction span { flex: 1; background: #fff; }
+.figure-fraction .is-filled { background: var(--orange); }
 .figure-program, .mission { display: flex; flex-wrap: wrap; align-items: start; gap: 1.6rem; }
 .letters { display: flex; flex-wrap: wrap; gap: 1.2rem; }
 .letter {
@@ -331,14 +340,19 @@ kbd {
 .letter-emoji { font-size: 2.6rem; line-height: 1.2; }
 .letter-word { font-size: 1.7rem; font-weight: 700; line-height: 1.3; }
 .letter-he { font: 400 1.1rem var(--body); color: var(--muted); }
+.word-card .letter-emoji { font-size: 3.6rem; }
+.word-card .letter-word { font-size: 2.1rem; }
+.word-card .letter-he { font-size: 1.3rem; }
 
 .code { counter-reset: line; background: #17233c; color: #fff; padding: .7rem 1rem; font-size: 1.4rem; font-weight: 500; min-inline-size: 12rem; }
 .code li { counter-increment: line; line-height: 1.7; }
 .code li::before { content: counter(line); color: #8fa3cc; display: inline-block; inline-size: 1.6em; font-size: .85em; }
+.code li span { padding-inline-start: calc(var(--depth, 0) * 1.3em); }
 .code-missing { color: #ffd045; }
 .code-inline { display: inline-block; vertical-align: top; padding: .3rem .9rem; }
 
-.board { --cell: 4rem; position: relative; display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: var(--cell); background: var(--ink); gap: .2rem; padding: .3rem; }
+/* Wide boards get smaller squares, so they still fit beside the editor. */
+.board { --cell: min(4rem, 33rem / var(--cols) - .2rem); position: relative; display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); grid-auto-rows: var(--cell); background: var(--ink); gap: .2rem; padding: .3rem; }
 .cell { background: #c9d6e6; box-shadow: inset 0 -.25rem #a7b8cf; display: grid; place-items: center; background-size: cover; image-rendering: pixelated; }
 .cell-rock { background-color: #3d5a73; box-shadow: none; }
 .cell .gem { inline-size: 2.5rem; }

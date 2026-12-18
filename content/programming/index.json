@@ -9,5 +9,110 @@
       "robot-moves"
     ],
     "difficulty": 1
+  },
+  {
+    "id": "programming-02",
+    "order": 2,
+    "title": "כיוונים על לוח",
+    "topics": [
+      "directions",
+      "rows",
+      "columns",
+      "opposite-directions",
+      "shortest-path"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "programming-03",
+    "order": 3,
+    "title": "מצא את הבאג",
+    "topics": [
+      "debugging",
+      "bugs",
+      "fixing-programs"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "programming-04",
+    "order": 4,
+    "title": "לולאות: חזור 4 פעמים",
+    "topics": [
+      "loops",
+      "repeat"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "programming-05",
+    "order": 5,
+    "title": "דפוסים וסדרות",
+    "topics": [
+      "patterns",
+      "sequences",
+      "rules",
+      "codes"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "programming-06",
+    "order": 6,
+    "title": "תנאים: אם... אז...",
+    "topics": [
+      "conditions",
+      "if-then-else"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "programming-07",
+    "order": 7,
+    "title": "משתנים: קופסה עם ערך",
+    "topics": [
+      "variables",
+      "assignment",
+      "counters"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "programming-08",
+    "order": 8,
+    "title": "וגם, או, לא",
+    "topics": [
+      "boolean-logic",
+      "and",
+      "or",
+      "not"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "programming-09",
+    "order": 9,
+    "title": "פונקציות: פקודה משלי",
+    "topics": [
+      "functions",
+      "own-commands",
+      "input-output"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "programming-10",
+    "order": 10,
+    "title": "משימה מסכמת",
+    "topics": [
+      "review",
+      "algorithms",
+      "choosing-tools",
+      "loops",
+      "conditions",
+      "variables",
+      "functions"
+    ],
+    "difficulty": 4
   }
 ]

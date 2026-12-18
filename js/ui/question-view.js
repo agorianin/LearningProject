@@ -1,7 +1,7 @@
 // One question on screen: the prompt, the right kind of input, and a feedback area.
 import { answerText } from '../engine/questions.js';
 import { h, rich } from './dom.js';
-import { board, figureView } from './figures.js';
+import { board, figureView, program } from './figures.js';
 import { gem } from './sprites.js';
 import { say } from './speech.js';
 
@@ -15,8 +15,11 @@ const RETRY = {
 const COMMAND = {
   unknown: 'אני לא מכיר את הפקודה הזאת. הפקודות הן: ימינה, שמאלה, למעלה, למטה.',
   'repeat-count': 'אחרי המילה חזור צריך לכתוב מספר.',
-  'missing-end': 'חסרה המילה סוף בסיום הלולאה.',
-  'extra-end': 'יש כאן סוף בלי חזור לפניו.',
+  'missing-end': 'חסרה המילה סוף שסוגרת את השורה הזאת.',
+  'extra-end': 'יש כאן סוף בלי התחלה לפניו.',
+  condition: 'תנאי כותבים כך: אם פנוי ימינה, או: אם חסום ימינה.',
+  else: 'אחרת כותבים רק בתוך אם.',
+  define: 'אחרי המילה פקודה כותבים שם חדש, במילה אחת.',
 };
 const WRONG = {
   spelling: 'כמעט! המילה נכונה, אבל יש טעות קטנה בכתיב.',
@@ -39,7 +42,7 @@ export const wrongText = (result) => WRONG[result.reason] ?? 'עוד לא. נס�
 /** Shows an answer: code as numbered lines, English left to right. */
 export function answerView(question, text = answerText(question)) {
   if (question.type === 'robot') {
-    return h('ol', { class: 'code code-inline', dir: 'rtl' }, String(text).split('\n').map((l) => h('li', {}, l)));
+    return program(String(text).split('\n'), { inline: true });
   }
   const latin = question.lang === 'en' || question.type === 'listen';
   const ltr = latin || question.type === 'math';
@@ -62,7 +65,8 @@ function robotEditor(question) {
     input: area,
     el: h('div', { class: 'editor-wrap' },
       h('div', { class: 'editor' }, gutter, area),
-      h('p', { class: 'editor-note' }, question.maxCommands === 1 ? 'פקודה אחת.' : `עד ${question.maxCommands} פקודות, כל אחת בשורה חדשה.`)),
+      h('p', { class: 'editor-note' }, question.maxCommands === 1 ? 'פקודה אחת.'
+        : `עד ${question.maxCommands} פקודות, כל אחת בשורה חדשה.${question.solution ? ' סוף לא נספר.' : ''}`)),
     refresh: lines,
   };
 }
@@ -117,12 +121,16 @@ export function questionView({ question, onSubmit, onNext, submitLabel }) {
     h('button', { class: 'btn', type: 'button', onclick: () => { say(question.say); input.focus(); } }, 'השמע שוב'),
     h('button', { class: 'btn', type: 'button', onclick: () => { say(question.say, { slow: true }); input.focus(); } }, 'השמע לאט'));
 
+  const parts = [h('p', { class: 'prompt' }, rich(question.prompt)), figureView(question.figure), speaker, answer, actions, feedback];
+  const { passage } = question;
   const form = h('form', {
-    class: `question question-${question.type}`,
+    class: `question question-${question.type}${passage ? ' has-passage' : ''}`,
     onsubmit: (e) => { e.preventDefault(); if (!locked && input) onSubmit(input.value); },
   },
-  h('p', { class: 'prompt' }, rich(question.prompt)),
-  figureView(question.figure), speaker, answer, actions, feedback);
+  passage ? [
+    h('article', { class: 'passage' }, h('h3', {}, passage.title), passage.text.split('\n').map((p) => h('p', {}, rich(p)))),
+    h('div', { class: 'question-body' }, parts),
+  ] : parts);
 
   const onKey = (e) => {
     const n = Number(e.key);

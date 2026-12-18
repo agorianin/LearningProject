@@ -10,5 +10,134 @@
       "classification"
     ],
     "difficulty": 1
+  },
+  {
+    "id": "science-02",
+    "order": 2,
+    "title": "קבוצות בעלי חיים",
+    "topics": [
+      "animal-groups",
+      "mammals",
+      "birds",
+      "fish",
+      "reptiles",
+      "amphibians",
+      "insects"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "science-03",
+    "order": 3,
+    "title": "צמחים: חלקים ותנאי גידול",
+    "topics": [
+      "plants",
+      "plant-parts",
+      "roots",
+      "stem",
+      "leaves",
+      "seeds",
+      "growing-conditions"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "science-04",
+    "order": 4,
+    "title": "שרשרת מזון",
+    "topics": [
+      "food-chain",
+      "herbivores",
+      "carnivores",
+      "omnivores",
+      "predators",
+      "prey"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "science-05",
+    "order": 5,
+    "title": "מצבי צבירה",
+    "topics": [
+      "states-of-matter",
+      "solid",
+      "liquid",
+      "gas",
+      "melting",
+      "freezing",
+      "evaporation"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "science-06",
+    "order": 6,
+    "title": "מחזור המים",
+    "topics": [
+      "water-cycle",
+      "evaporation",
+      "condensation",
+      "precipitation",
+      "clouds"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "science-07",
+    "order": 7,
+    "title": "גוף האדם והחושים",
+    "topics": [
+      "human-body",
+      "five-senses",
+      "organs",
+      "skeleton",
+      "muscles",
+      "heart",
+      "lungs",
+      "brain"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "science-08",
+    "order": 8,
+    "title": "מערכת השמש",
+    "topics": [
+      "solar-system",
+      "planets",
+      "sun",
+      "moon",
+      "gravity"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "science-09",
+    "order": 9,
+    "title": "יום ולילה, עונות השנה",
+    "topics": [
+      "day-and-night",
+      "seasons",
+      "earth-rotation",
+      "earth-orbit",
+      "shadows"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "science-10",
+    "order": 10,
+    "title": "מגנטים וכוחות",
+    "topics": [
+      "forces",
+      "push",
+      "pull",
+      "magnets",
+      "poles",
+      "friction",
+      "gravity"
+    ],
+    "difficulty": 3
   }
 ]

@@ -53,7 +53,12 @@ export function checkText(raw, { accept, lang = 'he', spelling = 'lenient', case
   if (String(raw).trim() === '') return { status: 'retry', reason: 'empty' };
   if (wrongKeyboard(raw, lang)) return { status: 'retry', reason: `keyboard-${lang}` };
   const given = normalize(raw, { caseSensitive });
-  if (given === '') return { status: 'retry', reason: 'empty' };
+  if (given === '') {
+    // Only punctuation was typed. That is an answer when the question asks for a punctuation mark.
+    const marks = accept.filter((a) => normalize(a) === '');
+    if (marks.length === 0) return { status: 'retry', reason: 'empty' };
+    return { status: marks.includes(String(raw).trim()) ? 'correct' : 'wrong' };
+  }
   const accepted = accept.map((a) => normalize(a, { caseSensitive }));
   if (accepted.includes(given)) return { status: 'correct' };
   if (caseSensitive && accepted.some((a) => a.toLowerCase() === given.toLowerCase())) {

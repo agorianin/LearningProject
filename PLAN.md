@@ -74,9 +74,10 @@ All art is original (pixel art drawn by the code). The site is public, so it use
 
 **Checking rules**
 
-- Extra spaces, niqqud, punctuation and quote styles are ignored.
+- Extra spaces, niqqud, punctuation and quote styles are ignored. When the answer is itself a punctuation mark, the mark counts.
 - `strict` spelling in Hebrew and English lessons. Elsewhere, a near miss is accepted and the correct spelling is shown.
 - Wrong keyboard language is detected (for example `akuo` instead of `שלום`). He is told to switch, and it does not count as a mistake.
+- Robot programs can use `חזור N ... סוף`, `אם פנוי/חסום <כיוון> ... אחרת ... סוף`, and his own commands: `פקודה <שם> ... סוף`.
 - Equations, English and code always display left to right inside the Hebrew page. Division uses the `:` sign, as in Israeli schools.
 
 ## 5. Topics for the first 10 lessons
@@ -178,7 +179,13 @@ Other question types:
 { "type": "robot", "prompt": "הבא את הרובוט אל היהלום", "grid": ["S..", "#.D"], "maxCommands": 3, "hint": "...", "explain": "..." }
 ```
 
-A question or card can also have an optional `figure`: `emoji`, `letters`, `program` or `sum`. The full format is in `schema/lesson.schema.json`.
+A robot question that needs a loop, a condition or a new command also has a `solution`, the program shown as the answer.
+
+A question or card can also have an optional `figure`: `emoji`, `letters`, `words` (click to hear), `sum`, `column` (written addition and subtraction), `fraction`, `steps` (numbered lines) or `program` (code, a board, or both).
+
+Reading lessons have `passages`. A question names one by its id, and the text appears beside it, in practice and in exams.
+
+Titles are plain text. In other texts, `**bold**` works, and math, English and code go inside backticks. The full format is in `schema/lesson.schema.json`, and `npm run check` enforces it together with the rules in `tools/lesson-rules.mjs`.
 
 Math expressions are read by a small built-in parser, never by `eval`.
 
@@ -238,9 +245,9 @@ tools/
 
 | Phase | What gets built | You check |
 |---|---|---|
-| 1 | Full game with 1 lesson per subject, exam mode, saving, parent screen, lesson checker | He plays it. Is it fun, clear, and the right difficulty? |
-| 2 | Publish to GitHub Pages | The live address works |
-| 3 | The other 45 lessons, subject by subject | Read through the questions |
+| 1 (done) | Full game with 1 lesson per subject, exam mode, saving, parent screen, lesson checker | He plays it. Is it fun, clear, and the right difficulty? |
+| 2 (workflow written, not live yet) | Publish to GitHub Pages | The live address works |
+| 3 (done) | The other 45 lessons, subject by subject | Read through the questions |
 | 4 | "Generate lessons" Action, tested with one real run | The first generated pull request |
 
 In phase 1, exams run on the single available lesson per subject, so the exam flow can be tried early.

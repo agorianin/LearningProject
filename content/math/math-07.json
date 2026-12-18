@@ -1,0 +1,385 @@
+{
+  "id": "math-07",
+  "subject": "math",
+  "world": 2,
+  "order": 7,
+  "title": "חיבור וחיסור במאונך",
+  "topics": ["column-addition", "column-subtraction", "carrying", "borrowing"],
+  "difficulty": 3,
+  "goal": "לחבר ולחסר מספרים גדולים כשכותבים אותם זה מתחת לזה",
+  "cards": [
+    {
+      "title": "ספרה מתחת לספרה",
+      "text": "כותבים את המספרים זה מתחת לזה: אחדות מתחת לאחדות, עשרות מתחת לעשרות. פותרים מימין לשמאל.",
+      "figure": { "kind": "column", "rows": ["243", "125"], "op": "+" }
+    },
+    {
+      "title": "חיבור עם המרה",
+      "text": "אם יוצא 10 או יותר, כותבים רק את האחדות ומעבירים 1 לטור הבא משמאל.",
+      "example": "`47 + 25`: `7 + 5 = 12`. כותבים 2 ומעבירים 1. `4 + 2 + 1 = 7`. התוצאה 72."
+    },
+    {
+      "title": "חיסור במאונך",
+      "text": "גם בחיסור מתחילים מהאחדות. תמיד מחסרים את הספרה התחתונה מהעליונה.",
+      "figure": { "kind": "column", "rows": ["68", "25"], "op": "-" }
+    },
+    {
+      "title": "חיסור עם פריטה",
+      "text": "אם הספרה העליונה קטנה מדי, פורטים עשרת אחת מהטור השמאלי ומקבלים 10 אחדות נוספות.",
+      "example": "`52 - 27`: פורטים עשרת. `12 - 7 = 5`, `4 - 2 = 2`. התוצאה 25."
+    },
+    {
+      "title": "בודקים את עצמנו",
+      "text": "אחרי חיסור, חבר את התוצאה למספר התחתון. צריך לצאת המספר העליון.",
+      "example": "`52 - 27 = 25`. בדיקה: `25 + 27 = 52`"
+    }
+  ],
+  "guided": [
+    {
+      "type": "math",
+      "prompt": "פתור. אין כאן המרה.",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "+" },
+      "vars": [
+        { "name": "a", "min": 1, "max": 4 },
+        { "name": "b", "min": 1, "max": 4 },
+        { "name": "c", "min": 1, "max": 4 },
+        { "name": "d", "min": 1, "max": 4 },
+        { "name": "e", "min": 1, "max": 4 },
+        { "name": "f", "min": 1, "max": 4 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100 + b * 10 + c" }, { "name": "y", "expr": "d * 100 + e * 10 + f" }],
+      "answer": "x + y",
+      "hint": "התחל מימין: `{c} + {f}`, אחר כך העשרות, ואז המאות.",
+      "explain": "מחברים כל טור לבד."
+    },
+    {
+      "type": "math",
+      "prompt": "פתור. באחדות יוצא יותר מ-10!",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "+" },
+      "vars": [
+        { "name": "b", "min": 1, "max": 4 },
+        { "name": "c", "min": 5, "max": 9 },
+        { "name": "e", "min": 1, "max": 4 },
+        { "name": "f", "min": 6, "max": 9 }
+      ],
+      "derived": [
+        { "name": "x", "expr": "b * 10 + c" },
+        { "name": "y", "expr": "e * 10 + f" },
+        { "name": "s", "expr": "c + f" }
+      ],
+      "answer": "x + y",
+      "hint": "`{c} + {f} = {s}`. כתוב את האחדות והעבר 1 לעשרות.",
+      "explain": "מעבירים עשרת אחת לטור העשרות."
+    },
+    {
+      "type": "math",
+      "prompt": "פתור. צריך לפרוט עשרת!",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "-" },
+      "vars": [
+        { "name": "b", "min": 4, "max": 9 },
+        { "name": "c", "min": 0, "max": 4 },
+        { "name": "e", "min": 1, "max": 3 },
+        { "name": "f", "min": 5, "max": 9 }
+      ],
+      "derived": [
+        { "name": "x", "expr": "b * 10 + c" },
+        { "name": "y", "expr": "e * 10 + f" },
+        { "name": "k", "expr": "c + 10" },
+        { "name": "g", "expr": "b - 1" }
+      ],
+      "answer": "x - y",
+      "hint": "פרוט עשרת: עכשיו יש {k} אחדות ו-{g} עשרות.",
+      "explain": "`{k} - {f}` באחדות, `{g} - {e}` בעשרות."
+    }
+  ],
+  "practice": [
+    {
+      "type": "math",
+      "prompt": "חבר",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "+" },
+      "vars": [
+        { "name": "a", "min": 1, "max": 4 },
+        { "name": "b", "min": 1, "max": 5 },
+        { "name": "c", "min": 1, "max": 5 },
+        { "name": "d", "min": 1, "max": 5 },
+        { "name": "e", "min": 1, "max": 4 },
+        { "name": "f", "min": 1, "max": 4 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100 + b * 10 + c" }, { "name": "y", "expr": "d * 100 + e * 10 + f" }],
+      "answer": "x + y",
+      "hint": "טור אחרי טור, מימין לשמאל.",
+      "explain": "אין כאן המרה: מחברים כל טור לבד."
+    },
+    {
+      "type": "math",
+      "prompt": "חסר",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "-" },
+      "vars": [
+        { "name": "a", "min": 5, "max": 9 },
+        { "name": "b", "min": 5, "max": 9 },
+        { "name": "c", "min": 5, "max": 9 },
+        { "name": "d", "min": 1, "max": 4 },
+        { "name": "e", "min": 1, "max": 4 },
+        { "name": "f", "min": 1, "max": 4 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100 + b * 10 + c" }, { "name": "y", "expr": "d * 100 + e * 10 + f" }],
+      "answer": "x - y",
+      "hint": "בכל טור: העליון פחות התחתון.",
+      "explain": "אין כאן פריטה: מחסרים כל טור לבד."
+    },
+    {
+      "type": "math",
+      "prompt": "חבר. שים לב להמרה",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "+" },
+      "vars": [
+        { "name": "b", "min": 2, "max": 5 },
+        { "name": "c", "min": 4, "max": 9 },
+        { "name": "e", "min": 1, "max": 4 },
+        { "name": "f", "min": 6, "max": 9 }
+      ],
+      "derived": [{ "name": "x", "expr": "b * 10 + c" }, { "name": "y", "expr": "e * 10 + f" }],
+      "answer": "x + y",
+      "hint": "כמה זה `{c} + {f}`? כתוב את האחדות והעבר 1.",
+      "explain": "האחדות נותנות יותר מ-9, ולכן מעבירים עשרת."
+    },
+    {
+      "type": "math",
+      "prompt": "חסר. שים לב לפריטה",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "-" },
+      "vars": [
+        { "name": "b", "min": 5, "max": 9 },
+        { "name": "c", "min": 0, "max": 4 },
+        { "name": "e", "min": 1, "max": 4 },
+        { "name": "f", "min": 5, "max": 9 }
+      ],
+      "derived": [{ "name": "x", "expr": "b * 10 + c" }, { "name": "y", "expr": "e * 10 + f" }],
+      "answer": "x - y",
+      "hint": "אי אפשר לחסר {f} מ-{c}. פרוט עשרת.",
+      "explain": "פורטים עשרת אחת ל-10 אחדות."
+    },
+    {
+      "type": "math",
+      "prompt": "חבר שלוש ספרות, עם המרה באחדות",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "+" },
+      "vars": [
+        { "name": "a", "min": 1, "max": 4 },
+        { "name": "b", "min": 1, "max": 4 },
+        { "name": "c", "min": 5, "max": 9 },
+        { "name": "d", "min": 1, "max": 4 },
+        { "name": "e", "min": 1, "max": 4 },
+        { "name": "f", "min": 5, "max": 9 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100 + b * 10 + c" }, { "name": "y", "expr": "d * 100 + e * 10 + f" }],
+      "answer": "x + y",
+      "hint": "אל תשכח להוסיף לעשרות את ה-1 שהעברת.",
+      "explain": "מעבירים 1 מהאחדות לעשרות."
+    },
+    {
+      "type": "math",
+      "prompt": "חבר שלוש ספרות, עם המרה בעשרות",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "+" },
+      "vars": [
+        { "name": "a", "min": 1, "max": 4 },
+        { "name": "b", "min": 5, "max": 9 },
+        { "name": "c", "min": 1, "max": 4 },
+        { "name": "d", "min": 1, "max": 4 },
+        { "name": "e", "min": 5, "max": 9 },
+        { "name": "f", "min": 1, "max": 4 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100 + b * 10 + c" }, { "name": "y", "expr": "d * 100 + e * 10 + f" }],
+      "answer": "x + y",
+      "hint": "הפעם ההמרה היא מהעשרות למאות.",
+      "explain": "10 עשרות הן מאה אחת."
+    },
+    {
+      "type": "math",
+      "prompt": "חסר שלוש ספרות, עם פריטה של עשרת",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "-" },
+      "vars": [
+        { "name": "a", "min": 4, "max": 9 },
+        { "name": "b", "min": 4, "max": 9 },
+        { "name": "c", "min": 0, "max": 4 },
+        { "name": "d", "min": 1, "max": 3 },
+        { "name": "e", "min": 1, "max": 3 },
+        { "name": "f", "min": 5, "max": 9 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100 + b * 10 + c" }, { "name": "y", "expr": "d * 100 + e * 10 + f" }],
+      "answer": "x - y",
+      "hint": "פרוט עשרת אחת, וזכור שנשארה עשרת אחת פחות.",
+      "explain": "אחרי הפריטה מחסרים כל טור לבד."
+    },
+    {
+      "type": "math",
+      "prompt": "חסר שלוש ספרות, עם פריטה של מאה",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "-" },
+      "vars": [
+        { "name": "a", "min": 5, "max": 9 },
+        { "name": "b", "min": 0, "max": 4 },
+        { "name": "c", "min": 5, "max": 9 },
+        { "name": "d", "min": 1, "max": 4 },
+        { "name": "e", "min": 5, "max": 9 },
+        { "name": "f", "min": 1, "max": 5 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100 + b * 10 + c" }, { "name": "y", "expr": "d * 100 + e * 10 + f" }],
+      "answer": "x - y",
+      "hint": "בעשרות אי אפשר לחסר. פרוט מאה אחת ל-10 עשרות.",
+      "explain": "מאה אחת היא 10 עשרות."
+    },
+    {
+      "type": "math",
+      "prompt": "חבר. כאן יש שתי המרות",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "+" },
+      "vars": [
+        { "name": "a", "min": 1, "max": 4 },
+        { "name": "b", "min": 5, "max": 9 },
+        { "name": "c", "min": 5, "max": 9 },
+        { "name": "d", "min": 1, "max": 4 },
+        { "name": "e", "min": 5, "max": 9 },
+        { "name": "f", "min": 5, "max": 9 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100 + b * 10 + c" }, { "name": "y", "expr": "d * 100 + e * 10 + f" }],
+      "answer": "x + y",
+      "hint": "העבר 1 מהאחדות לעשרות, ועוד 1 מהעשרות למאות.",
+      "explain": "ממירים פעמיים: באחדות ובעשרות."
+    },
+    {
+      "type": "math",
+      "prompt": "חסר ממאות שלמות",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "-" },
+      "vars": [
+        { "name": "a", "min": 3, "max": 9 },
+        { "name": "e", "min": 1, "max": 9 },
+        { "name": "f", "min": 1, "max": 9 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100" }, { "name": "y", "expr": "e * 10 + f" }],
+      "answer": "x - y",
+      "hint": "אפשר לחסר קודם את העשרות, ואז את האחדות.",
+      "explain": "פורטים מאה ל-9 עשרות ול-10 אחדות."
+    },
+    {
+      "type": "math",
+      "prompt": "חבר אלפים",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "+" },
+      "vars": [
+        { "name": "a", "min": 1, "max": 4 },
+        { "name": "b", "min": 1, "max": 4 },
+        { "name": "c", "min": 1, "max": 9 },
+        { "name": "d", "min": 1, "max": 4 },
+        { "name": "g", "min": 1, "max": 4 },
+        { "name": "h", "min": 1, "max": 4 },
+        { "name": "i", "min": 1, "max": 9 },
+        { "name": "k", "min": 1, "max": 5 }
+      ],
+      "derived": [
+        { "name": "x", "expr": "a * 1000 + b * 100 + c * 10 + d" },
+        { "name": "y", "expr": "g * 1000 + h * 100 + i * 10 + k" }
+      ],
+      "answer": "x + y",
+      "hint": "אותה שיטה, רק עם עוד טור אחד.",
+      "explain": "מחברים מימין לשמאל, כולל ההמרות."
+    },
+    {
+      "type": "math",
+      "prompt": "בבוקר חפרת {x} בלוקים, ואחר הצהריים {y}. כמה בלוקים חפרת בסך הכול?",
+      "vars": [{ "name": "x", "min": 125, "max": 480 }, { "name": "y", "min": 115, "max": 390 }],
+      "answer": "x + y",
+      "hint": "צריך לחבר. כתוב על דף, ספרה מתחת לספרה.",
+      "explain": "`{x} + {y}`"
+    },
+    {
+      "type": "math",
+      "prompt": "היו לך {x} מטבעות, וקנית קסדה ב-{y} מטבעות. כמה מטבעות נשארו?",
+      "vars": [{ "name": "x", "min": 410, "max": 950 }, { "name": "y", "min": 125, "max": 390 }],
+      "answer": "x - y",
+      "hint": "צריך לחסר. כתוב על דף, ספרה מתחת לספרה.",
+      "explain": "`{x} - {y}`"
+    },
+    {
+      "type": "math",
+      "prompt": "איזה מספר חסר? `? + {y} = {s}`",
+      "vars": [{ "name": "x", "min": 120, "max": 480 }, { "name": "y", "min": 110, "max": 390 }],
+      "derived": [{ "name": "s", "expr": "x + y" }],
+      "answer": "x",
+      "hint": "חסר: `{s} - {y}`.",
+      "explain": "`{x} + {y} = {s}`"
+    }
+  ],
+  "exam": [
+    {
+      "type": "math",
+      "prompt": "חשב את הסכום",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "+" },
+      "vars": [
+        { "name": "a", "min": 1, "max": 4 },
+        { "name": "b", "min": 1, "max": 4 },
+        { "name": "c", "min": 5, "max": 9 },
+        { "name": "d", "min": 1, "max": 4 },
+        { "name": "e", "min": 1, "max": 4 },
+        { "name": "f", "min": 5, "max": 9 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100 + b * 10 + c" }, { "name": "y", "expr": "d * 100 + e * 10 + f" }],
+      "answer": "x + y",
+      "hint": "זכור את ההמרה.",
+      "explain": "מעבירים 1 מהאחדות לעשרות."
+    },
+    {
+      "type": "math",
+      "prompt": "חשב את ההפרש",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "-" },
+      "vars": [
+        { "name": "a", "min": 4, "max": 9 },
+        { "name": "b", "min": 4, "max": 9 },
+        { "name": "c", "min": 0, "max": 4 },
+        { "name": "d", "min": 1, "max": 3 },
+        { "name": "e", "min": 1, "max": 3 },
+        { "name": "f", "min": 5, "max": 9 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100 + b * 10 + c" }, { "name": "y", "expr": "d * 100 + e * 10 + f" }],
+      "answer": "x - y",
+      "hint": "זכור את הפריטה.",
+      "explain": "פורטים עשרת אחת."
+    },
+    {
+      "type": "math",
+      "prompt": "חשב את הסכום. שים לב: שתי המרות",
+      "figure": { "kind": "column", "rows": ["{x}", "{y}"], "op": "+" },
+      "vars": [
+        { "name": "a", "min": 1, "max": 4 },
+        { "name": "b", "min": 5, "max": 9 },
+        { "name": "c", "min": 5, "max": 9 },
+        { "name": "d", "min": 1, "max": 4 },
+        { "name": "e", "min": 5, "max": 9 },
+        { "name": "f", "min": 5, "max": 9 }
+      ],
+      "derived": [{ "name": "x", "expr": "a * 100 + b * 10 + c" }, { "name": "y", "expr": "d * 100 + e * 10 + f" }],
+      "answer": "x + y",
+      "hint": "המרה באחדות והמרה בעשרות.",
+      "explain": "ממירים פעמיים."
+    },
+    {
+      "type": "math",
+      "prompt": "בתחנת החלל {x} חבילות מזון. הצוות אכל {y}. כמה חבילות נשארו?",
+      "vars": [{ "name": "x", "min": 420, "max": 940 }, { "name": "y", "min": 130, "max": 390 }],
+      "answer": "x - y",
+      "hint": "צריך לחסר.",
+      "explain": "`{x} - {y}`"
+    },
+    {
+      "type": "math",
+      "prompt": "חללית עברה {x} קילומטרים, ואחר כך עוד {y}. כמה קילומטרים עברה בסך הכול?",
+      "vars": [{ "name": "x", "min": 1100, "max": 4800 }, { "name": "y", "min": 1200, "max": 4700 }],
+      "answer": "x + y",
+      "hint": "צריך לחבר.",
+      "explain": "`{x} + {y}`"
+    },
+    {
+      "type": "math",
+      "prompt": "איזה מספר חסר? `{s} - ? = {x}`",
+      "vars": [{ "name": "x", "min": 120, "max": 480 }, { "name": "y", "min": 110, "max": 390 }],
+      "derived": [{ "name": "s", "expr": "x + y" }],
+      "answer": "y",
+      "hint": "חסר: `{s} - {x}`.",
+      "explain": "`{s} - {y} = {x}`"
+    }
+  ]
+}
