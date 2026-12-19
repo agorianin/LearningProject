@@ -54,5 +54,12 @@ export const play = {
   crack: () => { crunch(0.12, 0.2, 700); tone(190, 0, 0.18, { type: 'triangle', volume: 0.08, to: 130 }); },
   buy: () => [523, 659, 880].forEach((f, i) => tone(f, i * 0.07, 0.14)),
   win: () => [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.11, 0.22)),
+  shot: () => tone(880, 0, 0.05, { volume: 0.012, to: 520 }),
+  boom: (size = 1) => crunch(0.15 + 0.12 * size, Math.min(0.4, 0.14 + 0.08 * size), 1100),
+  hurt: () => { crunch(0.3, 0.4, 600); tone(240, 0, 0.25, { type: 'sawtooth', volume: 0.06, to: 80 }); },
+  clink: () => tone(1500, 0, 0.05, { type: 'triangle', volume: 0.04, to: 1900 }),
+  repair: () => [660, 990].forEach((f, i) => tone(f, i * 0.06, 0.12, { volume: 0.04 })),
+  alarm: () => [0, 0.3, 0.6].forEach((at) => tone(330, at, 0.22, { type: 'sawtooth', volume: 0.04, to: 440 })),
+  beacon: () => [392, 523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, i * 0.09, 0.4, { type: 'triangle', volume: 0.07 })),
   launch: () => { crunch(1.4, 0.35, 500); tone(90, 0, 1.3, { type: 'sawtooth', volume: 0.05, to: 420 }); },
 };

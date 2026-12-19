@@ -1,5 +1,6 @@
 // Ten questions dug out of a tunnel of blocks.
 import { answerText } from '../engine/questions.js';
+import { partState } from '../engine/missions.js';
 import { describe, earn, finishPractice, lessonState, recordMistake, starsFor } from '../engine/progress.js';
 import { PracticeSession, drawPractice } from '../engine/session.js';
 import { h } from '../ui/dom.js';
@@ -22,10 +23,11 @@ export async function practiceScreen(ctx, [id]) {
   if (stateOf(entry) === 'locked') return { redirect: home };
   const lesson = await ctx.loadLesson(id);
 
-  const before = store.player.lessons[id];
-  const half = before?.stars === 3;
+  const last = store.player.lessons[id];
+  const before = last?.stars ?? 0;
+  const half = before === 3;
   const session = new PracticeSession(
-    drawPractice(lesson, { lastIds: before?.lastIds, speech: canSpeak() }), { half });
+    drawPractice(lesson, { lastIds: last?.lastIds, speech: canSpeak() }), { half });
   const holder = h('div', { class: 'panel' });
   const blocks = h('ol', { class: 'blocks', 'aria-hidden': 'true' });
   const digger = h('span', { class: 'digger' }, sprite('drill'), sprite('astronaut'));
@@ -63,7 +65,8 @@ export async function practiceScreen(ctx, [id]) {
   }
 
   function finish() {
-    store.update((_, player) => finishPractice(player, id, session));
+    const fuel = store.update((_, player) => finishPractice(player, id, session));
+    const newLevel = session.stars === 3 && before !== 3 && partState(store.player, subject).ready > 0;
     drawBlocks();
     play.win();
     const { stars, firstTry, length, points, ore } = session;
@@ -75,8 +78,11 @@ export async function practiceScreen(ctx, [id]) {
       h('h2', {}, stars === 3 ? 'מושלם! חפרת הכול' : stars === 2 ? 'עבודה מצוינת!' : 'סיימת את האתר!'),
       h('div', { class: 'stars stars-big', role: 'img', 'aria-label': `${stars} מתוך 3 כוכבים` }, [1, 2, 3].map((n) => star(n <= stars))),
       h('p', {}, `${firstTry} מתוך ${length} תשובות נכונות בניסיון הראשון.`),
-      h('p', { class: 'reward reward-big' }, h('span', {}, `+${points} נקודות`), h('span', { class: 'reward-ore' }, `+${ore}`, gem(subject.id))),
-      half && h('p', { class: 'small' }, 'כבר היו לך 3 כוכבים בשיעור הזה, ולכן הפעם קיבלת חצי מהפרס.'),
+      h('p', { class: 'reward reward-big' }, h('span', {}, `+${points} נקודות`), h('span', { class: 'reward-ore' }, `+${ore}`, gem(subject.id)),
+        fuel > 0 && h('span', { class: 'reward-ore' }, `+${fuel}`, sprite('fuel'))),
+      newLevel && h('p', {}, 'שלושה כוכבים! עכשיו אפשר לשפר את החללית ', h('a', { href: '#/hangar' }, 'בהאנגר'), '.'),
+      half && h('p', { class: 'small' }, 'כבר היו לך 3 כוכבים בשיעור הזה, ולכן הפעם קיבלת חצי מהפרס, בלי דלק.'),
+      !half && !fuel && h('p', { class: 'small' }, 'דלק מקבלים על כוכבים חדשים.'),
       starsFor(store.player, id) < 3 && h('p', { class: 'small' }, tip),
       h('div', { class: 'row actions' },
         h('a', { class: 'btn btn-main', href: nextOpen ? `#/lesson/${following.id}` : home }, nextOpen ? 'לשיעור הבא' : 'בחזרה לכוכב'),

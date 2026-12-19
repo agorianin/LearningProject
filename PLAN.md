@@ -15,11 +15,11 @@ Static site on GitHub Pages, progress in local storage, new lessons added by a G
 | Programming | כוכב הרובוטים | Energy crystal |
 | Science | כוכב המעבדה | Ice crystal |
 
-**Loop:** answer correctly → a block breaks and drops ore → ore upgrades his rocket and base → finishing a world lets the rocket fly to the next one.
+**Loop:** answer correctly → a block breaks and drops ore → ore upgrades his rocket and base → a passed exam opens a space mission → a stronger rocket gets all 3 stars there and opens the next one (section 11).
 
 All art is original (pixel art drawn by the code). The site is public, so it uses no Minecraft names, textures or sounds.
 
-**Screens:** galaxy map, planet (lesson path), lesson, practice, exam, hangar (rocket and base upgrades), parent screen.
+**Screens:** galaxy map, planet (lesson path), lesson, practice, exam, hangar (rocket and base upgrades), mission map, mission briefing, flight, parent screen.
 
 **Display:** computer only, 1280 px wide and up. The play area scales from laptops to ultra-wide monitors, with a maximum text width so lines stay readable.
 
@@ -219,9 +219,13 @@ index.html
 css/
 js/
   app.js            screens and navigation
-  engine/           question types, answer checking, math parser, robot simulator, scoring
+  engine/           question types, answer checking, math parser, robot simulator, scoring,
+                    mission rules (missions.js) and the flight itself (flight.js)
+  levels.js         the missions, as lists of waves
+  upgrades.js       ship parts and base buildings
   storage/          save interface + local storage version
   screens/
+  ui/
 content/
   subjects.json
   math/  hebrew/  english/  programming/  science/
@@ -246,9 +250,11 @@ tools/
 | Phase | What gets built | You check |
 |---|---|---|
 | 1 (done) | Full game with 1 lesson per subject, exam mode, saving, parent screen, lesson checker | He plays it. Is it fun, clear, and the right difficulty? |
-| 2 (workflow written, not live yet) | Publish to GitHub Pages | The live address works |
+| 2 (done) | Publish to GitHub Pages | The live address works |
 | 3 (done) | The other 45 lessons, subject by subject | Read through the questions |
-| 4 | "Generate lessons" Action, tested with one real run | The first generated pull request |
+| 4 (later) | "Generate lessons" Action, tested with one real run | The first generated pull request |
+| 5 (done) | Space missions: ship parts with levels, fuel, mission map, levels 1 to 5 with the first boss | He plays it. Is it fun, and is 3 stars reachable but not free? |
+| 6 (after his feedback) | Levels 6 to 15 with two more bosses, tuned by what we learn in phase 5, and automatic levels for later lessons | He plays on |
 
 In phase 1, exams run on the single available lesson per subject, so the exam flow can be tried early.
 
@@ -260,3 +266,97 @@ In phase 1, exams run on the single available lesson per subject, so the exam fl
 | Phase 4 | An Anthropic Console API key saved as a repository secret named `ANTHROPIC_API_KEY` |
 | Phase 4 | The repository setting that allows Actions to create pull requests |
 | Phase 4 | Possibly installing Node.js on this computer, to test the generator before it runs on GitHub |
+
+## 11. Space missions
+
+Levels 1 to 5 are built (phase 5). Levels 6 to 15 come in phase 6.
+
+**Purpose of the ship:** robot pirates put out the beacons between the planets. In each mission he flies out and lights one again. The beacons he has lit shine on the mission map.
+
+**The game:** the ship flies up the screen through meteors and robot pirates. Arrow keys fly, space shoots, Esc pauses. A level takes about 1.5 to 2 minutes. There are no school questions inside it: the lessons are what makes the ship strong.
+
+### How it connects to learning
+
+| He does | He gets |
+|---|---|
+| Improves in a practice or an exam | Fuel for flights (see below) |
+| Gets 3 stars in a lesson | The right to one more level of that planet's ship part |
+| Mines ore | Pays for that part level (20 ore) |
+| Passes an exam (60 or more) | One more mission can open |
+
+### Fuel: only for improvement
+
+| Improvement | Fuel |
+|---|---|
+| Each star he earns in a lesson for the first time | 1 flight, so up to 3 per lesson |
+| Each grade mark he reaches in an exam for the first time: 60, 70, 80, 90, 100 | 1 flight, so up to 5 per exam |
+| Repeating a lesson or an exam without a better result | Nothing |
+
+- Doing badly on purpose does not pay: 3 stars at once give the same 3 flights as 1 star, then 2, then 3.
+- One flight costs 1 fuel, also when it fails. A flight that earns a new mission star gives its fuel back, because that is improvement too.
+- He starts with 4 flights. Stars and grades from before the missions existed do not give fuel.
+- Today's lessons and exams hold 225 flights in total (150 from lessons, 75 from exams).
+- **Never stuck:** while any lesson is below 3 stars or any exam is not passed, there is fuel to earn. Once every lesson has 3 stars and every exam is passed, he gets 3 free flights a day, so he can still finish the last missions.
+
+### Ship parts
+
+Each planet improves one part. A part can have as many levels as the planet has lessons with 3 stars, so 10 levels today.
+
+| Part | Planet | Every level gives |
+|---|---|---|
+| Engine | Math | A faster ship |
+| Wings | Hebrew | Stronger side cannons |
+| Antenna | English | Repair kits are pulled in from further away |
+| Co-pilot robot | Programming | It shoots by itself, more often |
+| Nose | Science | A bigger shield |
+
+**Ship strength** is the sum of all part levels, 50 at most today. Strength also adds firepower and hull, so a ship built mostly on one planet can win too.
+
+A 3-star lesson always earns at least 27 ore, so it pays for its own part level. The base buildings stay as they are.
+
+### Opening a level
+
+Level N opens when both are true:
+
+1. He has passed N exams, from any planets, in any order. Exams he has already passed count.
+2. He has 3 stars in level N - 1.
+
+One passed exam is worth exactly one level. With 10 world exams and 5 final exams there are 15 levels.
+
+### Stars in a level
+
+| Star | For |
+|---|---|
+| 1 | Reaching the beacon |
+| 2 | Reaching it with at least half of the shield left |
+| 3 | Breaking the armour around the beacon's core, which only works at the ship strength the level asks for |
+
+- Each star is kept once he has earned it, so they can come from different flights.
+- Before take-off he sees his strength, the strength needed, and which lessons to improve.
+- Strength needed: every lesson of each world exam, so 5 more per world exam. A final exam has no new lessons, so every third level asks for nothing extra.
+
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Strength | 5 | 10 | 10 | 15 | 20 | 20 | 25 | 30 | 30 | 35 | 40 | 40 | 45 | 50 | 50 |
+
+Whatever order he takes the exams in, he has already finished enough lessons to reach the strength his next level asks for.
+
+### Keeping it fair
+
+- **Lessons are never blocked by the missions.** New worlds still open by exams only.
+- After every 3 failed flights in a row in a level he gets 4 more shield points there, up to 12, so fast fingers are never what stops him.
+- A boss that he cannot beat gives up and leaves after 75 seconds, so the beacon can always be reached.
+- Steering matters: more than half of the rocks come from the side, straight at the ship, so standing still and shooting does not work.
+- Missions give no points and no ore, so they cannot replace lessons.
+- The 5 lessons per world exam is one number (`LESSONS_PER_WORLD_EXAM` in `js/engine/missions.js`), so it is easy to lower if a hard lesson gets him stuck. The "open everything" switch in the parent screen opens the missions too.
+
+### Levels
+
+Three areas of 5 levels: a meteor belt, the pirates' space and a dark nebula. Levels 5, 10 and 15 have a boss. When new lessons add exams, more levels are built automatically by the same rules, each harder than the last. Another game can later be added to the same list, and the next passed exam then opens it.
+
+### Technical notes
+
+- The flight rules are plain code without graphics, like the lesson engine, so they can be tested without a browser.
+- An automatic pilot plays every level in the tests, with different mixes of parts, once as a good player and once as a slow one. The tests check that 3 stars are reachable at the needed strength, impossible below it, and not possible by just standing still.
+- **His progress stays.** Points, stars, grades, ore and buildings do not change. Ship parts he already bought stay on the ship as level 1, and work as soon as that planet has a lesson with 3 stars. The game keeps a copy of the old save before changing it, and backup files from the current version still load.
+- The parent screen also shows mission progress and fuel.

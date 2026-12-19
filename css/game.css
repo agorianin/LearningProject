@@ -165,6 +165,8 @@ kbd {
 .ores { display: flex; gap: .6rem; }
 .ore { display: flex; align-items: center; gap: .4rem; background: #24304d; padding: .35rem .7rem; font: 700 1.5rem/1 var(--display); }
 .ore .gem { inline-size: 1.7rem; }
+.tank { background: #4a2a1c; }
+.tank .px { block-size: 1.7rem; }
 .hud-nav { display: flex; gap: .2rem; }
 .icon-btn { background: none; color: #fff; flex-direction: column; gap: .25rem; font: 500 .85rem/1 var(--body); padding: .4rem .6rem; min-inline-size: 4.6rem; white-space: nowrap; }
 .icon-btn:hover { background: #24304d; }
@@ -193,8 +195,11 @@ kbd {
 .planet-name { font: 700 2.2rem/1 var(--display); margin-block-start: .7rem; }
 .planet-stars { display: flex; align-items: center; gap: .4rem; font-size: 1.05rem; color: #d5dcf0; margin-block-start: .3rem; }
 .planet-stars .px { inline-size: 1.2rem; }
-.galaxy-ship { position: absolute; inset-inline-start: 50%; top: 17%; transform: translateX(50%) rotate(38deg); }
+.galaxy-ship { position: absolute; z-index: 1; inset-inline-start: 50%; top: 14%; transform: translateX(50%); display: grid; justify-items: center; gap: .9rem; text-decoration: none; padding: .4rem; }
+.galaxy-rocket { transform: rotate(38deg); transition: transform .25s; }
+.galaxy-ship:hover .galaxy-rocket { transform: rotate(38deg) scale(1.1); }
 .galaxy-ship .px { block-size: 8rem; animation: hover 3s ease-in-out infinite; }
+.galaxy-ship-name { background: var(--orange); color: var(--ink); font: 700 1.5rem/1 var(--display); padding: .35rem .8rem .5rem; box-shadow: 0 .25rem var(--ink); }
 @keyframes hover { 50% { transform: translateY(-.6rem); } }
 
 /* ---- Planet surface ---- */
@@ -313,9 +318,9 @@ kbd {
 .answer { font-weight: 700; font-size: 1.2em; }
 .reward { display: inline-flex; align-items: center; gap: .9rem; font: 700 1.5rem/1 var(--display); color: var(--text); }
 .reward-ore { display: inline-flex; align-items: center; gap: .3rem; }
-.reward .gem { inline-size: 1.7rem; }
+.reward .gem, .reward .px-fuel { inline-size: 1.7rem; }
 .reward-big { font-size: 2.2rem; }
-.reward-big .gem { inline-size: 2.4rem; }
+.reward-big .gem, .reward-big .px-fuel { inline-size: 2.4rem; }
 
 /* ---- Figures ---- */
 
@@ -454,6 +459,93 @@ kbd {
 .cost .is-enough { color: #17603a; }
 .cost .gem { inline-size: 1.4rem; }
 
+.hangar-power { position: absolute; z-index: 1; inset-block-start: 1rem; inset-inline: 0; display: flex; justify-content: center; align-items: center; gap: .5rem; color: #fff; font: 700 1.8rem/1 var(--display); }
+.hangar-power .px { block-size: 2.2rem; }
+.shop-head { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.part-gives { display: block; font-weight: 400; font-size: .95rem; color: var(--muted); }
+.part-level { display: grid; gap: .3rem; justify-items: center; inline-size: 100%; font: 700 1.2rem/1 var(--display); }
+/* dark: built, light: can be built now */
+.part-bar { inline-size: 100%; block-size: .9rem; background: linear-gradient(to left, var(--good) calc(var(--share) * 100%), #a9dcb6 0 calc(var(--allowed) * 100%), #e4d9bd 0); box-shadow: inset 0 0 0 .15rem var(--ink); }
+.part .small { text-align: center; }
+
+/* ---- Space missions ---- */
+
+.missions { display: flex; flex-direction: column; color: #fff; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .6rem 1.6rem; }
+.fact { display: flex; align-items: center; gap: .5rem; font-size: 1.15rem; }
+.fact .px { block-size: 1.9rem; }
+.fact strong { font: 700 1.9rem/1 var(--display); }
+.chain-area { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: .6rem; inline-size: min(100% - 3rem, 92rem); margin-inline: auto; padding-block: .4rem 1rem; }
+.chain-area h2 { font-size: 2rem; text-align: center; color: #ffd045; }
+.chain { position: relative; display: flex; justify-content: space-between; gap: 1rem; }
+/* the dotted way from one beacon to the next */
+.chain::before { content: ''; position: absolute; inset-inline: 8%; inset-block-start: 8.3rem; block-size: .4rem; background: repeating-linear-gradient(90deg, #7f8fc0 0 .4rem, #0000 0 1.4rem); }
+.mission { flex: 1 1 0; max-inline-size: 16rem; }
+.mission > * { position: relative; display: flex; flex-direction: column; align-items: center; gap: .6rem; text-align: center; text-decoration: none; padding-block-start: 1rem; }
+.mission:nth-child(even) > * { padding-block-start: 3.2rem; }
+.beacon { position: relative; display: grid; place-items: center; }
+.beacon > * { grid-area: 1 / 1; }
+.beacon .px-beacon { position: relative; block-size: 12rem; transition: transform .2s; }
+.beacon .px-lock { block-size: 2.8rem; position: relative; }
+.mission-exam .px-beacon, .mission-stars .px-beacon { filter: brightness(.45) saturate(.4); }
+.mission a:hover .px-beacon { transform: translateY(-.4rem); }
+.mission-done .beacon::before { content: ''; position: absolute; inset-block-start: -6.4rem; inline-size: 17rem; block-size: 17rem; background: conic-gradient(from 60deg, #ffe07866 0 60deg, #0000 0 180deg, #ffe07866 0 240deg, #0000 0); mask: radial-gradient(#000 20%, #0000 70%); }
+.beacon-ship { position: absolute; z-index: 1; inset-block-start: 3rem; inset-inline-start: -1rem; animation: hover 2.4s ease-in-out infinite; }
+.beacon-ship .px { block-size: 6rem; }
+.mission .site-note { color: #fff; }
+.missions-hint { text-align: center; font-size: 1.2rem; padding: .8rem 1.5rem 1rem; background: #0a1020a8; }
+.missions-coming { display: block; color: #c8d0e6; font-size: 1rem; }
+
+.briefing { display: grid; grid-template-columns: 17rem minmax(0, 1fr); gap: 2rem; align-items: stretch; }
+.briefing-picture { position: relative; background: #1a2550; min-block-size: 24rem; display: grid; justify-items: center; align-content: space-between; padding: 1.2rem; box-shadow: 0 0 0 .25rem var(--ink); }
+.briefing-picture .px-beacon { block-size: 10rem; }
+.briefing-picture .px-captain { inline-size: 12rem; }
+.briefing-picture .px-rocket { block-size: 8rem; }
+.goals { display: grid; gap: .5rem; }
+.goals li { display: flex; align-items: center; gap: .6rem; }
+.goals .px { inline-size: 1.9rem; flex: none; }
+.goals .is-earned { font-weight: 700; }
+.goals strong { color: #b8430b; }
+.way { display: grid; gap: .3rem; background: var(--warn-bg); padding: .6rem 1rem .8rem; font-size: 1.15rem; inline-size: 100%; }
+.way p, p.way { display: flex; align-items: center; flex-wrap: wrap; gap: .2rem .5rem; }
+.way .px-power, .way > .px-star, .way > .px-fuel { block-size: 1.7rem; }
+.way.is-ready { background: var(--good-bg); }
+.improve { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: .5rem; }
+.improve li { display: grid; }
+.improve a { display: flex; justify-content: space-between; align-items: center; gap: .6rem; background: #fff; padding: .35rem .7rem; text-decoration: none; font-weight: 500; font-size: 1rem; line-height: 1.25; }
+.improve a:hover { background: #fffaf0; text-decoration: underline; }
+.improve .stars .px { inline-size: 1.2rem; }
+.is-new-lesson { font-size: .95rem; color: var(--muted); white-space: nowrap; }
+
+/* The field is as big as the window allows, with the instruments beside it. */
+.flight { --field: min(100vh - 1.6rem, (100vw - 36rem) * 270 / 320); display: grid; grid-template-columns: 1fr calc(var(--field) * 320 / 270) 1fr; align-items: center; gap: 1.6rem; padding: .8rem 1.4rem; block-size: 100vh; overflow: hidden; }
+.flight-field { position: relative; block-size: var(--field); box-shadow: 0 0 0 .3rem var(--ink), 0 0 0 .6rem #33405f; }
+.field { inline-size: 100%; block-size: 100%; }
+.flight-side { color: #fff; display: grid; gap: 1.4rem; align-content: center; font-size: 1.1rem; }
+.flight-side .btn { justify-self: start; }
+.flight-side h1 { font-size: 2.2rem; }
+.flight-side .goals { gap: .9rem; line-height: 1.3; }
+.flight-side .is-earned { color: #ffd045; }
+.gauge { display: grid; gap: .5rem; }
+.gauge h2 { font-size: 1.6rem; display: flex; align-items: center; gap: .5rem; }
+.gauge h2 .px { block-size: 1.7rem; }
+.meter { position: relative; block-size: 1.7rem; background: #24304d; box-shadow: 0 0 0 .2rem var(--ink), 0 0 0 .35rem #6f7a9c; }
+.meter-fill { display: block; block-size: 100%; background: #37bfe0; box-shadow: inset 0 .3rem #ffffff55; transition: inline-size .15s; }
+.meter-half { position: absolute; inset-block: -.2rem; inset-inline-start: 50%; inline-size: .2rem; background: #ffd045; }
+.meter-shield.is-low .meter-fill { background: #ff7a2f; }
+.meter-boss .meter-fill { background: #ff4d67; }
+.road { position: relative; block-size: 13rem; inline-size: 3rem; background: repeating-linear-gradient(#7f8fc0 0 .4rem, #0000 0 1.2rem) center / .3rem 100% no-repeat; }
+.road > .px-star { position: absolute; inset-block-start: -.4rem; inline-size: 2.2rem; inset-inline-start: .4rem; }
+.road-ship { position: absolute; inset-inline-start: .55rem; inset-block-end: calc(var(--at, 0) * 9.5rem); }
+.road-ship .px { block-size: 2.8rem; }
+.flight-message { position: absolute; inset-inline: 8%; inset-block-start: 50%; text-align: center; color: #fff; font: 700 2rem/1.2 var(--display); text-shadow: 0 .15rem var(--ink), .15rem 0 var(--ink), -.15rem 0 var(--ink), 0 -.15rem var(--ink); pointer-events: none; }
+.flight-cover { position: absolute; inset: 0; display: grid; place-items: center; overflow: auto; background: #0a102099; padding: 1rem; }
+.flight-cover .panel { color: var(--text); max-inline-size: min(44rem, 100%); font-size: 1.15rem; }
+.controls { display: grid; gap: .7rem; }
+.controls li { display: flex; align-items: center; gap: .7rem; }
+.controls bdi { display: inline-flex; gap: .25rem; }
+.controls .px { block-size: 1.9rem; }
+
 /* ---- Welcome and parent ---- */
 
 .welcome { display: grid; grid-template-columns: auto minmax(0, 38rem); place-content: center; align-items: center; gap: 4rem; padding: 2rem; }
@@ -481,6 +573,21 @@ kbd {
 /* Not enough room beside the panel for the back button */
 @media (max-width: 78rem) { .work-head { padding-inline-start: 8rem; } }
 
+@media (max-width: 1290px) {
+  .hud { gap: .8rem; padding-inline: .8rem; }
+  .hud-player { gap: .5rem; }
+  .hud-player .px { block-size: 2.8rem; }
+  .hud-line { display: grid; gap: .15rem; }
+  .hud-name { font-size: 1.25rem; }
+  .hud-level { font-size: .8rem; }
+  .hud-points { display: none; }
+  .ores { gap: .3rem; }
+  .ore { gap: .25rem; padding: .3rem .4rem; font-size: 1.15rem; }
+  .ore .gem, .tank .px { inline-size: auto; block-size: 1.2rem; }
+  .hud-nav { gap: 0; }
+  .icon-btn { min-inline-size: 3.7rem; padding-inline: .2rem; font-size: .78rem; }
+}
+
 @media (max-width: 1000px) {
   .hud { block-size: auto; flex-wrap: wrap; padding-block: .6rem; }
   .back { position: static; align-self: start; margin: 1rem; }
@@ -489,6 +596,9 @@ kbd {
   .hangar-scene { position: relative; block-size: 24rem; }
   .sites { block-size: auto; flex-wrap: wrap; justify-content: center; padding-block-end: 2rem; }
   .pad { margin-block-start: 0; }
+  .chain { flex-wrap: wrap; justify-content: center; }
+  .chain::before { display: none; }
+  .briefing { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

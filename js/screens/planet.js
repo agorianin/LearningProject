@@ -48,7 +48,7 @@ export function planetScreen({ store, subjects }, [subjectId, worldParam]) {
     else if (trial !== null) note = `ציון במבחן הניסיון: ${trial}`;
     else if (s === 'locked') note = 'נפתח אחרי שמסיימים את השיעורים';
     const inside = [
-      h('span', { class: 'pad-rocket' }, rocket(player.upgrades, { className: s === 'locked' ? 'is-dim' : '' })),
+      h('span', { class: 'pad-rocket' }, rocket(player.parts, { className: s === 'locked' ? 'is-dim' : '' })),
       h('span', { class: 'pad-base' }),
       h('span', { class: 'site-title' }, exam.full ? label : `${label} (ניסיון)`),
       h('span', { class: 'site-note' }, note),

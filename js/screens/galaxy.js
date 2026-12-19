@@ -9,7 +9,8 @@ export function galaxyScreen({ store, subjects }) {
     title: 'מפת הגלקסיה',
     el: h('section', { class: 'galaxy' },
       h('h1', { class: 'galaxy-title' }, `לאן טסים היום, ${player.nickname}?`),
-      h('div', { class: 'galaxy-ship' }, rocket(player.upgrades, { flame: true })),
+      h('a', { class: 'galaxy-ship', href: '#/missions' },
+        h('span', { class: 'galaxy-rocket' }, rocket(player.parts, { flame: true })), h('span', { class: 'galaxy-ship-name' }, 'משימות החלל')),
       h('ul', { class: 'planets' }, subjects.map((s, i) => {
         const earned = s.lessons.reduce((sum, l) => sum + starsFor(player, l.id), 0);
         return h('li', { class: `planet-spot spot-${i + 1}` },

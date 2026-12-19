@@ -1,9 +1,12 @@
 // Starts the game and switches between screens according to the address (#/...).
 import { loadCatalog, loadLesson } from './content.js';
 import { examScreen } from './screens/exam.js';
+import { flightScreen } from './screens/flight.js';
 import { galaxyScreen } from './screens/galaxy.js';
 import { hangarScreen } from './screens/hangar.js';
 import { lessonScreen } from './screens/lesson.js';
+import { missionScreen } from './screens/mission.js';
+import { missionsScreen } from './screens/missions.js';
 import { parentScreen } from './screens/parent.js';
 import { planetScreen } from './screens/planet.js';
 import { practiceScreen } from './screens/practice.js';
@@ -21,6 +24,9 @@ const SCREENS = new Map(Object.entries({
   practice: practiceScreen,
   exam: examScreen,
   hangar: hangarScreen,
+  missions: missionsScreen,
+  mission: missionScreen,
+  flight: flightScreen,
   parent: parentScreen,
 }));
 

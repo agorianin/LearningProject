@@ -13,6 +13,9 @@ export const THEMES = {
   science: { a: '#ffffff', b: '#a9d6ff', c: '#5f97d6', ground: ['#a3bad8', '#8ba5c8', '#7490b6', '#5d79a0'], planet: ['#4a63ad', '#7f9fdc', '#b8d2f5', '#f4faff'] },
 };
 
+/** Left halves to whole symmetrical rows. */
+const both = (rows) => rows.map((row) => row + [...row].reverse().join(''));
+
 export const MAPS = {
   gem_math: [
     '..oooooo..', '.oaaaabbo.', 'oaaaabbbbo', 'oaabbbbbco', '.obbbbbco.', '..obbbco..', '...obco...', '....oo....'],
@@ -43,10 +46,12 @@ export const MAPS = {
   rocket_nose: [
     '........o........', '.......oao.......', '......oabco......', '......oabco......', '.....oaabbco.....', '.....oabbbco.....'],
   rocket_antenna: ['.oo..', 'oabo.', 'obco.', '.ooo.', '..o..', '..o..', '..o..'],
-  rocket_wing: ['....oo', '...oao', '..oabo', '.oabbo', 'oabbco', 'obbcco', 'oooooo'],
+  rocket_wings: ['....oo', '...oao', '..oabo', '.oabbo', 'oabbco', 'obbcco', 'oooooo'],
   rocket_engine: ['ooooooooo', 'oaabbbcco', 'ooooooooo', '.oco.oco.'],
   rocket_copilot: ['ogggo', 'ogvVo', 'orrro'],
   flame: ['ryyyr', '.ryr.', '.ryr.', '..r..'],
+  rocket_cannon: ['.oo.', 'oabo', 'oabo', 'oabo', 'oabo', 'obco', '.oo.'],
+  rocket_booster: ['.ooo.', 'oaabo', 'oabbo', 'oabbo', 'obbco', 'ooooo', '.oco.'],
   dome: [
     '.......oooooo.......', '.....ooVVvvvvoo.....', '...ooVVvvvvvvvvoo...', '..oVVvvvvvvvvvvvvo..', '.oVVvvvvvvvvvvvvvvo.', '.oVvvvvvvvvvvvvvvvo.',
     'oVvvvvvoooooovvvvvvo', 'oVvvvvvowwwgovvvvvvo', 'oVvvvvvowwwgovvvvvvo', 'oooooooowwwgoooooooo', 'ogggggggowgoggggdddo', 'oooooooooooooooooooo'],
@@ -66,6 +71,19 @@ export const MAPS = {
   gear: ['...oo...', '.ooggoo.', '.oggggo.', 'oggoogdo', 'oggoogdo', '.oggddo.', '.ooddoo.', '...oo...'],
   speaker: ['...o...o.', '..oo.o..o', 'oowo..o.o', 'owwo..o.o', 'owwo..o.o', 'oowo..o.o', '..oo.o..o', '...o...o.'],
   speaker_off: ['...o.....', '..oo.....', 'oowo.R.R.', 'owwo..R..', 'owwo..R..', 'oowo.R.R.', '..oo.....', '...o.....'],
+  fuel: ['..ooo.oo.', '..oyo.oro', '.ooooooo.', 'orrrrrrro', 'orwrrrRro', 'orwrrrRro', 'orrrrrRro', 'orrrrrRro', 'oRRRRRRRo', 'ooooooooo'],
+  shield: ['ooooooooo', 'oVVVvvvvo', 'oVVvvvvvo', 'oVvvvvvvo', 'oVvvvvvvo', '.ovvvvvo.', '.ovvvvvo.', '..ovvvo..', '...ovo...', '....o....'],
+  power: ['....ooo.', '...oyyo.', '..oyyo..', '.oyyooo.', 'oyyyyyyo', '.oooyyo.', '..oyyo..', '.oyyo...', '.oyo....', '.oo.....'],
+  repair: ['.oooooooo.', 'owwwwwwwwo', 'owwwllwwwo', 'owwwllwwwo', 'owllllllwo', 'owllllllwo', 'owwwllwwwo', 'owwwllwwwo', 'owwwwwwwwo', '.oooooooo.'],
+  scout: both([
+    '.....oooo', '....ogwww', 'oo.oggggg', 'oRoogoooo', 'oRRogoyyo', 'oRRogoyyo', 'oRRogoooo', 'oRooggggg', 'oo.oddddd', '....oRRRR', '.....oooo',
+    '......oyo', '.......oo']),
+  gunship: both([
+    '.......ooooo', '......oggggg', '.ooo.ogwwggg', '.okooogggggg', '.okogoooooog', '.okogoRRRRoo', '.okogoRyyRRR', 'ookogooooooo', 'okkoogggdddd',
+    'okkooooddddd', 'okko..oRRRRR', 'okko...ooooo', 'oyyo.....okk', '.oo......okk', '.........ooo']),
+  mine: both([
+    '.......o', '..o....o', '.oRo.ooo', '..ooodgg', '...odggg', '..odggRR', '..odgRyy', 'ooogRRyy', 'ooogRRyy', '..odgRyy', '..odggRR', '...odddd',
+    '..ooodkk', '.oRo.ooo', '..o....o', '.......o']),
   map: ['oooooooo', 'ollovvvo', 'olllovvo', 'olLlovro', 'ovoolvvo', 'ovvolllo', 'ovvvollo', 'oooooooo'],
 };
 
@@ -98,19 +116,28 @@ export function sprite(name, { subject, className, palette } = {}) {
 export const gem = (subject, className) => sprite(`gem_${subject}`, { subject, className: `gem ${className ?? ''}` });
 export const star = (full) => sprite('star', { className: full ? 'is-full' : 'is-empty', palette: full ? {} : { y: '#c9c3b4', o: '#8f897b' } });
 
-export function rocket(upgrades = [], { flame = false, className } = {}) {
+/** The player's ship. `parts` holds the level of each part by subject; strong wings and engines also look different. */
+export function rocket(parts = {}, { flame = false, className } = {}) {
   const canvas = makeCanvas(25, 36, `px-rocket ${className ?? ''}`);
   const ctx = canvas.getContext('2d');
-  const has = (id) => upgrades.includes(id);
-  if (has('antenna')) paint(ctx, MAPS.rocket_antenna, paletteFor('english'), 10, 0);
-  if (has('wings')) {
-    paint(ctx, MAPS.rocket_wing, paletteFor('hebrew'), 0, 21);
-    paint(ctx, MAPS.rocket_wing, paletteFor('hebrew'), 19, 21, true);
+  const level = (subject) => parts[subject] ?? 0;
+  if (level('english')) paint(ctx, MAPS.rocket_antenna, paletteFor('english'), 10, 0);
+  if (level('hebrew') >= 4) {
+    paint(ctx, MAPS.rocket_cannon, paletteFor('hebrew'), 0, 16);
+    paint(ctx, MAPS.rocket_cannon, paletteFor('hebrew'), 21, 16, true);
+  }
+  if (level('hebrew')) {
+    paint(ctx, MAPS.rocket_wings, paletteFor('hebrew'), 0, 21);
+    paint(ctx, MAPS.rocket_wings, paletteFor('hebrew'), 19, 21, true);
+  }
+  if (level('math') >= 4) {
+    paint(ctx, MAPS.rocket_booster, paletteFor('math'), 3, 27);
+    paint(ctx, MAPS.rocket_booster, paletteFor('math'), 17, 27, true);
   }
   paint(ctx, MAPS.rocket, BASE, 4, 7);
-  if (has('nose')) paint(ctx, MAPS.rocket_nose, paletteFor('science'), 4, 7);
-  if (has('copilot')) paint(ctx, MAPS.rocket_copilot, BASE, 10, 15);
-  if (has('engine')) paint(ctx, MAPS.rocket_engine, paletteFor('math'), 8, 28);
+  if (level('science')) paint(ctx, MAPS.rocket_nose, paletteFor('science'), 4, 7);
+  if (level('programming')) paint(ctx, MAPS.rocket_copilot, BASE, 10, 15);
+  if (level('math')) paint(ctx, MAPS.rocket_engine, paletteFor('math'), 8, 28);
   if (flame) paint(ctx, MAPS.flame, BASE, 10, 32);
   return canvas;
 }
@@ -129,6 +156,76 @@ function noise(x, y, z) {
   const mix = (a, b, t) => a + (b - a) * t;
   const edge = (dy, dz) => mix(hash(xi, yi + dy, zi + dz), hash(xi + 1, yi + dy, zi + dz), u);
   return mix(mix(edge(0, 0), edge(1, 0), v), mix(edge(0, 1), edge(1, 1), v), w);
+}
+
+/** Bigger machines are built from blocks: [x, y, width, height, colour]. */
+function boxes(name, width, height, list) {
+  const canvas = makeCanvas(width, height, `px-${name}`);
+  const ctx = canvas.getContext('2d');
+  for (const [x, y, w, h, color] of list) {
+    ctx.fillStyle = BASE.o;
+    ctx.fillRect(x - 1, y - 1, w + 2, h + 2);
+    ctx.fillStyle = BASE[color];
+    ctx.fillRect(x, y, w, h);
+    if (h < 4 || w < 4) continue;
+    ctx.fillStyle = 'rgba(255,255,255,.28)';
+    ctx.fillRect(x, y, w, 1);
+    ctx.fillStyle = 'rgba(0,0,0,.25)';
+    ctx.fillRect(x, y + h - 1, w, 1);
+  }
+  return canvas;
+}
+
+/** A space lighthouse. The missions light it again. */
+export const beacon = ({ lit = false } = {}) => boxes(`beacon${lit ? ' is-lit' : ''}`, 44, 62, [
+  [9, 47, 26, 8, 'd'], [4, 53, 36, 7, 'k'], [12, 43, 20, 5, 'g'],
+  [15, 20, 14, 23, 'w'], [15, 25, 14, 5, 'r'], [15, 35, 14, 5, 'r'],
+  [11, 17, 22, 4, 'd'], [14, 7, 16, 10, lit ? 'y' : 'k'], [19, 9, 6, 6, lit ? 'w' : 'o'],
+  [12, 4, 20, 3, 'r'], [20, 1, 4, 3, 'r'],
+]);
+
+/** Captain Bolt: a robot with a bandana, one eye and two cannons. */
+export const captain = () => boxes('captain', 74, 52, [
+  [24, 42, 8, 6, 'k'], [42, 42, 8, 6, 'k'],
+  [3, 22, 12, 20, 'k'], [59, 22, 12, 20, 'k'], [5, 42, 8, 7, 'd'], [61, 42, 8, 7, 'd'], [3, 26, 12, 3, 'y'], [59, 26, 12, 3, 'y'],
+  [15, 24, 44, 19, 'd'], [22, 28, 30, 11, 'g'], [32, 29, 10, 4, 'y'], [35, 33, 4, 5, 'Y'],
+  [21, 4, 32, 21, 'g'], [56, 5, 7, 4, 'r'], [60, 9, 4, 6, 'R'], [19, 2, 36, 6, 'r'],
+  [24, 10, 10, 8, 'o'], [40, 10, 10, 8, 'y'], [44, 13, 4, 4, 'R'],
+  [27, 20, 20, 3, 'k'], [30, 20, 2, 3, 'w'], [36, 20, 2, 3, 'w'], [42, 20, 2, 3, 'w'],
+]);
+
+/** A rock with an uneven edge. */
+export function rock(radius, seed, colors = ['#a3968a', '#857a71', '#675e58', '#4b4543']) {
+  const size = radius * 2 + 3;
+  const canvas = makeCanvas(size, size, 'px-rock');
+  const ctx = canvas.getContext('2d');
+  const edge = (x, y) => {
+    const d = Math.hypot(x, y) || 1;
+    return d - (radius + 1) * (0.72 + 0.4 * noise((x / d) * 1.6 + seed * 5 + 9, (y / d) * 1.6 + 9, seed));
+  };
+  for (let py = 0; py < size; py++) {
+    for (let px = 0; px < size; px++) {
+      const [x, y] = [px - radius - 1, py - radius - 1];
+      const gap = edge(x, y);
+      if (gap > 0) continue;
+      const rim = [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => edge(x + dx, y + dy) > 0);
+      const light = (x * 0.5 + y * 0.8) / radius + noise(px / 3 + seed * 11, py / 3, 5) * 1.3 - 0.65;
+      ctx.fillStyle = rim ? BASE.o : colors[Math.max(0, Math.min(3, Math.floor((light + 1) * 2)))];
+      ctx.fillRect(px, py, 1, 1);
+    }
+  }
+  return canvas;
+}
+
+/** The same drawing in one colour, shown for a moment when something is hit. */
+export function silhouette(canvas, color = '#ffffff') {
+  const copy = makeCanvas(canvas.width, canvas.height);
+  const ctx = copy.getContext('2d');
+  ctx.drawImage(canvas, 0, 0);
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.fillStyle = color;
+  ctx.fillRect(0, 0, copy.width, copy.height);
+  return copy;
 }
 
 const textureCache = new Map();

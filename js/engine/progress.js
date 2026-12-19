@@ -5,6 +5,14 @@ export const LESSONS_PER_WORLD = 5;
 export const PASS_GRADE = 60;
 const MAX_MISTAKES = 200;
 
+// ---- Fuel for the space missions: only improvement gives it ----
+
+const marks = (grade) => (grade >= PASS_GRADE ? Math.floor((grade - PASS_GRADE) / 10) + 1 : 0);
+/** One flight for every star that is new in this lesson. */
+export const practiceFuel = (before, after) => Math.max(0, after - before);
+/** One flight for each of 60, 70, 80, 90 and 100 that is reached for the first time in this exam. */
+export const examFuel = (before, after) => Math.max(0, marks(after) - marks(before ?? 0));
+
 export function levelFor(points) {
   let level = 1;
   while (points >= 75 * level * (level + 1)) level++;
@@ -64,7 +72,8 @@ export function examState(player, subjectId, exam) {
   return [exam.world - 1, exam.world].every((w) => passed(player, `${subjectId}-w${w}`)) ? 'open' : 'locked';
 }
 
-export function earn(player, subjectId, { points = 0, ore = 0 }) {
+export function earn(player, subjectId, { points = 0, ore = 0, fuel = 0 }) {
+  player.fuel += fuel;
   player.points += points;
   player.subjectPoints[subjectId] = (player.subjectPoints[subjectId] ?? 0) + points;
   player.ore[subjectId] = (player.ore[subjectId] ?? 0) + ore;
@@ -79,8 +88,11 @@ export function recordMistake(player, { qid, lessonId, prompt, answer }, now = D
   }
 }
 
+/** Stores the result. Returns the fuel it gives, which is only for stars that are new in this lesson. */
 export function finishPractice(player, lessonId, session, now = Date.now()) {
   const old = player.lessons[lessonId];
+  const fuel = practiceFuel(old?.stars ?? 0, session.stars);
+  player.fuel += fuel;
   player.lessons[lessonId] = {
     stars: Math.max(old?.stars ?? 0, session.stars),
     bestFirstTry: Math.max(old?.bestFirstTry ?? 0, session.firstTry),
@@ -88,15 +100,17 @@ export function finishPractice(player, lessonId, session, now = Date.now()) {
     lastPlayed: now,
     lastIds: session.queue.slice(0, session.length).map((i) => i.qid),
   };
+  return fuel;
 }
 
 /** Stores the attempt. Points are the improvement over the best grade so far, so they never drop. */
 export function finishExam(player, subjectId, exam, session, now = Date.now()) {
   const record = (player.exams[exam.id] ??= { attempts: [] });
   const before = Math.max(0, ...record.attempts.map((a) => a.grade));
+  const best = bestGrade(player, exam.id);
   const { grade, correctCount, items } = session;
   record.attempts.push({ date: now, grade, correct: correctCount, total: items.length, full: exam.full });
-  const gained = { points: Math.max(0, grade - before), ore: correctCount * 2 };
+  const gained = { points: Math.max(0, grade - before), ore: correctCount * 2, fuel: exam.full ? examFuel(best, grade) : 0 };
   earn(player, subjectId, gained);
   for (const a of session.answers) {
     if (!a.correct) recordMistake(player, { ...a, prompt: describe(a.question), answer: a.expected }, now);
@@ -108,12 +122,12 @@ export function finishExam(player, subjectId, exam, session, now = Date.now()) {
 export const describe = (q) =>
   [q.prompt, q.sentence, q.type === 'listen' ? `\`${q.accept[0]}\`` : ''].filter(Boolean).join(' ');
 
-export const canAfford = (player, upgrade) =>
-  Object.entries(upgrade.cost).every(([subject, n]) => (player.ore[subject] ?? 0) >= n);
+export const canAfford = (player, building) =>
+  Object.entries(building.cost).every(([subject, n]) => (player.ore[subject] ?? 0) >= n);
 
-export function buy(player, upgrade) {
-  if (player.upgrades.includes(upgrade.id) || !canAfford(player, upgrade)) return false;
-  for (const [subject, n] of Object.entries(upgrade.cost)) player.ore[subject] -= n;
-  player.upgrades.push(upgrade.id);
+export function buy(player, building) {
+  if (player.upgrades.includes(building.id) || !canAfford(player, building)) return false;
+  for (const [subject, n] of Object.entries(building.cost)) player.ore[subject] -= n;
+  player.upgrades.push(building.id);
   return true;
 }

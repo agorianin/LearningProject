@@ -15,6 +15,11 @@ export const localBackend = (storage = globalThis.localStorage) => ({
   watch(callback) {
     globalThis.addEventListener?.('storage', (e) => { if (e.key === KEY) callback(); });
   },
+  /** Copies the stored save under another name, once. */
+  async keepCopy(name) {
+    const text = storage.getItem(KEY);
+    if (text !== null && storage.getItem(`${KEY}/${name}`) === null) storage.setItem(`${KEY}/${name}`, text);
+  },
   /** Keeps an unreadable save aside instead of overwriting it. */
   async setAside() {
     const text = storage.getItem(KEY);

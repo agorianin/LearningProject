@@ -2,7 +2,7 @@
 import { answerText } from '../engine/questions.js';
 import { h, rich } from './dom.js';
 import { board, figureView, program } from './figures.js';
-import { gem } from './sprites.js';
+import { gem, sprite } from './sprites.js';
 import { say } from './speech.js';
 
 const RETRY = {
@@ -182,5 +182,6 @@ export function questionView({ question, onSubmit, onNext, submitLabel }) {
   };
 }
 
-export const reward = (subject, { points, ore }) => (points || ore ? h('span', { class: 'reward' },
-  points ? h('span', {}, `+${points} נקודות`) : null, ore ? h('span', { class: 'reward-ore' }, `+${ore}`, gem(subject)) : null) : null);
+export const reward = (subject, { points, ore, fuel }) => (points || ore || fuel ? h('span', { class: 'reward' },
+  points ? h('span', {}, `+${points} נקודות`) : null, ore ? h('span', { class: 'reward-ore' }, `+${ore}`, gem(subject)) : null,
+  fuel ? h('span', { class: 'reward-ore' }, `+${fuel}`, sprite('fuel')) : null) : null);

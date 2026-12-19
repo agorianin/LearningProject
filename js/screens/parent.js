@@ -1,6 +1,8 @@
 // For the parent: grades, weak spots, unlocking, backup. The PIN is a door latch that keeps
 // the child out, not real security, because everything is stored in this browser.
+import { activeParts, countStars, flightsLeft, missionStars, missionState, strengthNeeded, strengthOf } from '../engine/missions.js';
 import { bestGrade, examsFor, levelFor, starsFor } from '../engine/progress.js';
+import { LEVELS } from '../levels.js';
 import { newPlayer } from '../storage/save.js';
 import { confirmDialog, h, rich } from '../ui/dom.js';
 
@@ -81,7 +83,7 @@ export function parentScreen({ store, subjects }) {
   async function reset() {
     const ok = await confirmDialog({
       title: 'למחוק את כל ההתקדמות?',
-      text: 'הנקודות, הכוכבים, העפרות והציונים יימחקו. אי אפשר לבטל. כדאי להוריד גיבוי קודם.',
+      text: 'הנקודות, הכוכבים, העפרות, הציונים ומשימות החלל יימחקו. אי אפשר לבטל. כדאי להוריד גיבוי קודם.',
       yes: 'למחוק הכול',
       no: 'ביטול',
     });
@@ -114,6 +116,14 @@ export function parentScreen({ store, subjects }) {
       return h('tr', {}, h('th', { scope: 'row' }, s.name),
         h('td', {}, `${done} מתוך ${s.lessons.length}`), h('td', {}, `${stars} מתוך ${s.lessons.length * 3}`),
         h('td', {}, String(player.subjectPoints[s.id] ?? 0)), h('td', {}, grades.join(', ')));
+    };
+
+    const MISSION = { done: 'הושלמה', open: 'פתוחה', exam: 'מחכה למבחן', stars: 'מחכה למשימה הקודמת' };
+    const missionRow = (level, i) => {
+      const n = i + 1;
+      return h('tr', {}, h('th', { scope: 'row' }, `${n}. ${level.name}`),
+        h('td', {}, MISSION[missionState(player, subjects, n)]), h('td', {}, `${countStars(missionStars(player, n))} מתוך 3`),
+        h('td', {}, String(player.missions[n]?.flights ?? 0)), h('td', {}, String(strengthNeeded(n))));
     };
 
     const nickname = h('input', { class: 'text-input', type: 'text', maxlength: 20, value: player.nickname });
@@ -149,10 +159,14 @@ export function parentScreen({ store, subjects }) {
           h('td', {}, String(a.grade)), h('td', {}, `${a.correct} מתוך ${a.total}`))))
         : h('p', {}, 'עדיין לא היו מבחנים.'),
 
+      h('h2', {}, 'משימות החלל'),
+      h('p', {}, `חוזק החללית: ${strengthOf(activeParts(player, subjects))}. דלק: ${flightsLeft(player, subjects)}. דלק מקבלים רק על שיפור: כוכב חדש בשיעור, או ציון טוב יותר במבחן.`),
+      table(['משימה', 'מצב', 'כוכבים', 'טיסות', 'חוזק לכוכב השלישי'], LEVELS.map(missionRow)),
+
       h('h2', {}, 'הגדרות'),
       h('form', { class: 'row', onsubmit: saveNickname },
         h('label', {}, 'כינוי ', nickname), h('button', { class: 'btn btn-small', type: 'submit' }, 'שמירה')),
-      h('label', { class: 'check' }, unlock, 'לפתוח את כל השיעורים והמבחנים'),
+      h('label', { class: 'check' }, unlock, 'לפתוח את כל השיעורים, המבחנים ומשימות החלל'),
       h('div', { class: 'row' },
         small('הורדת גיבוי', exportBackup), small('טעינת גיבוי', () => file.click()), file,
         small('החלפת קוד', () => choosePin('קוד הורים חדש')), small('מחיקת ההתקדמות', reset, 'btn-danger')),

@@ -1,12 +1,14 @@
 // A graded exam: one try per question, no hints, everything reviewed at the end.
+import { countStars, missionStars, missionState, passedExams } from '../engine/missions.js';
 import { PASS_GRADE, bestGrade, examState, examsFor, finishExam } from '../engine/progress.js';
 import { ExamSession, drawExam } from '../engine/session.js';
+import { LEVELS } from '../levels.js';
 import { h, rich } from '../ui/dom.js';
 import { board, figureView } from '../ui/figures.js';
 import { answerView, questionView, retryText, reward } from '../ui/question-view.js';
 import { play } from '../ui/sound.js';
 import { canSpeak, hush } from '../ui/speech.js';
-import { rocket } from '../ui/sprites.js';
+import { rocket, sprite } from '../ui/sprites.js';
 
 function verdict(grade) {
   if (grade >= 95) return 'מצוין, מפקד!';
@@ -74,8 +76,21 @@ export async function examScreen(ctx, [examId = '']) {
     current.mounted();
   }
 
+  /** A passed exam can open a mission. Compares the missions before and after it. */
+  const openMissions = () => LEVELS.map((_, i) => i + 1).filter((n) => missionState(store.player, ctx.subjects, n) === 'open');
+
+  function missionNews(openBefore, passedBefore) {
+    const opened = openMissions().find((n) => !openBefore.includes(n));
+    if (opened) return h('p', { class: 'way is-ready' }, sprite('star'), h('span', {}, 'נפתחה משימת חלל חדשה: ', h('a', { href: `#/mission/${opened}` }, LEVELS[opened - 1].name)));
+    if (passedExams(store.player, ctx.subjects) === passedBefore) return null;
+    const waiting = LEVELS.findIndex((_, i) => countStars(missionStars(store.player, i + 1)) < 3) + 1;
+    return waiting > 0 && h('p', { class: 'way' }, `המבחן הזה יפתח עוד משימת חלל, אחרי שיהיו לך 3 כוכבים במשימה ${waiting}.`);
+  }
+
   function finish() {
     view = null;
+    const openBefore = openMissions();
+    const passedBefore = passedExams(store.player, ctx.subjects);
     const before = bestGrade(store.player, exam.id, { trial: !exam.full });
     const gained = store.update((_, player) => finishExam(player, subject.id, exam, session));
     const { grade } = session;
@@ -86,12 +101,13 @@ export async function examScreen(ctx, [examId = '']) {
     if (good) play.launch(); else play.crack();
     holder.replaceChildren(h('div', { class: 'summary' },
       h('div', { class: 'grade-row' },
-        h('div', { class: `launch${good ? ' is-flying' : ''}` }, rocket(store.player.upgrades, { flame: good })),
+        h('div', { class: `launch${good ? ' is-flying' : ''}` }, rocket(store.player.parts, { flame: good })),
         h('div', {},
           h('p', { class: `grade${good ? '' : ' is-low'}` }, String(grade)),
           h('h2', {}, verdict(grade)),
           h('p', {}, `${session.correctCount} תשובות נכונות מתוך ${session.items.length}.${compare}`),
           reward(subject.id, gained))),
+      missionNews(openBefore, passedBefore),
       h('div', { class: 'row actions' },
         h('a', { class: 'btn btn-main', href: home }, 'בחזרה לכוכב'),
         h('button', { class: 'btn', type: 'button', onclick: ctx.reload }, 'מבחן נוסף')),

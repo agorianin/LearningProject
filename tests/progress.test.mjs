@@ -4,7 +4,8 @@ import * as P from '../js/engine/progress.js';
 import { migrate, newPlayer, newSave, VERSION } from '../js/storage/save.js';
 import { Store } from '../js/storage/store.js';
 import { KEY, localBackend } from '../js/storage/local-backend.js';
-import { UPGRADES } from '../js/upgrades.js';
+import { BUILDINGS } from '../js/upgrades.js';
+import { memory } from './helpers.mjs';
 
 const index = (n) => Array.from({ length: n }, (_, i) => ({ id: `math-${String(i + 1).padStart(2, '0')}`, order: i + 1 }));
 const star = (player, ...orders) => orders.forEach((o) => { player.lessons[`math-${String(o).padStart(2, '0')}`] = { stars: 1 }; });
@@ -92,18 +93,14 @@ test('the mistakes list stays bounded and drops the oldest', () => {
 
 test('buying spends ore once', () => {
   const player = newPlayer('p1');
-  const wings = UPGRADES.find((u) => u.id === 'wings');
-  assert.equal(P.buy(player, wings), false);
-  player.ore.hebrew = 45;
-  assert.equal(P.buy(player, wings), true);
-  assert.equal(P.buy(player, wings), false);
-  assert.equal(player.ore.hebrew, 25);
+  const dome = BUILDINGS.find((b) => b.id === 'dome');
+  player.ore.math = 45;
+  assert.equal(P.buy(player, dome), false);
+  player.ore.science = 30;
+  assert.equal(P.buy(player, dome), true);
+  assert.equal(P.buy(player, dome), false);
+  assert.deepEqual(player.ore, { math: 15, science: 0 });
 });
-
-const memory = (initial = {}) => {
-  const data = new Map(Object.entries(initial));
-  return { data, getItem: (k) => data.get(k) ?? null, setItem: (k, v) => data.set(k, String(v)) };
-};
 
 test('progress survives a reload', async () => {
   const storage = memory();
@@ -147,7 +144,7 @@ test('backup: export and import round trip, junk is refused', async () => {
   const b = new Store(localBackend(memory()));
   b.importText(a.exportText());
   assert.equal(b.player.points, 7);
-  for (const bad of ['{}', '[]', 'null', '{"version":1,"players":{}}', `{"version":${VERSION + 1},"players":{"p1":{}}}`,
+  for (const bad of ['{}', '[]', 'null', '{"version":1,"players":{}}', '{"version":2,"players":{"p1":{"fuel":null}}}', '{"version":2,"players":{"p1":{"parts":[]}}}', `{"version":${VERSION + 1},"players":{"p1":{}}}`,
     '{"version":1,"players":{"p1":{"lessons":[]}}}']) {
     assert.throws(() => b.importText(bad), bad);
   }

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MAPS, THEMES } from '../js/ui/sprites.js';
-import { UPGRADES } from '../js/upgrades.js';
+import { BUILDINGS, PARTS } from '../js/upgrades.js';
 import { subjects } from '../tools/content.mjs';
 
 test('every pixel map has rows of equal width and known colours', () => {
@@ -18,10 +18,11 @@ test('every subject has a theme and an ore drawing', () => {
   }
 });
 
-test('upgrades cost real ores and have a drawing', () => {
+test('buildings cost real ores, and buildings and parts have a drawing', () => {
   const ids = subjects().map((s) => s.id);
-  for (const u of UPGRADES) {
-    assert.ok(Object.keys(u.cost).every((s) => ids.includes(s)), u.id);
-    assert.ok(u.place === 'rocket' || MAPS[u.id], u.id);
+  for (const b of BUILDINGS) {
+    assert.ok(Object.keys(b.cost).every((s) => ids.includes(s)), b.id);
+    assert.ok(MAPS[b.id], b.id);
   }
+  for (const p of PARTS) assert.ok(MAPS[`rocket_${p.id}`], p.id);
 });

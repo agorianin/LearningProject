@@ -1,4 +1,5 @@
 // The bar at the top: player, level, ore, and the way to every other place.
+import { flightsLeft } from '../engine/missions.js';
 import { levelFor } from '../engine/progress.js';
 import { calmMotion, h } from './dom.js';
 import { setSound } from './sound.js';
@@ -14,6 +15,8 @@ export function createHud({ store, subjects }) {
   const points = h('span', { class: 'hud-points' });
   const ores = new Map(subjects.map((s) => [s.id, h('span', { class: 'ore-count' })]));
   const slots = new Map(subjects.map((s) => [s.id, h('li', { class: 'ore', title: s.ore }, gem(s.id), ores.get(s.id))]));
+  const fuel = h('span', { class: 'ore-count' });
+  const tank = h('li', { class: 'ore tank', title: 'דלק לטיסות' }, sprite('fuel'), fuel);
   const warning = h('p', { class: 'warning', role: 'alert', hidden: true });
   const sound = h('button', {
     class: 'icon-btn', type: 'button',
@@ -23,12 +26,22 @@ export function createHud({ store, subjects }) {
   const el = h('header', { class: 'hud' },
     h('div', { class: 'hud-player' }, sprite('astronaut'),
       h('div', {}, h('div', { class: 'hud-line' }, name, level), h('div', { class: 'bar' }, fill), points)),
-    h('ul', { class: 'ores', 'aria-label': 'העפרות שלך' }, [...slots.values()]),
+    h('ul', { class: 'ores', 'aria-label': 'העפרות והדלק שלך' }, [...slots.values()], tank),
     h('nav', { class: 'hud-nav' },
       h('a', { class: 'icon-btn', href: '#/' }, sprite('map'), 'מפה'),
       h('a', { class: 'icon-btn', href: '#/hangar' }, sprite('rocket'), 'האנגר'),
+      h('a', { class: 'icon-btn', href: '#/missions' }, sprite('star'), 'משימות'),
       sound,
       h('a', { class: 'icon-btn', href: '#/parent' }, sprite('gear'), 'הורים')));
+
+  /** Shows a number, and lets it jump when it changed. */
+  function show(slot, span, value) {
+    const text = String(value);
+    if (span.textContent !== '' && span.textContent !== text && !calmMotion()) {
+      slot.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], 260);
+    }
+    span.textContent = text;
+  }
 
   function refresh() {
     const { player, save } = store;
@@ -37,13 +50,8 @@ export function createHud({ store, subjects }) {
     level.textContent = `${rankFor(now.level)}, דרגה ${now.level}`;
     fill.style.inlineSize = `${Math.round(now.share * 100)}%`;
     points.textContent = `${player.points} נקודות, עוד ${now.to - player.points} לדרגה הבאה`;
-    for (const [id, span] of ores) {
-      const n = String(player.ore[id] ?? 0);
-      if (span.textContent !== '' && span.textContent !== n && !calmMotion()) {
-        slots.get(id).animate([{ transform: 'scale(1)' }, { transform: 'scale(1.3)' }, { transform: 'scale(1)' }], 260);
-      }
-      span.textContent = n;
-    }
+    for (const [id, span] of ores) show(slots.get(id), span, player.ore[id] ?? 0);
+    show(tank, fuel, flightsLeft(player, subjects));
     const on = save.settings.sound;
     setSound(on);
     sound.replaceChildren(sprite(on ? 'speaker' : 'speaker_off', { palette: { o: '#f5f7ff' } }), on ? 'צליל פועל' : 'צליל כבוי');

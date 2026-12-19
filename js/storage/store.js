@@ -1,7 +1,7 @@
 // The only place the game reads or writes progress. A backend is any object with async
-// read(), write(save) and setAside(), and optionally watch(callback) for changes made elsewhere,
-// so Firebase can be added without touching the game.
-import { migrate, newSave } from './save.js';
+// read(), write(save) and setAside(), and optionally watch(callback) for changes made elsewhere
+// and keepCopy(name) for a copy of the save before its format changes, so Firebase can be added without touching the game.
+import { VERSION, migrate, newSave } from './save.js';
 
 export class Store {
   #backend;
@@ -20,13 +20,22 @@ export class Store {
   async load() {
     try {
       const data = await this.#backend.read();
-      if (data) this.save = migrate(data);
+      if (data) {
+        const save = migrate(data);
+        if (data.version < VERSION) await this.#keepOld(data.version);
+        this.save = save;
+      }
     } catch (error) {
       console.error('Could not read the saved game', error);
       this.problem = 'unreadable';
       try { await this.#backend.setAside(); } catch { this.problem = 'cannot-save'; }
     }
     return this.save;
+  }
+
+  /** Before the first save in a new format, the old one is copied. The game goes on if that fails. */
+  async #keepOld(version) {
+    try { await this.#backend.keepCopy?.(`version-${version}`); } catch (error) { console.error('Could not copy the old save', error); }
   }
 
   /** Changes the save through fn, stores it and tells the screens. */
