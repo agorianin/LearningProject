@@ -1,0 +1,126 @@
+[
+  {
+    "id": "time-01",
+    "order": 1,
+    "title": "ימי השבוע",
+    "topics": [
+      "days-of-week",
+      "yesterday-and-tomorrow",
+      "counting-days",
+      "weeks"
+    ],
+    "difficulty": 1
+  },
+  {
+    "id": "time-02",
+    "order": 2,
+    "title": "שעה, דקה ושנייה",
+    "topics": [
+      "seconds",
+      "minutes",
+      "hours",
+      "unit-conversion",
+      "half-and-quarter-hour"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "time-03",
+    "order": 3,
+    "title": "שעון מחוגים: שעות וחצאים",
+    "topics": [
+      "analog-clock",
+      "hour-hand",
+      "minute-hand",
+      "full-hours",
+      "half-hours"
+    ],
+    "difficulty": 2
+  },
+  {
+    "id": "time-04",
+    "order": 4,
+    "title": "דקות, רבע ורבע ל...",
+    "topics": [
+      "analog-clock",
+      "minutes-in-fives",
+      "quarter-past",
+      "quarter-to",
+      "single-minutes"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "time-05",
+    "order": 5,
+    "title": "שעון דיגיטלי ו-24 שעות",
+    "topics": [
+      "digital-clock",
+      "24-hour-time",
+      "morning-and-evening",
+      "midnight"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "time-06",
+    "order": 6,
+    "title": "כמה זמן עבר?",
+    "topics": [
+      "elapsed-time",
+      "end-time",
+      "start-time",
+      "crossing-the-hour"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "time-07",
+    "order": 7,
+    "title": "החודשים והשנה",
+    "topics": [
+      "months",
+      "days-in-month",
+      "year",
+      "leap-year"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "time-08",
+    "order": 8,
+    "title": "קוראים בלוח שנה",
+    "topics": [
+      "calendar",
+      "dates",
+      "date-notation",
+      "weekday-of-date"
+    ],
+    "difficulty": 3
+  },
+  {
+    "id": "time-09",
+    "order": 9,
+    "title": "כמה ימים בין שני תאריכים?",
+    "topics": [
+      "date-difference",
+      "adding-days",
+      "crossing-months",
+      "days-to-weeks"
+    ],
+    "difficulty": 4
+  },
+  {
+    "id": "time-10",
+    "order": 10,
+    "title": "שנים, עשורים וגילים",
+    "topics": [
+      "years",
+      "decades-and-centuries",
+      "age",
+      "timeline",
+      "time-review"
+    ],
+    "difficulty": 4
+  }
+]

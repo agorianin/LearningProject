@@ -1,0 +1,266 @@
+{
+  "id": "time-09",
+  "subject": "time",
+  "world": 2,
+  "order": 9,
+  "title": "כמה ימים בין שני תאריכים?",
+  "topics": ["date-difference", "adding-days", "crossing-months", "days-to-weeks"],
+  "difficulty": 4,
+  "goal": "לחשב כמה ימים יש בין שני תאריכים, ומה יהיה התאריך בעוד כמה ימים",
+  "cards": [
+    {
+      "title": "באותו חודש: מחסרים",
+      "text": "אם שני התאריכים באותו חודש, מחסרים את הימים.",
+      "example": "מ-`5.3` עד `12.3`: `12 - 5 = 7` ימים",
+      "figure": { "kind": "calendar", "month": "3", "marks": [{ "date": "5.3" }, { "date": "12.3" }] }
+    },
+    {
+      "title": "עוברים לחודש הבא",
+      "text": "קודם סופרים כמה ימים נשארו עד **סוף החודש**. אחר כך מוסיפים את הימים של החודש החדש.",
+      "example": "מ-`28.4` עד `3.5`: 2 ימים עד סוף אפריל, ועוד 3. ביחד 5.",
+      "figure": { "kind": "calendar", "month": "4", "months": 2, "marks": [{ "date": "28.4" }, { "date": "3.5" }] }
+    },
+    {
+      "title": "מה יהיה התאריך?",
+      "text": "מוסיפים את הימים לתאריך. אם עברת את סוף החודש, המשך לספור בחודש הבא.",
+      "example": "`29.6` ועוד 4 ימים: יום אחד עד סוף יוני, ועוד 3 ביולי. התאריך `3.7`."
+    },
+    {
+      "title": "ימים ושבועות",
+      "text": "כל 7 ימים הם שבוע. לכן אפשר לחלק מספר גדול של ימים ב-7, ולראות כמה נשאר.",
+      "example": "17 ימים הם 2 שבועות ועוד 3 ימים."
+    }
+  ],
+  "guided": [
+    {
+      "type": "math",
+      "prompt": "כמה ימים יש מ-`{a:date}` עד `{b:date}`?",
+      "figure": { "kind": "calendar", "month": "3", "marks": [{ "date": "{a:date}" }, { "date": "{b:date}" }] },
+      "vars": [{ "name": "a", "min": 60, "max": 75 }, { "name": "k", "min": 3, "max": 14 }],
+      "derived": [{ "name": "b", "expr": "a + k" }],
+      "answer": "k",
+      "hint": "שני התאריכים באותו חודש. מה ההפרש בין הימים?",
+      "explain": "`{b:dayof} - {a:dayof} = {k}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה ימים יש מ-`{a:date}` עד `{b:date}`?",
+      "figure": { "kind": "calendar", "month": "4", "months": 2, "marks": [{ "date": "{a:date}" }, { "date": "{b:date}" }] },
+      "vars": [{ "name": "a", "min": 114, "max": 119 }, { "name": "y", "min": 2, "max": 9 }],
+      "derived": [{ "name": "x", "expr": "120 - a" }, { "name": "b", "expr": "120 + y" }, { "name": "k", "expr": "b - a" }],
+      "answer": "b - a",
+      "hint": "קודם ספור עד סוף אפריל, ואחר כך הוסף את הימים של מאי.",
+      "explain": "{x} ימים עד סוף אפריל, ועוד {y} במאי: `{x} + {y} = {k}`"
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "היום `{a:date}`. מה יהיה התאריך בעוד {k} ימים?",
+      "figure": { "kind": "calendar", "month": "10", "marks": [{ "date": "{a:date}" }] },
+      "vars": [{ "name": "a", "min": 274, "max": 290 }, { "name": "k", "min": 4, "max": 12 }],
+      "derived": [{ "name": "b", "expr": "a + k" }],
+      "answer": "a + k",
+      "hint": "ספור קדימה בלוח. את היום עצמו לא סופרים.",
+      "explain": "מ-`{a:date}` סופרים {k} ימים ומגיעים ל-`{b:date}`."
+    }
+  ],
+  "practice": [
+    {
+      "type": "math",
+      "prompt": "היום `{a:date}`, והמסיבה ב-`{b:date}`. כמה ימים נשארו?",
+      "figure": { "kind": "calendar", "month": "9", "marks": [{ "date": "{b:date}", "text": "🎉" }] },
+      "vars": [{ "name": "a", "min": 244, "max": 256 }, { "name": "k", "min": 3, "max": 12 }],
+      "derived": [{ "name": "b", "expr": "a + k" }],
+      "answer": "k",
+      "hint": "אותו חודש, ולכן מחסרים את הימים.",
+      "explain": "`{b:dayof} - {a:dayof} = {k}`"
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "היום {a:day}. מה יהיה התאריך בעוד {k} ימים?",
+      "vars": [{ "name": "a", "min": 182, "max": 200 }, { "name": "k", "min": 4, "max": 11 }],
+      "derived": [{ "name": "b", "expr": "a + k" }],
+      "answer": "a + k",
+      "hint": "נשארים באותו חודש. הוסף את הימים.",
+      "explain": "`{a:dayof} + {k} = {b:dayof}`, ולכן `{b:date}`."
+    },
+    {
+      "type": "math",
+      "prompt": "יצאת לטיול ב-`{a:date}` וחזרת ב-`{b:date}`. כמה ימים עברו?",
+      "vars": [{ "name": "a", "min": 336, "max": 350 }, { "name": "k", "min": 5, "max": 14 }],
+      "derived": [{ "name": "b", "expr": "a + k" }],
+      "answer": "k",
+      "hint": "אותו חודש, ולכן מחסרים את הימים.",
+      "explain": "`{b:dayof} - {a:dayof} = {k}`"
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "היום {a:day}. מה היה התאריך לפני {k} ימים?",
+      "vars": [{ "name": "a", "min": 136, "max": 151 }, { "name": "k", "min": 4, "max": 12 }],
+      "derived": [{ "name": "b", "expr": "a - k" }],
+      "answer": "a - k",
+      "hint": "נשארים באותו חודש. הורד את הימים.",
+      "explain": "`{a:dayof} - {k} = {b:dayof}`, ולכן `{b:date}`."
+    },
+    {
+      "type": "math",
+      "prompt": "כמה שבועות הם {n} ימים?",
+      "vars": [{ "name": "w", "min": 2, "max": 6 }],
+      "derived": [{ "name": "n", "expr": "w * 7" }],
+      "answer": "w",
+      "hint": "כמה פעמים 7 נכנס ב-{n}?",
+      "explain": "`{n} : 7 = {w}`"
+    },
+    {
+      "type": "math",
+      "prompt": "באפריל יש 30 ימים. היום `{a:date}`. כמה ימים נשארו עד `30.4`?",
+      "vars": [{ "name": "a", "min": 105, "max": 117 }],
+      "derived": [{ "name": "k", "expr": "120 - a" }],
+      "answer": "k",
+      "hint": "מה ההפרש בין המספרים של הימים?",
+      "explain": "`30 - {a:dayof} = {k}`"
+    },
+    {
+      "type": "math",
+      "prompt": "היום `{a:date}`, והמחנה מתחיל ב-`{b:date}`. כמה ימים נשארו?",
+      "figure": { "kind": "calendar", "month": "6", "months": 2, "marks": [{ "date": "{a:date}" }, { "date": "{b:date}", "text": "⛺" }] },
+      "vars": [{ "name": "a", "min": 174, "max": 180 }, { "name": "y", "min": 2, "max": 11 }],
+      "derived": [{ "name": "x", "expr": "181 - a" }, { "name": "b", "expr": "181 + y" }, { "name": "k", "expr": "b - a" }],
+      "answer": "b - a",
+      "hint": "קודם ספור עד סוף יוני, ואז המשך ביולי.",
+      "explain": "{x} ימים עד סוף יוני, ועוד {y} ביולי: `{x} + {y} = {k}`"
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "היום `{a:date}`. מה יהיה התאריך בעוד {k} ימים?",
+      "figure": { "kind": "calendar", "month": "8", "months": 2, "marks": [{ "date": "{a:date}" }] },
+      "vars": [{ "name": "a", "min": 236, "max": 242 }, { "name": "k", "min": 6, "max": 14 }],
+      "derived": [{ "name": "x", "expr": "243 - a" }, { "name": "y", "expr": "k - x" }, { "name": "b", "expr": "a + k" }],
+      "where": ["y > 0"],
+      "answer": "a + k",
+      "hint": "ספור עד סוף אוגוסט, ואז המשך בספטמבר.",
+      "explain": "{x} ימים עד סוף אוגוסט, ועוד {y} בספטמבר: `{b:date}`"
+    },
+    {
+      "type": "math",
+      "prompt": "{n} ימים הם {w} שבועות ועוד כמה ימים?",
+      "vars": [{ "name": "w", "min": 2, "max": 4 }, { "name": "r", "min": 1, "max": 6 }],
+      "derived": [{ "name": "m", "expr": "w * 7" }, { "name": "n", "expr": "m + r" }],
+      "answer": "r",
+      "hint": "כמה ימים יש ב-{w} שבועות? כמה חסר עד {n}?",
+      "explain": "`{w} × 7 = {m}`, ונשארו `{n} - {m} = {r}`"
+    },
+    {
+      "type": "math",
+      "prompt": "בינואר יש 31 ימים. כמה ימים יש מ-`{a:date}` עד `{b:date}`?",
+      "vars": [{ "name": "a", "min": 24, "max": 30 }, { "name": "y", "min": 2, "max": 12 }],
+      "derived": [{ "name": "x", "expr": "31 - a" }, { "name": "b", "expr": "31 + y" }, { "name": "k", "expr": "b - a" }],
+      "answer": "b - a",
+      "hint": "ספור כמה ימים נשארו בינואר, והוסף את הימים של פברואר.",
+      "explain": "{x} ימים עד סוף ינואר, ועוד {y} בפברואר: `{x} + {y} = {k}`"
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "בנובמבר יש 30 ימים. היום `{a:date}`. מה יהיה התאריך בעוד {k} ימים?",
+      "vars": [{ "name": "a", "min": 327, "max": 333 }, { "name": "k", "min": 5, "max": 12 }],
+      "derived": [{ "name": "x", "expr": "334 - a" }, { "name": "y", "expr": "k - x" }, { "name": "b", "expr": "a + k" }],
+      "where": ["y > 0"],
+      "answer": "a + k",
+      "hint": "כמה ימים נשארו בנובמבר? את השאר ספור בחודש הבא.",
+      "explain": "{x} ימים עד סוף נובמבר, ועוד {y} בדצמבר: `{b:date}`"
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "במאי יש 31 ימים. היום `{a:date}`, יום {w:weekday}. באיזה יום בשבוע יהיה `{b:date}`?",
+      "vars": [{ "name": "a", "min": 147, "max": 150 }, { "name": "k", "min": 5, "max": 9 }],
+      "derived": [{ "name": "b", "expr": "a + k" }, { "name": "w", "expr": "a + 5" }, { "name": "v", "expr": "a + 5 + k" }],
+      "answer": "a + 5 + k",
+      "hint": "קודם מצא כמה ימים יש בין התאריכים, ואז ספור ימים בשבוע.",
+      "explain": "יש {k} ימים בין התאריכים. סופרים מיום {w:weekday} ומגיעים ליום {v:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "בפברואר יש 28 ימים. היום `{a:date}`. מה היה התאריך לפני {k} ימים?",
+      "vars": [{ "name": "a", "min": 61, "max": 64 }, { "name": "k", "min": 7, "max": 11 }],
+      "derived": [{ "name": "x", "expr": "a - 59" }, { "name": "y", "expr": "k - x" }, { "name": "b", "expr": "a - k" }],
+      "answer": "a - k",
+      "hint": "לך אחורה עד סוף פברואר, ואז המשך אחורה.",
+      "explain": "{x} ימים אחורה עד סוף פברואר, ועוד {y} אחורה: `{b:date}`"
+    },
+    {
+      "type": "math",
+      "prompt": "במרץ יש 31 ימים ובאפריל 30. כמה ימים יש מ-`{a:date}` עד `{b:date}`?",
+      "vars": [{ "name": "a", "min": 80, "max": 89 }, { "name": "y", "min": 1, "max": 9 }],
+      "derived": [{ "name": "x", "expr": "90 - a" }, { "name": "b", "expr": "120 + y" }, { "name": "k", "expr": "b - a" }],
+      "answer": "b - a",
+      "hint": "שלושה חלקים: עד סוף מרץ, כל אפריל, והימים של מאי.",
+      "explain": "`{x} + 30 + {y} = {k}`"
+    }
+  ],
+  "exam": [
+    {
+      "type": "math",
+      "prompt": "לקחת ספר מהספרייה ב-`{a:date}` והחזרת אותו ב-`{b:date}`. כמה ימים הוא היה אצלך?",
+      "vars": [{ "name": "a", "min": 275, "max": 288 }, { "name": "k", "min": 6, "max": 14 }],
+      "derived": [{ "name": "b", "expr": "a + k" }],
+      "answer": "k",
+      "hint": "אותו חודש, ולכן מחסרים את הימים.",
+      "explain": "`{b:dayof} - {a:dayof} = {k}`"
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "שתלת שעועית ב-`{a:date}`, והיא נבטה אחרי {k} ימים. באיזה תאריך?",
+      "vars": [{ "name": "a", "min": 61, "max": 78 }, { "name": "k", "min": 5, "max": 9 }],
+      "derived": [{ "name": "b", "expr": "a + k" }],
+      "answer": "a + k",
+      "hint": "נשארים באותו חודש. הוסף את הימים.",
+      "explain": "`{a:dayof} + {k} = {b:dayof}`, ולכן `{b:date}`."
+    },
+    {
+      "type": "math",
+      "prompt": "בספטמבר יש 30 ימים. כמה ימים יש מ-`{a:date}` עד `{b:date}`?",
+      "vars": [{ "name": "a", "min": 265, "max": 272 }, { "name": "y", "min": 2, "max": 9 }],
+      "derived": [{ "name": "x", "expr": "273 - a" }, { "name": "b", "expr": "273 + y" }, { "name": "k", "expr": "b - a" }],
+      "answer": "b - a",
+      "hint": "ספור עד סוף ספטמבר, ואז הוסף את הימים של אוקטובר.",
+      "explain": "{x} ימים עד סוף ספטמבר, ועוד {y} באוקטובר: `{x} + {y} = {k}`"
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "ביולי יש 31 ימים. היום `{a:date}`. מה יהיה התאריך בעוד {k} ימים?",
+      "vars": [{ "name": "a", "min": 205, "max": 211 }, { "name": "k", "min": 5, "max": 12 }],
+      "derived": [{ "name": "x", "expr": "212 - a" }, { "name": "y", "expr": "k - x" }, { "name": "b", "expr": "a + k" }],
+      "where": ["y > 0"],
+      "answer": "a + k",
+      "hint": "כמה ימים נשארו ביולי? את השאר ספור באוגוסט.",
+      "explain": "{x} ימים עד סוף יולי, ועוד {y} באוגוסט: `{b:date}`"
+    },
+    {
+      "type": "math",
+      "prompt": "עד יום ההולדת נשארו {n} ימים. כמה **שבועות שלמים** יש בהם?",
+      "vars": [{ "name": "w", "min": 2, "max": 5 }, { "name": "r", "min": 2, "max": 6 }],
+      "derived": [{ "name": "m", "expr": "w * 7" }, { "name": "n", "expr": "m + r" }],
+      "answer": "w",
+      "hint": "כמה פעמים שלמות נכנס 7 ב-{n}?",
+      "explain": "`{w} × 7 = {m}`, ונשארו עוד {r} ימים."
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "היום `{a:date}`. מה יהיה התאריך בעוד **שבועיים**?",
+      "vars": [{ "name": "a", "min": 121, "max": 137 }],
+      "derived": [{ "name": "b", "expr": "a + 14" }],
+      "answer": "a + 14",
+      "hint": "שבועיים הם פעמיים 7 ימים.",
+      "explain": "`{a:dayof} + 14 = {b:dayof}`, ולכן `{b:date}`."
+    }
+  ]
+}

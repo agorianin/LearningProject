@@ -88,8 +88,9 @@ export function fly(number, parts, { skill, seed = 1, extraShield = 0, need = st
 
 /** Different ships with the same strength. */
 export function mixes(strength) {
-  const ids = ['math', 'hebrew', 'english', 'programming', 'science'];
-  const even = Object.fromEntries(ids.map((id, i) => [id, Math.floor(strength / 5) + (i < strength % 5 ? 1 : 0)]));
+  const ids = ['math', 'hebrew', 'english', 'programming', 'science', 'time'];
+  const share = (i) => Math.floor(strength / ids.length) + (i < strength % ids.length ? 1 : 0);
+  const even = Object.fromEntries(ids.map((id, i) => [id, share(i)]));
   const onMostly = (first) => {
     const parts = {};
     let left = strength;

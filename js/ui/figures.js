@@ -4,6 +4,7 @@ import { calmMotion, h, wait } from './dom.js';
 import { blockUrl, gem, sprite } from './sprites.js';
 import { play } from './sound.js';
 import { say } from './speech.js';
+import { calendarFigure, clockFigure } from './time-figures.js';
 
 /** Robot board. walk(run) animates a simulated run and ends with the robot where it stopped. */
 export function board(grid) {
@@ -85,6 +86,10 @@ export function figureView(figure) {
       return column(figure);
     case 'fraction':
       return fraction(figure);
+    case 'clock':
+      return clockFigure(figure);
+    case 'calendar':
+      return calendarFigure(figure);
     case 'program':
       return h('div', { class: 'figure figure-program' },
         figure.code && program(figure.code), figure.grid && board(figure.grid).el);

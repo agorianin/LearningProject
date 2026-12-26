@@ -20,6 +20,7 @@ export async function lessonScreen(ctx, [id]) {
   const total = lesson.cards.length + lesson.guided.length;
   const mark = (n) => steps.replaceChildren(...Array.from({ length: total }, (_, i) =>
     h('li', { class: i < n ? 'is-done' : i === n ? 'is-now' : null })));
+  const guided = drawGuided(lesson, { speech: canSpeak() }); // drawn once, so going back shows the same questions
   let round = null;
 
   function showCard(i) {
@@ -36,18 +37,18 @@ export async function lessonScreen(ctx, [id]) {
       figureView(card.figure),
       card.example && h('p', { class: 'example' }, rich(card.example)),
       h('div', { class: 'row actions' }, forward,
-        i > 0 && h('button', { class: 'btn', type: 'button', onclick: () => showCard(i - 1) }, 'הקודם'),
-        h('a', { class: 'btn btn-quiet', href: `#/practice/${id}` }, 'ישר לתרגול'))));
+        i > 0 && h('button', { class: 'btn', type: 'button', onclick: () => showCard(i - 1) }, 'הקודם'))));
     forward.focus({ preventScroll: true });
   }
 
   function startGuided() {
     round = playRound({
-      session: new PracticeSession(drawGuided(lesson, { speech: canSpeak() }), { guided: true }),
+      session: new PracticeSession(guided, { guided: true }),
       holder,
       subject: subject.id,
       onStart: (i) => mark(lesson.cards.length + i),
       onFinish: () => ctx.go(`#/practice/${id}`),
+      onBack: () => showCard(lesson.cards.length - 1),
     });
   }
 

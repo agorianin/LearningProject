@@ -1,4 +1,4 @@
-// The map: five planets and the player's rocket.
+// The map: all the planets and the player's rocket.
 import { starsFor } from '../engine/progress.js';
 import { h } from '../ui/dom.js';
 import { planet, rocket, star } from '../ui/sprites.js';

@@ -1,6 +1,6 @@
 # LearningProject
 
-A Hebrew learning game for a 3rd grader: math, Hebrew, English, programming and science.
+A Hebrew learning game for a 3rd grader: math, Hebrew, English, programming, science, and clocks and dates.
 The design and the build order are in [PLAN.md](PLAN.md).
 
 ## Run it

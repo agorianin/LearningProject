@@ -1,0 +1,270 @@
+{
+  "id": "time-03",
+  "subject": "time",
+  "world": 1,
+  "order": 3,
+  "title": "שעון מחוגים: שעות וחצאים",
+  "topics": ["analog-clock", "hour-hand", "minute-hand", "full-hours", "half-hours"],
+  "difficulty": 2,
+  "goal": "לקרוא שעה שלמה וחצי שעה בשעון מחוגים, ולכוון את המחוגים בעצמך",
+  "cards": [
+    {
+      "title": "שני מחוגים",
+      "text": "המחוג **הקצר**, הכתום, מראה את השעה. המחוג **הארוך**, הכחול, מראה את הדקות. הם מסתובבים מ-12 ל-1, ל-2, ל-3 וכן הלאה.",
+      "figure": { "kind": "clock", "times": ["10:10"] }
+    },
+    {
+      "title": "שעה שלמה",
+      "text": "כשהמחוג הארוך על 12, השעה שלמה. עכשיו מספיק לקרוא את המחוג הקצר.",
+      "example": "המחוג הקצר על 4, ולכן השעה `4:00`.",
+      "figure": { "kind": "clock", "times": ["4:00"] }
+    },
+    {
+      "title": "וחצי",
+      "text": "כשהמחוג הארוך על 6, עברו 30 דקות. המחוג הקצר נמצא בין שני מספרים, וקוראים את המספר **שהוא כבר עבר**.",
+      "example": "השעה `7:30`, שבע וחצי. ל-8 עוד לא הגענו.",
+      "figure": { "kind": "clock", "times": ["7:30"] }
+    },
+    {
+      "title": "סיבוב שלם",
+      "text": "כשהמחוג הארוך עושה סיבוב שלם, עוברת שעה. באותו זמן המחוג הקצר זז רק ממספר אחד למספר הבא.",
+      "example": "בשיעור הזה תכוון שעון: גרור את המחוגים או לחץ על הכפתורים.",
+      "figure": { "kind": "clock", "times": ["2:00", "3:00"], "labels": ["לפני הסיבוב", "אחרי הסיבוב"] }
+    }
+  ],
+  "guided": [
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "מה השעה בשעון?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 11 }],
+      "derived": [{ "name": "t", "expr": "h * 60" }],
+      "answer": "t",
+      "hint": "המחוג הארוך על 12, ולכן השעה שלמה. על איזה מספר המחוג הקצר?",
+      "explain": "המחוג הקצר על {h}, ולכן השעה `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "מה השעה בשעון?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 12 }],
+      "derived": [{ "name": "t", "expr": "h * 60 + 30" }],
+      "answer": "t",
+      "hint": "המחוג הארוך על 6, ולכן עברו 30 דקות. איזה מספר המחוג הקצר כבר עבר?",
+      "explain": "המחוג הקצר עבר את {h}, ולכן השעה `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "set": true,
+      "prompt": "כוון את השעון לשעה `{t:clock}`.",
+      "vars": [{ "name": "h", "min": 1, "max": 5 }],
+      "derived": [{ "name": "t", "expr": "h * 60" }],
+      "answer": "t",
+      "hint": "השעה שלמה, ולכן המחוג הארוך נשאר על 12.",
+      "explain": "המחוג הארוך על 12, והמחוג הקצר על {h}."
+    }
+  ],
+  "practice": [
+    {
+      "type": "text",
+      "prompt": "איזה מחוג מראה את השעה: **הקצר או הארוך**?",
+      "figure": { "kind": "clock", "times": ["5:00"] },
+      "accept": ["הקצר", "קצר", "המחוג הקצר"],
+      "hint": "המחוג השני מראה את הדקות.",
+      "explain": "המחוג הקצר מראה את השעה, והארוך את הדקות."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "קרא את השעון. מה השעה?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 11 }],
+      "derived": [{ "name": "t", "expr": "h * 60" }],
+      "answer": "t",
+      "hint": "המחוג הארוך על 12. קרא רק את המחוג הקצר.",
+      "explain": "המחוג הקצר על {h}, ולכן השעה `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "set": true,
+      "prompt": "כוון את השעון לשעה `{t:clock}`.",
+      "vars": [{ "name": "h", "min": 6, "max": 11 }],
+      "derived": [{ "name": "t", "expr": "h * 60" }],
+      "answer": "t",
+      "hint": "המחוג הקצר צריך להגיע ל-{h}, והארוך ל-12.",
+      "explain": "המחוג הארוך על 12, והמחוג הקצר על {h}."
+    },
+    {
+      "type": "math",
+      "prompt": "השעה שלמה. על איזה מספר נמצא המחוג הארוך?",
+      "answer": "12",
+      "hint": "המספר הזה נמצא בראש השעון.",
+      "explain": "בשעה שלמה המחוג הארוך תמיד על 12."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "השיעור מתחיל בשעה שבשעון. מתי הוא מתחיל?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 8, "max": 12 }],
+      "derived": [{ "name": "t", "expr": "h * 60" }],
+      "answer": "t",
+      "hint": "המחוג הארוך על 12, ולכן זאת שעה שלמה.",
+      "explain": "השיעור מתחיל ב-`{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "קרא את השעון. מה השעה?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 11 }],
+      "derived": [{ "name": "t", "expr": "h * 60 + 30" }, { "name": "n", "expr": "h + 1" }],
+      "answer": "t",
+      "hint": "המחוג הארוך על 6: שעה וחצי שעה. איזה מספר המחוג הקצר כבר עבר?",
+      "explain": "המחוג הקצר בין {h} ל-{n}, ולכן השעה `{t:clock}`."
+    },
+    {
+      "type": "math",
+      "prompt": "השעה `{t:clock}`. על איזה מספר נמצא המחוג הארוך?",
+      "vars": [{ "name": "h", "min": 1, "max": 12 }],
+      "derived": [{ "name": "t", "expr": "h * 60 + 30" }],
+      "answer": "6",
+      "hint": "חצי שעה היא חצי סיבוב, מראש השעון ועד למטה.",
+      "explain": "אחרי 30 דקות המחוג הארוך על 6."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב בספרות: **תשע וחצי**",
+      "answer": "570",
+      "hint": "חצי שעה היא 30 דקות.",
+      "explain": "תשע וחצי: 9 שעות ו-30 דקות, `9:30`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "set": true,
+      "prompt": "כוון את השעון לשעה `{t:clock}`.",
+      "vars": [{ "name": "h", "min": 1, "max": 11 }],
+      "derived": [{ "name": "t", "expr": "h * 60 + 30" }, { "name": "n", "expr": "h + 1" }],
+      "answer": "t",
+      "hint": "קודם הזז את המחוג הארוך ל-6. המחוג הקצר צריך להיות אחרי {h}.",
+      "explain": "המחוג הארוך על 6, והמחוג הקצר בין {h} ל-{n}."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "הסרט מתחיל בשעה שבשעון. מתי הוא מתחיל?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 4, "max": 9 }, { "name": "m", "values": [0, 30] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + m" }],
+      "answer": "t",
+      "hint": "בדוק קודם את המחוג הארוך: הוא על 12 או על 6?",
+      "explain": "הסרט מתחיל ב-`{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב בספרות: **שתים עשרה וחצי**",
+      "answer": "750",
+      "hint": "קודם 12, ואז הדקות של חצי שעה.",
+      "explain": "שתים עשרה וחצי: `12:30`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "הסתכל בשעון. מה תהיה השעה **בעוד שעה**?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 11 }, { "name": "m", "values": [0, 30] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + m" }, { "name": "u", "expr": "t + 60" }],
+      "answer": "t + 60",
+      "hint": "המחוג הארוך יעשה סיבוב שלם ויחזור לאותו מקום. רק השעה תשתנה.",
+      "explain": "עכשיו `{t:clock}`, ובעוד שעה תהיה `{u:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "הסתכל בשעון. מה הייתה השעה **לפני חצי שעה**?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 2, "max": 12 }],
+      "derived": [{ "name": "t", "expr": "h * 60" }, { "name": "u", "expr": "t - 30" }],
+      "answer": "t - 30",
+      "hint": "דמיין שהמחוג הארוך חוזר אחורה, מ-12 עד 6.",
+      "explain": "עכשיו `{t:clock}`, ולפני חצי שעה הייתה `{u:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "גיל הסתכל בשעון ואמר: ״שש וחצי״. הוא טעה! מה השעה באמת?",
+      "figure": { "kind": "clock", "times": ["5:30"] },
+      "answer": "330",
+      "hint": "המחוג הקצר עוד לא הגיע ל-6.",
+      "explain": "המחוג הקצר בין 5 ל-6. עברנו רק את 5, ולכן השעה `5:30`."
+    }
+  ],
+  "exam": [
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב את השעה שבשעון.",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 12 }],
+      "derived": [{ "name": "t", "expr": "h * 60" }],
+      "answer": "t",
+      "hint": "המחוג הארוך על 12.",
+      "explain": "המחוג הקצר על {h}, ולכן השעה `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב את השעה שבשעון.",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 12 }],
+      "derived": [{ "name": "t", "expr": "h * 60 + 30" }],
+      "answer": "t",
+      "hint": "המחוג הארוך על 6. איזה מספר המחוג הקצר כבר עבר?",
+      "explain": "המחוג הקצר עבר את {h}, ולכן השעה `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "set": true,
+      "prompt": "האימון מתחיל ב-`{t:clock}`. כוון את השעון.",
+      "vars": [{ "name": "h", "min": 2, "max": 8 }, { "name": "m", "values": [0, 30] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + m" }],
+      "answer": "t",
+      "hint": "התחל מהמחוג הארוך: 12 או 6?",
+      "explain": "כך נראית השעה `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב בספרות: **ארבע וחצי**",
+      "answer": "270",
+      "hint": "חצי שעה היא 30 דקות.",
+      "explain": "ארבע וחצי: `4:30`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "הסתכל בשעון. מה תהיה השעה **בעוד חצי שעה**?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 11 }],
+      "derived": [{ "name": "t", "expr": "h * 60 + 30" }, { "name": "u", "expr": "t + 30" }],
+      "answer": "t + 30",
+      "hint": "המחוג הארוך ימשיך מ-6 ויגיע ל-12.",
+      "explain": "עכשיו `{t:clock}`, ובעוד חצי שעה תהיה `{u:clock}`."
+    },
+    {
+      "type": "math",
+      "prompt": "המחוג הארוך עשה סיבוב שלם. כמה דקות עברו?",
+      "answer": "60",
+      "hint": "סיבוב שלם הוא שעה אחת.",
+      "explain": "סיבוב שלם הוא שעה, כלומר 60 דקות."
+    }
+  ]
+}

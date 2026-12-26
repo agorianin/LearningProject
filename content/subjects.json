@@ -3,5 +3,6 @@
   { "id": "hebrew", "name": "עברית", "planet": "כוכב המילים", "ore": "זהב" },
   { "id": "english", "name": "אנגלית", "planet": "כוכב ABC", "ore": "אמרלדים" },
   { "id": "programming", "name": "תכנות", "planet": "כוכב הרובוטים", "ore": "גבישי אנרגיה" },
-  { "id": "science", "name": "מדעים", "planet": "כוכב המעבדה", "ore": "גבישי קרח" }
+  { "id": "science", "name": "מדעים", "planet": "כוכב המעבדה", "ore": "גבישי קרח" },
+  { "id": "time", "name": "שעון ותאריך", "planet": "כוכב הזמן", "ore": "אבני זמן" }
 ]

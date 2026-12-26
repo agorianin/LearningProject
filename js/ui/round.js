@@ -6,8 +6,9 @@ import { answerView, questionView, retryText, reward, wrongText } from './questi
 
 const PRAISE = ['מצוין!', 'נכון!', 'כל הכבוד!', 'בול!', 'יפה מאוד!', 'פגעת!'];
 
-/** holder: element to render into. Hooks: onStart(index), onResult(out, item), onFinish(). */
-export function playRound({ session, holder, subject, onStart, onResult, onFinish }) {
+/** holder: element to render into. Hooks: onStart(index), onResult(out, item), onFinish(), and for guided
+    questions onBack(), when the player goes back from the first one. */
+export function playRound({ session, holder, subject, onStart, onResult, onFinish, onBack }) {
   let view = null;
 
   const close = () => { view?.removed(); hush(); };
@@ -20,8 +21,15 @@ export function playRound({ session, holder, subject, onStart, onResult, onFinis
     view = questionView({ question, onSubmit: (raw) => answer(raw), onNext: () => { session.next(); start(); } });
     holder.replaceChildren(view.el);
     onStart?.(session.index);
-    if (session.guided) view.message('hint', hintBox(question.hint));
+    if (session.guided) {
+      view.addAction(h('button', { class: 'btn', type: 'button', onclick: back }, 'הקודם'));
+      view.message('hint', hintBox(question.hint));
+    }
     view.mounted();
+  }
+
+  function back() {
+    if (session.index > 0) { session.back(); start(); } else { close(); onBack(); }
   }
 
   async function answer(raw) {
@@ -51,7 +59,7 @@ export function playRound({ session, holder, subject, onStart, onResult, onFinis
         current.message('answer',
           h('p', {}, h('strong', {}, before === 'copy' ? 'העתק בדיוק את התשובה: ' : 'זאת התשובה: '), answerView(question)),
           h('p', {}, rich(question.explain)),
-          before !== 'copy' && h('p', {}, question.type === 'choice' ? 'עכשיו בחר אותה.' : 'עכשיו כתוב אותה בעצמך.'));
+          before !== 'copy' && h('p', {}, question.type === 'choice' ? 'עכשיו בחר אותה.' : question.set ? 'עכשיו כוון כך את השעון.' : 'עכשיו כתוב אותה בעצמך.'));
         if (question.type !== 'robot') current.clear();
       } else {
         current.message('hint', h('p', {}, wrongText(out)), hintBox(question.hint));

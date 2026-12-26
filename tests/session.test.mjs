@@ -81,6 +81,22 @@ test('guided questions: two tries, no points', () => {
   assert.equal(s.finished, true);
 });
 
+test('guided questions: going back asks the question before again', () => {
+  const s = new PracticeSession(items(3), { guided: true });
+  assert.throws(() => s.back());
+  const first = s.current.question;
+  right(s); s.next();
+  s.submit('טעות'); s.submit('עוד טעות');
+  s.back();
+  assert.deepEqual([s.index, s.stage, s.results.length], [0, 'hint', 0]);
+  assert.equal(s.current.question, first);
+  while (!s.finished) { right(s); s.next(); }
+  assert.equal(s.results.length, 3);
+  const scored = new PracticeSession(items(2));
+  right(scored); scored.next();
+  assert.throws(() => scored.back(), 'a scored question cannot be repeated for more points');
+});
+
 test('exam: one try, grade out of 100, skipping counts as wrong', () => {
   const s = new ExamSession(items(3));
   assert.equal(s.submit('akuo').status, 'retry');

@@ -15,6 +15,14 @@ export function h(tag, props = {}, ...children) {
   return el;
 }
 
+/** The same for drawings made of lines. */
+export function svg(tag, attributes = {}, ...children) {
+  const el = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, value] of Object.entries(attributes)) el.setAttribute(key, value);
+  el.append(...children.flat(Infinity).filter(Boolean));
+  return el;
+}
+
 /** Lesson text to nodes: `left to right` runs and **bold**. */
 export function rich(text) {
   return String(text).split(/(`[^`]+`|\*\*[^*]+\*\*)/).filter(Boolean).map((part) => {

@@ -1,6 +1,6 @@
 # Learning game: plan
 
-A Hebrew, right-to-left learning game for a 3rd grader. Five subjects, typed answers, graded exams.
+A Hebrew, right-to-left learning game for a 3rd grader. Six subjects, typed answers, graded exams.
 Static site on GitHub Pages, progress in local storage, new lessons added by a GitHub Action.
 
 ## 1. The game
@@ -14,6 +14,7 @@ Static site on GitHub Pages, progress in local storage, new lessons added by a G
 | English | כוכב ABC | Emerald |
 | Programming | כוכב הרובוטים | Energy crystal |
 | Science | כוכב המעבדה | Ice crystal |
+| Time: clocks and dates | כוכב הזמן | Time stone |
 
 **Loop:** answer correctly → a block breaks and drops ore → ore upgrades his rocket and base → a passed exam opens a space mission → a stronger rocket gets all 3 stars there and opens the next one (section 11).
 
@@ -29,7 +30,7 @@ All art is original (pixel art drawn by the code). The site is public, so it use
 - Launch content is 2 worlds per subject (10 lessons), plus a final exam over all 10.
 - Each run of the GitHub Action adds 5 lessons, which is exactly one new world with its own exam. Every second world also gets a bigger exam.
 
-**Unlocking:** all five planets are open from the start. A lesson opens once the previous one is finished. An exam opens after its 5 lessons. The next world opens with an exam grade of 60 or more. The parent screen can unlock anything.
+**Unlocking:** all six planets are open from the start. A lesson opens once the previous one is finished. An exam opens after its 5 lessons. The next world opens with an exam grade of 60 or more. The parent screen can unlock anything.
 
 ## 3. Lesson flow
 
@@ -37,6 +38,8 @@ All art is original (pixel art drawn by the code). The site is public, so it use
 2. **Cards:** 3 to 5 short explanation cards, each with a worked example.
 3. **Guided tries:** 3 questions with the hint already visible. No score.
 4. **Practice:** 10 questions drawn from a pool of 14.
+
+He goes through the cards and guided tries in order. A back button returns to the step before, and nothing skips ahead to the practice.
 
 **Practice scoring**
 
@@ -66,6 +69,7 @@ All art is original (pixel art drawn by the code). The site is public, so it use
 | Type | What he does | How it is checked |
 |---|---|---|
 | `math` | Types a number | Fresh numbers each time, answer computed by the code |
+| `time` | Types a time, a date, a day of the week or a month, or moves the hands of a clock | Fresh numbers each time, answer computed by the code |
 | `text` | Types a word or short phrase | List of accepted answers |
 | `fill` | Completes a missing word or letter | List of accepted answers |
 | `listen` | Hears an English letter or word and types it | List of accepted answers, browser speech |
@@ -78,6 +82,9 @@ All art is original (pixel art drawn by the code). The site is public, so it use
 - `strict` spelling in Hebrew and English lessons. Elsewhere, a near miss is accepted and the correct spelling is shown.
 - Wrong keyboard language is detected (for example `akuo` instead of `שלום`). He is told to switch, and it does not count as a mistake.
 - Robot programs can use `חזור N ... סוף`, `אם פנוי/חסום <כיוון> ... אחרת ... סוף`, and his own commands: `פקודה <שם> ... סוף`.
+- A time can be typed as `7:30`, `07:30`, `7.30` or `730`. A clock with hands does not tell morning from evening, so `7:30` and `19:30` both pass, unless the question asks for the 24-hour clock.
+- A date is typed in digits, the day first: `5.3` or `5/3`. The names of days and months may have one small spelling slip.
+- A wrong time or date says which half is right ("the minutes are right, check the hour").
 - Equations, English and code always display left to right inside the Hebrew page. Division uses the `:` sign, as in Israeli schools.
 
 ## 5. Topics for the first 10 lessons
@@ -132,6 +139,18 @@ All art is original (pixel art drawn by the code). The site is public, so it use
 | 4. שרשרת מזון | 9. יום ולילה, עונות השנה |
 | 5. מצבי צבירה | 10. מגנטים וכוחות |
 
+### Time (שעון ותאריך)
+
+| World 1: the clock | World 2: the calendar |
+|---|---|
+| 1. ימי השבוע | 6. כמה זמן עבר? |
+| 2. שעה, דקה ושנייה | 7. החודשים והשנה |
+| 3. שעון מחוגים: שעות וחצאים | 8. קוראים בלוח שנה |
+| 4. דקות, רבע ורבע ל... | 9. כמה ימים בין שני תאריכים? |
+| 5. שעון דיגיטלי ו-24 שעות | 10. שנים, עשורים וגילים |
+
+The week starts on Sunday, and dates are Gregorian and written day first, as in Israel. Every calendar in the lessons shows 2027 (`CALENDAR_YEAR` in `js/engine/time.js`). Lessons that say on which weekday a date falls depend on that year.
+
 ## 6. Lesson file format
 
 One JSON file per lesson, for example `content/math/math-04.json`. Shortened here:
@@ -179,9 +198,15 @@ Other question types:
 { "type": "robot", "prompt": "הבא את הרובוט אל היהלום", "grid": ["S..", "#.D"], "maxCommands": 3, "hint": "...", "explain": "..." }
 ```
 
+A `time` question works like a `math` question, and its answer is one number: minutes after midnight for a clock (450 is 7:30), the day of the year for a date (64 is 5.3), 1 to 7 for a weekday, 1 to 12 for a month. In the texts, `{t:clock}`, `{n:date}`, `{n:day}`, `{w:weekday}` and `{m:month}` write such a number as 7:30, 5.3, 5 במרץ, שלישי and מרץ. With `"set": true` he moves the hands of a clock instead of typing.
+
+```json
+{ "type": "time", "unit": "clock", "prompt": "עכשיו `{t:clock}`. מה תהיה השעה בעוד {k} דקות?", "vars": [{ "name": "t", "values": [450, 505] }, { "name": "k", "values": [10, 15] }], "answer": "t + k", "hint": "...", "explain": "..." }
+```
+
 A robot question that needs a loop, a condition or a new command also has a `solution`, the program shown as the answer.
 
-A question or card can also have an optional `figure`: `emoji`, `letters`, `words` (click to hear), `sum`, `column` (written addition and subtraction), `fraction`, `steps` (numbered lines) or `program` (code, a board, or both).
+A question or card can also have an optional `figure`: `emoji`, `letters`, `words` (click to hear), `sum`, `column` (written addition and subtraction), `fraction`, `steps` (numbered lines), `program` (code, a board, or both), `clock` (hands, digital or both) or `calendar` (one or two months, with marked days).
 
 Reading lessons have `passages`. A question names one by its id, and the text appears beside it, in practice and in exams.
 
@@ -198,7 +223,7 @@ Started by hand from the repository's Actions tab. Inputs: a subject dropdown, a
 3. **Write:** one request per lesson, with output constrained to the lesson format.
 4. **Check automatically:**
    - structure, question counts, and no duplicates of existing questions
-   - math answers computed by the code, robot missions solved by the simulator
+   - math and time answers computed by the code, robot missions solved by the simulator
    - a second Claude request answers the `text`, `fill` and `choice` questions without seeing the answer key, and mismatches are rewritten once
 5. **Open a pull request** with all questions and answers in a readable table, flagging anything still in doubt.
 6. **You review and merge.** Merging publishes the lessons.
@@ -219,7 +244,7 @@ index.html
 css/
 js/
   app.js            screens and navigation
-  engine/           question types, answer checking, math parser, robot simulator, scoring,
+  engine/           question types, answer checking, math parser, clock and calendar, robot simulator, scoring,
                     mission rules (missions.js) and the flight itself (flight.js)
   levels.js         the missions, as lists of waves
   upgrades.js       ship parts and base buildings
@@ -228,7 +253,7 @@ js/
   ui/
 content/
   subjects.json
-  math/  hebrew/  english/  programming/  science/
+  math/  hebrew/  english/  programming/  science/  time/
 schema/lesson.schema.json
 tools/
   validate.mjs      checks every lesson file
@@ -254,7 +279,8 @@ tools/
 | 3 (done) | The other 45 lessons, subject by subject | Read through the questions |
 | 4 (later) | "Generate lessons" Action, tested with one real run | The first generated pull request |
 | 5 (done) | Space missions: ship parts with levels, fuel, mission map, levels 1 to 5 with the first boss | He plays it. Is it fun, and is 3 stars reachable but not free? |
-| 6 (after his feedback) | Levels 6 to 15 with two more bosses, tuned by what we learn in phase 5, and automatic levels for later lessons | He plays on |
+| 5b (done) | A sixth planet: time, with clocks and calendars | Read through the questions, and he plays them |
+| 6 (after his feedback) | Levels 6 to 18 with more bosses, tuned by what we learn in phase 5, and automatic levels for later lessons | He plays on |
 
 In phase 1, exams run on the single available lesson per subject, so the exam flow can be tried early.
 
@@ -269,7 +295,7 @@ In phase 1, exams run on the single available lesson per subject, so the exam fl
 
 ## 11. Space missions
 
-Levels 1 to 5 are built (phase 5). Levels 6 to 15 come in phase 6.
+Levels 1 to 5 are built (phase 5). Levels 6 to 18 come in phase 6.
 
 **Purpose of the ship:** robot pirates put out the beacons between the planets. In each mission he flies out and lights one again. The beacons he has lit shine on the mission map.
 
@@ -295,7 +321,7 @@ Levels 1 to 5 are built (phase 5). Levels 6 to 15 come in phase 6.
 - Doing badly on purpose does not pay: 3 stars at once give the same 3 flights as 1 star, then 2, then 3.
 - One flight costs 1 fuel, also when it fails. A flight that earns a new mission star gives its fuel back, because that is improvement too.
 - He starts with 4 flights. Stars and grades from before the missions existed do not give fuel.
-- Today's lessons and exams hold 225 flights in total (150 from lessons, 75 from exams).
+- Today's lessons and exams hold 270 flights in total (180 from lessons, 90 from exams).
 - **Never stuck:** while any lesson is below 3 stars or any exam is not passed, there is fuel to earn. Once every lesson has 3 stars and every exam is passed, he gets 3 free flights a day, so he can still finish the last missions.
 
 ### Ship parts
@@ -309,8 +335,9 @@ Each planet improves one part. A part can have as many levels as the planet has 
 | Antenna | English | Repair kits are pulled in from further away |
 | Co-pilot robot | Programming | It shoots by itself, more often |
 | Nose | Science | A bigger shield |
+| Space clock | Time | Pirates and rocks move a little slower |
 
-**Ship strength** is the sum of all part levels, 50 at most today. Strength also adds firepower and hull, so a ship built mostly on one planet can win too.
+**Ship strength** is the sum of all part levels, 60 at most today. Strength also adds firepower and hull, so a ship built mostly on one planet can win too.
 
 A 3-star lesson always earns at least 27 ore, so it pays for its own part level. The base buildings stay as they are.
 
@@ -321,7 +348,7 @@ Level N opens when both are true:
 1. He has passed N exams, from any planets, in any order. Exams he has already passed count.
 2. He has 3 stars in level N - 1.
 
-One passed exam is worth exactly one level. With 10 world exams and 5 final exams there are 15 levels.
+One passed exam is worth exactly one level. With 12 world exams and 6 final exams there are 18 levels.
 
 ### Stars in a level
 
@@ -335,9 +362,9 @@ One passed exam is worth exactly one level. With 10 world exams and 5 final exam
 - Before take-off he sees his strength, the strength needed, and which lessons to improve.
 - Strength needed: every lesson of each world exam, so 5 more per world exam. A final exam has no new lessons, so every third level asks for nothing extra.
 
-| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Strength | 5 | 10 | 10 | 15 | 20 | 20 | 25 | 30 | 30 | 35 | 40 | 40 | 45 | 50 | 50 |
+| Level | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| Strength | 5 | 10 | 10 | 15 | 20 | 20 | 25 | 30 | 30 | 35 | 40 | 40 | 45 | 50 | 50 | 55 | 60 | 60 |
 
 Whatever order he takes the exams in, he has already finished enough lessons to reach the strength his next level asks for.
 
@@ -352,7 +379,7 @@ Whatever order he takes the exams in, he has already finished enough lessons to 
 
 ### Levels
 
-Three areas of 5 levels: a meteor belt, the pirates' space and a dark nebula. Levels 5, 10 and 15 have a boss. When new lessons add exams, more levels are built automatically by the same rules, each harder than the last. Another game can later be added to the same list, and the next passed exam then opens it.
+Three areas of 5 levels: a meteor belt, the pirates' space and a dark nebula. Levels 5, 10 and 15 have a boss. Levels 16 and up, for the time planet and any new lessons, are built automatically by the same rules, each harder than the last. Another game can later be added to the same list, and the next passed exam then opens it.
 
 ### Technical notes
 

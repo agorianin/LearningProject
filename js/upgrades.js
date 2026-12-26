@@ -7,6 +7,7 @@ export const PARTS = [
   { subject: 'english', id: 'antenna', name: 'אנטנה', gives: 'מושכת ערכות תיקון מרחוק' },
   { subject: 'programming', id: 'copilot', name: 'רובוט טייס', gives: 'יורה לבד, לעיתים קרובות יותר' },
   { subject: 'science', id: 'nose', name: 'חרטום', gives: 'מגן גדול יותר' },
+  { subject: 'time', id: 'chrono', name: 'שעון חלל', gives: 'האויבים והסלעים נעים לאט יותר' },
 ];
 
 /** Ore of the part's own planet, for every level. A lesson with 3 stars always earns more than this. */
@@ -19,5 +20,6 @@ export const BUILDINGS = [
   { id: 'tower', name: 'מגדל תקשורת', cost: { programming: 30, math: 30 } },
   { id: 'rover', name: 'רכב חלל', cost: { hebrew: 40, programming: 40 } },
   { id: 'telescope', name: 'טלסקופ ענק', cost: { science: 50, english: 50 } },
+  { id: 'clocktower', name: 'מגדל השעון', cost: { time: 60, math: 40 } },
   { id: 'flag', name: 'דגל המפקד', cost: { math: 60, hebrew: 60, english: 60, programming: 60, science: 60 } },
 ];

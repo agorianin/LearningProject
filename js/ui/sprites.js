@@ -11,6 +11,7 @@ export const THEMES = {
   english: { a: '#cbffe1', b: '#2fcf7a', c: '#118046', ground: ['#6b8a42', '#5a7637', '#48602c', '#384c22'], planet: ['#1c6a8c', '#2c9361', '#58b85a', '#b4e07d'] },
   programming: { a: '#ffd5da', b: '#ff4d67', c: '#a81a36', ground: ['#6b3a52', '#593045', '#472538', '#361b2a'], planet: ['#42204f', '#7d2d5c', '#bd4262', '#f58a7c'] },
   science: { a: '#ffffff', b: '#a9d6ff', c: '#5f97d6', ground: ['#a3bad8', '#8ba5c8', '#7490b6', '#5d79a0'], planet: ['#4a63ad', '#7f9fdc', '#b8d2f5', '#f4faff'] },
+  time: { a: '#f3e2ff', b: '#b57bff', c: '#6b35c4', ground: ['#5f5590', '#50477c', '#423a69', '#342e55'], planet: ['#33206b', '#6340b3', '#9c72e0', '#ecd6ff'] },
 };
 
 /** Left halves to whole symmetrical rows. */
@@ -27,6 +28,8 @@ export const MAPS = {
     '....oo....', '...oabo...', '..oaabbo..', '.oaaabbbo.', '.oaaabbco.', '..oaabco..', '...oabo...', '....oo....'],
   gem_science: [
     '.oooooooo.', 'oaaaaabbbo', 'oaaaabbbbo', 'oaaabbbbco', 'oaabbbbcco', 'oabbbbccco', 'obbbbcccco', '.oooooooo.'],
+  gem_time: [
+    'oooooooooo', '.oaaaabbo.', '..oaabbo..', '...oabo...', '...oabo...', '..oabbco..', '.oabbbbco.', 'oooooooooo'],
   star: [
     '.....o.....', '....oyo....', '....oyo....', '.ooooyoooo.', 'oyyyyyyyyyo', '.oyyyyyyyo.', '..oyyyyyo..', '..oyyyyyo..', '.oyyoooyyo.', '.ooo...ooo.'],
   lock: [
@@ -51,6 +54,7 @@ export const MAPS = {
   rocket_copilot: ['ogggo', 'ogvVo', 'orrro'],
   flame: ['ryyyr', '.ryr.', '.ryr.', '..r..'],
   rocket_cannon: ['.oo.', 'oabo', 'oabo', 'oabo', 'oabo', 'obco', '.oo.'],
+  rocket_chrono: ['.bbbbc.', 'bwwwwwc', 'bwwowwc', 'bwwowwc', 'bwwwowc', 'cwwwwwc', '.ccccc.'],
   rocket_booster: ['.ooo.', 'oaabo', 'oabbo', 'oabbo', 'obbco', 'ooooo', '.oco.'],
   dome: [
     '.......oooooo.......', '.....ooVVvvvvoo.....', '...ooVVvvvvvvvvoo...', '..oVVvvvvvvvvvvvvo..', '.oVVvvvvvvvvvvvvvvo.', '.oVvvvvvvvvvvvvvvvo.',
@@ -66,6 +70,9 @@ export const MAPS = {
   telescope: [
     '..........ooo.', '........oowwgo', '......oowwwgo.', '....oowwwwgo..', '..oowwwwggo...', '.ovVwwwgoo....', '.ovvwgoo......', '..oooodo......', '.....ogdo.....',
     '....ogoodo....', '...ogo..odo...', '..ooo....ooo..'],
+  clocktower: [
+    '.....oo.....', '....orro....', '...orrrRo...', '..orrrrrRo..', '.orrrrrrRRo.', 'oooooooooooo', '.oggwwwwddo.', '.ogwwowwwdo.', '.ogwwowwwdo.',
+    '.ogwwooowdo.', '.ogwwwwwwdo.', '.oggwwwwddo.', '.ogggggdddo.', '.ogggoogddo.', '.ogggoogddo.', '.ogggoogddo.', 'oooooooooooo'],
   flag: [
     'oo........', 'orrrroo...', 'orryyrrroo', 'orryyrrRRo', 'orrrrrRRRo', 'orroorRRoo', 'ooo..ooo..', 'og........', 'og........', 'og........', 'og........', 'oggo......', 'oooo......'],
   gear: ['...oo...', '.ooggoo.', '.oggggo.', 'oggoogdo', 'oggoogdo', '.oggddo.', '.ooddoo.', '...oo...'],
@@ -137,6 +144,7 @@ export function rocket(parts = {}, { flame = false, className } = {}) {
   paint(ctx, MAPS.rocket, BASE, 4, 7);
   if (level('science')) paint(ctx, MAPS.rocket_nose, paletteFor('science'), 4, 7);
   if (level('programming')) paint(ctx, MAPS.rocket_copilot, BASE, 10, 15);
+  if (level('time')) paint(ctx, MAPS.rocket_chrono, paletteFor('time'), 9, 21);
   if (level('math')) paint(ctx, MAPS.rocket_engine, paletteFor('math'), 8, 28);
   if (flame) paint(ctx, MAPS.flame, BASE, 10, 32);
   return canvas;

@@ -47,6 +47,10 @@ body[data-theme='science'] {
   --sky: linear-gradient(#26366c 0 22%, #3b5491 0 44%, #5f80b8 0 66%, #93b3dc 0);
   --ground: #4a6288; --ore: #a9d6ff;
 }
+body[data-theme='time'] {
+  --sky: linear-gradient(#22194f 0 22%, #3a2b7c 0 44%, #5f47a6 0 66%, #957bd0 0);
+  --ground: #342e55; --ore: #b57bff;
+}
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -183,14 +187,15 @@ kbd {
 .galaxy-title { color: #fff; font-size: 2.7rem; text-align: center; padding-block: 1.3rem 0; }
 .planets { position: relative; flex: 1; inline-size: min(100%, 165vh); margin-inline: auto; min-block-size: 30rem; }
 .planet-spot { position: absolute; transform: translate(50%, 0); }
-.spot-1 { right: 11%; top: 34%; }
-.spot-2 { right: 30%; top: 3%; }
-.spot-3 { right: 50%; top: 42%; }
-.spot-4 { right: 70%; top: 3%; }
-.spot-5 { right: 89%; top: 34%; }
+.spot-1 { right: 10%; top: 30%; }
+.spot-2 { right: 29%; top: 2%; }
+.spot-3 { right: 36%; top: 47%; }
+.spot-4 { right: 64%; top: 47%; }
+.spot-5 { right: 71%; top: 2%; }
+.spot-6 { right: 90%; top: 30%; }
 .planet-link { display: flex; flex-direction: column; align-items: center; color: #fff; text-decoration: none; padding: .4rem; }
-.planet-link .px-planet { inline-size: 12.5rem; transition: transform .25s; }
-.spot-2 .px-planet, .spot-4 .px-planet { inline-size: 10.5rem; }
+.planet-link .px-planet { inline-size: 11.5rem; transition: transform .25s; }
+.spot-2 .px-planet, .spot-5 .px-planet { inline-size: 10.5rem; }
 .planet-link:hover .px-planet { transform: scale(1.07); }
 .planet-name { font: 700 2.2rem/1 var(--display); margin-block-start: .7rem; }
 .planet-stars { display: flex; align-items: center; gap: .4rem; font-size: 1.05rem; color: #d5dcf0; margin-block-start: .3rem; }
@@ -332,7 +337,43 @@ kbd {
 .figure-fraction { display: flex; border: .25rem solid var(--ink); background: var(--ink); gap: .25rem; inline-size: min(26rem, 100%); block-size: 4rem; }
 .figure-fraction span { flex: 1; background: #fff; }
 .figure-fraction .is-filled { background: var(--orange); }
-.figure-program, .mission { display: flex; flex-wrap: wrap; align-items: start; gap: 1.6rem; }
+.clocks { display: flex; flex-wrap: wrap; gap: 1.2rem 2.5rem; }
+.clock-item { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: .6rem 1.8rem; }
+.clock-label { flex-basis: 100%; text-align: center; font: 700 1.6rem/1 var(--display); }
+.clock { inline-size: 14rem; block-size: 14rem; display: block; user-select: none; }
+.clock-dial { fill: #fff; stroke: var(--ink); stroke-width: 9; }
+.clock-tick { stroke: #8b90a5; stroke-width: 2; }
+.clock-tick.is-five { stroke: var(--ink); stroke-width: 5; }
+.clock-number { font: 700 22px var(--body); fill: var(--ink); stroke: #fff; stroke-width: 6; stroke-linejoin: round; paint-order: stroke; pointer-events: none; }
+.clock-ring { font: 700 17px var(--body); fill: #1c62c4; }
+.clock-hour { fill: var(--orange-2); stroke: #fff; stroke-width: 1.5; }
+.clock-minute { fill: #1c62c4; stroke: #fff; stroke-width: 1.5; }
+.clock-pin { fill: var(--ink); }
+.digital { background: #17233c; padding: 1.2rem 1.4rem; box-shadow: 0 0 0 .3rem var(--ink), inset 0 0 0 .3rem #33405f; }
+.digital svg { block-size: 4.4rem; display: block; fill: #7dffb0; shape-rendering: crispEdges; }
+.clock-set { display: flex; flex-wrap: wrap; align-items: center; gap: 1.2rem 2.4rem; }
+.clock-set:focus-visible { outline: none; }
+.clock-set:focus-visible .clock { outline: .25rem solid var(--orange); outline-offset: .3rem; }
+.clock-set .clock { inline-size: 18rem; block-size: 18rem; cursor: grab; touch-action: none; }
+.clock-set .clock:active { cursor: grabbing; }
+.is-locked .clock-set .clock { cursor: default; }
+.clock-buttons { display: grid; grid-template-columns: auto auto auto; align-items: center; gap: .8rem 1rem; }
+.clock-buttons strong { font: 700 1.7rem/1 var(--display); }
+.clock-buttons .is-hour { color: #b8430b; }
+.clock-buttons .is-minute { color: #1c62c4; }
+.clock-buttons .editor-note { grid-column: 1 / -1; margin: 0; }
+.answer-clock { display: inline-block; vertical-align: middle; }
+.answer-clock .clock { inline-size: 8rem; block-size: 8rem; }
+.calendars { display: flex; flex-wrap: wrap; gap: 1.2rem 1.8rem; }
+.calendar { border-collapse: collapse; background: #fff; box-shadow: 0 0 0 .25rem var(--ink); font-size: 1.15rem; line-height: 1.2; }
+.calendar caption { font: 700 1.6rem/1 var(--display); background: #6b35c4; color: #fff; padding: .4rem 0 .55rem; box-shadow: 0 0 0 .25rem var(--ink); }
+.calendar th { background: var(--paper-2); padding: .3rem 0; }
+.calendar th, .calendar td { inline-size: 2.9rem; text-align: center; }
+.calendar td { position: relative; block-size: 2.3rem; padding: 0; border: .06rem solid #d5d8e3; }
+.calendar td:last-child { background: #f3ecff; }
+.calendar .is-marked, .calendar .is-marked:last-child { background: #ffe08a; font-weight: 700; line-height: 1; box-shadow: inset 0 0 0 .18rem var(--orange-2); }
+.calendar-text { display: block; font-size: 1rem; }
+.figure-program, .robot-task { display: flex; flex-wrap: wrap; align-items: start; gap: 1.6rem; }
 .letters { display: flex; flex-wrap: wrap; gap: 1.2rem; }
 .letter {
   font-family: var(--latin); color: var(--text); background: #fff; border: 0; cursor: pointer;
@@ -424,6 +465,10 @@ kbd {
 .review .cell-label { font-size: 1.3rem; }
 .review .figure-emoji { font-size: 2.2rem; }
 .review .code { font-size: 1.1rem; }
+.review .clock { inline-size: 7rem; block-size: 7rem; }
+.review .digital svg { block-size: 2.4rem; }
+.review .calendar { font-size: .85rem; }
+.review .calendar td { block-size: 1.6rem; inline-size: 2.1rem; }
 
 /* ---- Hangar ---- */
 
@@ -433,15 +478,16 @@ kbd {
 .hangar-rocket { position: absolute; inset-block-end: 8.2rem; inset-inline: 0; display: grid; place-items: center; }
 .hangar-rocket .px { block-size: min(24rem, 50vh); }
 .hangar-rocket::after { content: ''; inline-size: 12rem; block-size: 3.4rem; margin-block-end: -3.4rem; background: repeating-linear-gradient(90deg, #ffd045 0 1rem, var(--ink) 0 2rem) top / 100% 1rem no-repeat, linear-gradient(90deg, #0000 25%, #33405f 0 75%, #0000 0); }
-.hangar-base { position: absolute; z-index: 1; inset-inline: .8rem; inset-block-end: 2.2rem; display: flex; justify-content: center; align-items: end; gap: .8rem; }
+.hangar-base { position: absolute; z-index: 1; inset-inline: .6rem; inset-block-end: 2.2rem; display: flex; justify-content: center; align-items: end; gap: min(.8rem, 1.6cqi); }
 .building .px { block-size: auto; }
-/* all six fit in one row, however narrow the scene */
-.building .px-dome { inline-size: min(8rem, 19cqi); }
-.building .px-greenhouse { inline-size: min(7.2rem, 17cqi); }
-.building .px-tower { inline-size: min(4rem, 9.5cqi); }
-.building .px-rover { inline-size: min(5.6rem, 13cqi); }
-.building .px-telescope { inline-size: min(5.6rem, 13cqi); }
-.building .px-flag { inline-size: min(4rem, 9.5cqi); }
+/* all of them fit in one row, however narrow the scene */
+.building .px-dome { inline-size: min(8rem, 17cqi); }
+.building .px-greenhouse { inline-size: min(7.2rem, 15cqi); }
+.building .px-tower { inline-size: min(4rem, 8.5cqi); }
+.building .px-rover { inline-size: min(5.6rem, 12cqi); }
+.building .px-telescope { inline-size: min(5.6rem, 12cqi); }
+.building .px-clocktower { inline-size: min(4.8rem, 10cqi); }
+.building .px-flag { inline-size: min(4rem, 8.5cqi); }
 .is-new { animation: pop .45s; }
 .shop { display: grid; gap: .9rem; margin-block-start: 1rem; }
 .shop-panel h1 { font-size: 2.6rem; }

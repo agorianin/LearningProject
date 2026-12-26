@@ -1,0 +1,272 @@
+{
+  "id": "time-06",
+  "subject": "time",
+  "world": 2,
+  "order": 6,
+  "title": "כמה זמן עבר?",
+  "topics": ["elapsed-time", "end-time", "start-time", "crossing-the-hour"],
+  "difficulty": 4,
+  "goal": "לחשב כמה זמן עבר בין שתי שעות, מתי משהו ייגמר ומתי הוא התחיל",
+  "cards": [
+    {
+      "title": "באותה שעה",
+      "text": "אם שתי השעות מתחילות באותו מספר, מחסרים רק את הדקות.",
+      "example": "מ-`4:10` עד `4:35`: `35 - 10 = 25` דקות",
+      "figure": { "kind": "clock", "times": ["4:10", "4:35"], "labels": ["התחלה", "סוף"] }
+    },
+    {
+      "title": "קפיצה לשעה השלמה",
+      "text": "אם עברנו לשעה חדשה, קופצים קודם לשעה השלמה, ואחר כך ממשיכים. בסוף מחברים את שתי הקפיצות.",
+      "example": "מ-`7:40` עד `8:15`: 20 דקות עד `8:00`, ועוד 15. ביחד 35.",
+      "figure": { "kind": "clock", "times": ["7:40", "8:15"], "labels": ["התחלה", "סוף"] }
+    },
+    {
+      "title": "מתי זה ייגמר?",
+      "text": "מוסיפים את הזמן לשעת ההתחלה. גם כאן עוצרים בדרך בשעה השלמה.",
+      "example": "`4:50` ועוד 25 דקות: 10 דקות עד `5:00`, ונשארו עוד 15. מגיעים ל-`5:15`."
+    },
+    {
+      "title": "מתי זה התחיל?",
+      "text": "לפעמים יודעים מתי משהו נגמר וכמה זמן הוא נמשך. אז הולכים **אחורה**.",
+      "example": "השיעור נגמר ב-`10:00` ונמשך 45 דקות. הוא התחיל ב-`9:15`."
+    },
+    {
+      "title": "שעות וגם דקות",
+      "text": "אם עבר יותר משעה, סופרים קודם שעות שלמות, ורק אחר כך את הדקות שנשארו.",
+      "example": "מ-`3:10` עד `5:30`: שעתיים עד `5:10`, ועוד 20 דקות."
+    }
+  ],
+  "guided": [
+    {
+      "type": "math",
+      "prompt": "כמה דקות עברו מההתחלה ועד הסוף?",
+      "figure": { "kind": "clock", "times": ["{t:clock}", "{u:clock}"], "labels": ["התחלה", "סוף"] },
+      "vars": [{ "name": "h", "min": 1, "max": 11 }, { "name": "a", "values": [5, 10, 15, 20] }, { "name": "b", "values": [30, 35, 40, 50] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "u", "expr": "h * 60 + b" }, { "name": "r", "expr": "b - a" }],
+      "answer": "b - a",
+      "hint": "קרא את הדקות בשני השעונים. מה ההפרש ביניהן?",
+      "explain": "`{b} - {a} = {r}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה דקות עוברות מ-`{t:clock}` עד `{u:clock}`?",
+      "vars": [{ "name": "h", "min": 1, "max": 11 }, { "name": "a", "values": [40, 45, 50] }, { "name": "b", "values": [5, 10, 15, 20] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60 + 60" }, { "name": "u", "expr": "v + b" }, { "name": "x", "expr": "60 - a" }, { "name": "r", "expr": "x + b" }],
+      "answer": "r",
+      "hint": "קודם קפוץ ל-`{v:clock}`, ואז המשך.",
+      "explain": "{x} דקות עד `{v:clock}`, ועוד {b}: `{x} + {b} = {r}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "עכשיו `{t:clock}`. מה תהיה השעה בעוד {n} דקות?",
+      "vars": [{ "name": "h", "min": 1, "max": 10 }, { "name": "a", "values": [40, 45, 50] }, { "name": "n", "values": [25, 30, 35] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60 + 60" }, { "name": "x", "expr": "60 - a" }, { "name": "y", "expr": "n - x" }, { "name": "u", "expr": "t + n" }],
+      "where": ["y > 0"],
+      "answer": "u",
+      "hint": "כמה דקות חסרות עד `{v:clock}`? השתמש בהן קודם.",
+      "explain": "{x} דקות עד `{v:clock}`, ועוד {y}: `{u:clock}`"
+    }
+  ],
+  "practice": [
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "עכשיו `{t:clock}`. מה תהיה השעה בעוד {n} דקות?",
+      "vars": [{ "name": "h", "min": 1, "max": 12 }, { "name": "a", "values": [5, 10, 15, 20, 25] }, { "name": "n", "values": [10, 15, 20, 25, 30] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "s", "expr": "a + n" }, { "name": "u", "expr": "t + n" }],
+      "answer": "u",
+      "hint": "השעה לא משתנה. הוסף רק את הדקות.",
+      "explain": "`{a} + {n} = {s}`, ולכן `{u:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "עכשיו `{t:clock}`. מה תהיה השעה בעוד {k} שעות?",
+      "vars": [{ "name": "h", "min": 1, "max": 8 }, { "name": "a", "values": [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55] }, { "name": "k", "min": 2, "max": 4 }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "s", "expr": "h + k" }, { "name": "u", "expr": "t + k * 60" }],
+      "answer": "u",
+      "hint": "הדקות לא משתנות. הוסף רק את השעות.",
+      "explain": "`{h} + {k} = {s}`, והדקות נשארות: `{u:clock}`"
+    },
+    {
+      "type": "math",
+      "prompt": "השיעור התחיל ב-`{t:clock}` ונגמר ב-`{u:clock}`. כמה דקות הוא נמשך?",
+      "vars": [{ "name": "h", "min": 8, "max": 11 }, { "name": "a", "values": [5, 10, 15] }, { "name": "b", "values": [35, 40, 45, 50] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "u", "expr": "h * 60 + b" }, { "name": "r", "expr": "b - a" }],
+      "answer": "r",
+      "hint": "השעה זהה, ולכן מספיק לחסר את הדקות.",
+      "explain": "`{b} - {a} = {r}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "עכשיו `{t:clock}`. מה הייתה השעה לפני {n} דקות?",
+      "vars": [{ "name": "h", "min": 1, "max": 12 }, { "name": "a", "values": [40, 45, 50, 55] }, { "name": "n", "values": [10, 15, 20, 25] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "s", "expr": "a - n" }, { "name": "u", "expr": "t - n" }],
+      "answer": "u",
+      "hint": "השעה לא משתנה. הורד רק את הדקות.",
+      "explain": "`{a} - {n} = {s}`, ולכן `{u:clock}`."
+    },
+    {
+      "type": "math",
+      "prompt": "יצאת מהבית ב-`{t:clock}` והגעת לבית הספר ב-`{u:clock}`. כמה דקות הלכת?",
+      "vars": [{ "name": "h", "min": 7, "max": 7 }, { "name": "a", "values": [40, 45, 50, 55] }, { "name": "b", "values": [5, 10] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60 + 60" }, { "name": "u", "expr": "v + b" }, { "name": "x", "expr": "60 - a" }, { "name": "r", "expr": "x + b" }],
+      "answer": "r",
+      "hint": "קודם קפוץ ל-`{v:clock}`, ואז המשך.",
+      "explain": "{x} דקות עד `{v:clock}`, ועוד {b}: `{x} + {b} = {r}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה זמן עבר בין שני השעונים? כתוב בדקות.",
+      "figure": { "kind": "clock", "times": ["{t:clock}", "{u:clock}"], "labels": ["התחלה", "סוף"] },
+      "vars": [{ "name": "h", "min": 1, "max": 10 }, { "name": "a", "values": [35, 40, 45, 50] }, { "name": "b", "values": [5, 10, 15] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60 + 60" }, { "name": "u", "expr": "v + b" }, { "name": "x", "expr": "60 - a" }, { "name": "r", "expr": "x + b" }],
+      "answer": "r",
+      "hint": "המחוג הקצר עבר מספר. קפוץ קודם לשעה השלמה.",
+      "explain": "{x} דקות עד `{v:clock}`, ועוד {b}: `{x} + {b} = {r}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "העוגה נכנסה לתנור ב-`{t:clock}`, ונאפית {n} דקות. מתי מוציאים אותה?",
+      "vars": [{ "name": "h", "min": 3, "max": 6 }, { "name": "a", "values": [30, 35, 40, 50] }, { "name": "n", "values": [35, 40, 45] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60 + 60" }, { "name": "x", "expr": "60 - a" }, { "name": "y", "expr": "n - x" }, { "name": "u", "expr": "t + n" }],
+      "where": ["y > 0"],
+      "answer": "u",
+      "hint": "עצור בדרך ב-`{v:clock}`. כמה דקות נשארו אחר כך?",
+      "explain": "{x} דקות עד `{v:clock}`, ועוד {y}: `{u:clock}`"
+    },
+    {
+      "type": "math",
+      "prompt": "הטיול התחיל ב-`{t:clock}` ונגמר ב-`{u:clock}`. כמה שעות הוא נמשך?",
+      "vars": [{ "name": "h", "min": 8, "max": 10 }, { "name": "k", "min": 13, "max": 16 }, { "name": "a", "values": [0, 15, 30] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "u", "expr": "k * 60 + a" }, { "name": "n", "expr": "k - h" }],
+      "answer": "k - h",
+      "hint": "הדקות זהות, ולכן מספיק לחשב את ההפרש בין השעות.",
+      "explain": "`{k} - {h} = {n}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "הסרטון נגמר ב-`{t:clock}`, והוא נמשך {n} דקות. מתי הוא התחיל?",
+      "vars": [{ "name": "h", "min": 2, "max": 11 }, { "name": "a", "values": [5, 10] }, { "name": "n", "values": [15, 20, 25, 30] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60" }, { "name": "y", "expr": "n - a" }, { "name": "u", "expr": "t - n" }],
+      "answer": "u",
+      "hint": "לך אחורה: קודם עד `{v:clock}`, ואז עוד קצת.",
+      "explain": "{a} דקות אחורה עד `{v:clock}`, ועוד {y} אחורה: `{u:clock}`"
+    },
+    {
+      "type": "math",
+      "prompt": "הסרט התחיל ב-`{t:clock}` ונגמר ב-`{u:clock}`. כמה **דקות** הוא נמשך?",
+      "vars": [{ "name": "h", "min": 3, "max": 7 }, { "name": "a", "values": [5, 10, 15] }, { "name": "b", "values": [20, 25, 30, 40] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "t + 60" }, { "name": "u", "expr": "h * 60 + 60 + b" }, { "name": "r", "expr": "b - a" }, { "name": "s", "expr": "60 + r" }],
+      "answer": "60 + r",
+      "hint": "שעה שלמה היא 60 דקות. כמה דקות יש אחריה?",
+      "explain": "שעה עד `{v:clock}`, ועוד {r} דקות: `60 + {r} = {s}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "האימון מתחיל ב-`{t:clock}` ונמשך שעה ועוד {n} דקות. מתי הוא נגמר?",
+      "vars": [{ "name": "h", "min": 3, "max": 7 }, { "name": "a", "values": [0, 10, 15, 20] }, { "name": "n", "values": [10, 15, 20, 30] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "t + 60" }, { "name": "u", "expr": "v + n" }],
+      "answer": "u",
+      "hint": "קודם הוסף שעה, ואחר כך את הדקות.",
+      "explain": "שעה אחרי: `{v:clock}`. ועוד {n} דקות: `{u:clock}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "ההצגה מתחילה ב-`{t:clock}`. צריך להגיע {n} דקות **לפני**. מתי צריך להגיע?",
+      "vars": [{ "name": "h", "min": 4, "max": 8 }, { "name": "a", "values": [5, 10] }, { "name": "n", "values": [20, 25, 30] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60" }, { "name": "y", "expr": "n - a" }, { "name": "u", "expr": "t - n" }],
+      "answer": "u",
+      "hint": "לך אחורה, ועצור בדרך ב-`{v:clock}`.",
+      "explain": "{a} דקות אחורה עד `{v:clock}`, ועוד {y} אחורה: `{u:clock}`"
+    },
+    {
+      "type": "math",
+      "prompt": "מ-`{t:clock}` עד `{u:clock}`. כמה דקות עברו?",
+      "vars": [{ "name": "h", "min": 1, "max": 9 }, { "name": "a", "values": [40, 45, 50] }, { "name": "b", "values": [5, 10, 15] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "t + 60" }, { "name": "u", "expr": "h * 60 + 120 + b" }, { "name": "r", "expr": "60 - a + b" }, { "name": "s", "expr": "60 + r" }],
+      "answer": "60 + r",
+      "hint": "קודם שעה שלמה, עד `{v:clock}`. עכשיו קפוץ הלאה, דרך השעה השלמה.",
+      "explain": "שעה היא 60 דקות, ועוד {r}: `60 + {r} = {s}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "set": true,
+      "prompt": "עכשיו `{t:clock}`. כוון את השעון לשעה שתהיה בעוד {n} דקות.",
+      "vars": [{ "name": "h", "min": 1, "max": 10 }, { "name": "a", "values": [35, 40, 45, 50, 55] }, { "name": "n", "values": [30, 35, 40] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60 + 60" }, { "name": "x", "expr": "60 - a" }, { "name": "y", "expr": "n - x" }, { "name": "u", "expr": "t + n" }],
+      "where": ["y > 0"],
+      "answer": "u",
+      "hint": "קודם חשב: כמה דקות יש עד `{v:clock}`, וכמה נשארות אחר כך?",
+      "explain": "{x} דקות עד `{v:clock}`, ועוד {y}: `{u:clock}`"
+    }
+  ],
+  "exam": [
+    {
+      "type": "math",
+      "prompt": "ההפסקה התחילה ב-`{t:clock}` ונגמרה ב-`{u:clock}`. כמה דקות היא נמשכה?",
+      "vars": [{ "name": "h", "min": 9, "max": 11 }, { "name": "a", "values": [45, 50, 55] }, { "name": "b", "values": [5, 10] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60 + 60" }, { "name": "u", "expr": "v + b" }, { "name": "x", "expr": "60 - a" }, { "name": "r", "expr": "x + b" }],
+      "answer": "r",
+      "hint": "עצור בדרך בשעה השלמה.",
+      "explain": "{x} דקות עד `{v:clock}`, ועוד {b}: `{x} + {b} = {r}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "השעון מראה `{t:clock}`. מה הוא יראה אחרי {n} דקות?",
+      "vars": [{ "name": "h", "min": 1, "max": 10 }, { "name": "a", "values": [35, 40, 45] }, { "name": "n", "values": [30, 35, 40] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60 + 60" }, { "name": "x", "expr": "60 - a" }, { "name": "y", "expr": "n - x" }, { "name": "u", "expr": "t + n" }],
+      "where": ["y > 0"],
+      "answer": "u",
+      "hint": "עצור בדרך בשעה השלמה.",
+      "explain": "{x} דקות עד `{v:clock}`, ועוד {y}: `{u:clock}`"
+    },
+    {
+      "type": "math",
+      "prompt": "כמה דקות עברו בין השעון הראשון לשעון השני?",
+      "figure": { "kind": "clock", "times": ["{t:clock}", "{u:clock}"], "labels": ["התחלה", "סוף"] },
+      "vars": [{ "name": "h", "min": 1, "max": 10 }, { "name": "a", "values": [40, 45, 50, 55] }, { "name": "b", "values": [10, 15, 20] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60 + 60" }, { "name": "u", "expr": "v + b" }, { "name": "x", "expr": "60 - a" }, { "name": "r", "expr": "x + b" }],
+      "answer": "r",
+      "hint": "קרא את שני השעונים, ואז קפוץ דרך השעה השלמה.",
+      "explain": "{x} דקות עד `{v:clock}`, ועוד {b}: `{x} + {b} = {r}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "השיעור נגמר ב-`{t:clock}`, והוא נמשך 45 דקות. מתי הוא התחיל?",
+      "vars": [{ "name": "h", "min": 9, "max": 12 }, { "name": "a", "values": [15, 20, 30, 35] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "h * 60" }, { "name": "y", "expr": "45 - a" }, { "name": "u", "expr": "t - 45" }],
+      "answer": "u",
+      "hint": "לך אחורה, ועצור בדרך בשעה השלמה.",
+      "explain": "{a} דקות אחורה עד `{v:clock}`, ועוד {y} אחורה: `{u:clock}`"
+    },
+    {
+      "type": "math",
+      "prompt": "הטיסה יוצאת ב-`{t:clock}` ונוחתת ב-`{u:clock}`. כמה שעות היא נמשכת?",
+      "vars": [{ "name": "h", "min": 10, "max": 12 }, { "name": "k", "min": 15, "max": 19 }, { "name": "a", "values": [10, 20, 40] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "u", "expr": "k * 60 + a" }, { "name": "n", "expr": "k - h" }],
+      "answer": "k - h",
+      "hint": "הדקות זהות, ולכן מחסרים רק את השעות.",
+      "explain": "`{k} - {h} = {n}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "המשחק מתחיל ב-`{t:clock}` ונמשך שעה וחצי. מתי הוא נגמר?",
+      "vars": [{ "name": "h", "min": 2, "max": 8 }, { "name": "a", "values": [0, 5, 10, 15, 20] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + a" }, { "name": "v", "expr": "t + 60" }, { "name": "u", "expr": "t + 90" }],
+      "answer": "u",
+      "hint": "קודם הוסף שעה, ואחר כך עוד 30 דקות.",
+      "explain": "שעה אחרי: `{v:clock}`. ועוד 30 דקות: `{u:clock}`"
+    }
+  ]
+}

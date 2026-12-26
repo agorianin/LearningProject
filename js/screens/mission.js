@@ -41,7 +41,7 @@ export function missionScreen({ store, subjects }, [number]) {
             fuel > 0 && h('a', { class: `btn${better ? '' : ' btn-main'}`, href: `#/flight/${n}` }, 'לטיסה!'),
             h('a', { class: 'btn', href: '#/missions' }, 'למפת המשימות')),
           better && earned[STARS.reached] && earned[STARS.shield] && h('p', { class: 'small' }, 'עד שהחללית תתחזק, טיסה לא תיתן כאן כוכב חדש.'),
-          fuel > 0 && h('p', { class: 'small' }, `יש לך דלק ל${amount(fuel, 'טיסה אחת', 'טיסות')}. טיסה שנותנת כוכב חדש מחזירה את הדלק שלה.`)))),
+          fuel > 0 && h('p', { class: 'small' }, `יש לך דלק ל${fuel > 1 ? '-' : ''}${amount(fuel, 'טיסה אחת', 'טיסות')}. טיסה שנותנת כוכב חדש מחזירה את הדלק שלה.`)))),
     mounted() { document.querySelector('.briefing .btn-main')?.focus({ preventScroll: true }); },
   };
 }

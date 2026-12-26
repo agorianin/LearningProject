@@ -8,7 +8,7 @@ import { KEY } from '../js/storage/local-backend.js';
 import { PARTS, PART_COST } from '../js/upgrades.js';
 import { subjects as realSubjects } from '../tools/content.mjs';
 
-const IDS = ['math', 'hebrew', 'english', 'programming', 'science'];
+const IDS = ['math', 'hebrew', 'english', 'programming', 'science', 'time'];
 const catalog = (lessons = 10) => IDS.map((id) => ({
   id, lessons: Array.from({ length: lessons }, (_, i) => ({ id: `${id}-${String(i + 1).padStart(2, '0')}`, order: i + 1 })),
 }));
@@ -18,7 +18,7 @@ const stars = (player, subject, n, count) => subject.lessons.slice(0, count).for
 const grade = (player, id, value) => { (player.exams[id] ??= { attempts: [] }).attempts.push({ grade: value, full: true }); };
 
 test('strength needed: 5 more for every world exam, nothing extra for a final', () => {
-  assert.deepEqual(Array.from({ length: 15 }, (_, i) => M.strengthNeeded(i + 1)), [5, 10, 10, 15, 20, 20, 25, 30, 30, 35, 40, 40, 45, 50, 50]);
+  assert.deepEqual(Array.from({ length: 18 }, (_, i) => M.strengthNeeded(i + 1)), [5, 10, 10, 15, 20, 20, 25, 30, 30, 35, 40, 40, 45, 50, 50, 55, 60, 60]);
 });
 
 test('in any order of exams, the finished lessons are enough for the next level', () => {
@@ -91,7 +91,7 @@ test('lessons to improve: nearly perfect ones first, then open ones, never locke
   player.lessons['math-02'].stars = 1;
   player.lessons['math-03'].stars = 2;
   const ids = M.lessonsToImprove(player, subjects).map(({ lesson }) => lesson.id);
-  assert.deepEqual(ids, ['math-03', 'math-02', 'math-04', 'hebrew-01', 'english-01', 'programming-01', 'science-01']);
+  assert.deepEqual(ids, ['math-03', 'math-02', 'math-04', 'hebrew-01', 'english-01', 'programming-01', 'science-01', 'time-01']);
 });
 
 test('fuel: only new stars in a lesson, and no gain from doing badly first', () => {
@@ -169,7 +169,7 @@ test('never stuck: without fuel there is always a lesson or an exam that gives s
     player.fuel = 0;
     steps++;
   }
-  assert.equal(steps, 50 * 3 + 15);
+  assert.equal(steps, 60 * 3 + 18);
   assert.equal(M.flightsLeft(player, subjects), 3);
 });
 
@@ -183,7 +183,7 @@ test('a save from version 1 keeps everything, and its parts become level 1', asy
   assert.deepEqual(p1.parts, { math: 1, hebrew: 1, science: 1 });
   assert.deepEqual([p1.fuel, p1.missions, settings.sound, parent.pin], [4, {}, false, '1234']);
   // math has a 3-star lesson, the other two do not yet
-  assert.deepEqual(M.activeParts(p1, subjects), { math: 1, hebrew: 0, english: 0, programming: 0, science: 0 });
+  assert.deepEqual(M.activeParts(p1, subjects), { math: 1, hebrew: 0, english: 0, programming: 0, science: 0, time: 0 });
 });
 
 test('the old save is copied before the new format is written, and only once', async () => {

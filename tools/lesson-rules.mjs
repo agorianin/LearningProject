@@ -4,6 +4,7 @@ import { normalize } from '../js/engine/answers.js';
 import { LESSONS_PER_WORLD } from '../js/engine/progress.js';
 import { answerText, check, instantiate, withPassages } from '../js/engine/questions.js';
 import { findCell, parseProgram, simulate, solve } from '../js/engine/robot.js';
+import { daysIn, inRange, parseClock, parseDate } from '../js/engine/time.js';
 import { schemaErrors } from './schema-check.mjs';
 
 const schema = JSON.parse(readFileSync(new URL('../schema/lesson.schema.json', import.meta.url), 'utf8'));
@@ -13,7 +14,7 @@ const SAMPLES = 150;
 function textErrors(text) {
   if ((text.match(/`/g) ?? []).length % 2) return ['unbalanced backticks'];
   if ((text.match(/\*\*/g) ?? []).length % 2) return ['unbalanced **'];
-  const outside = text.replace(/`[^`]*`/g, ' ').replace(/\{[a-z]\}/g, '1');
+  const outside = text.replace(/`[^`]*`/g, ' ').replace(/\{[a-z](:\w+)?\}/g, '1');
   const errors = [];
   if (/[A-Za-z]/.test(outside)) errors.push('Latin letters outside backticks');
   if (/\d\s*[-+×=<>*/]\s*[\d?]|\d\s+:\s+\d/.test(outside)) errors.push('math outside backticks');
@@ -37,6 +38,18 @@ function figureErrors(figure, question) {
     const [parts, filled] = [Number(figure.parts), Number(figure.filled)];
     return Number.isInteger(parts) && Number.isInteger(filled) && parts >= 1 && parts <= 12 && filled >= 0 && filled <= parts ? [] : ['fraction figure needs up to 12 parts'];
   }
+  if (figure.kind === 'clock') {
+    if (figure.labels && figure.labels.length !== figure.times.length) return ['clock figure needs a label for every clock'];
+    return figure.times.filter((t) => parseClock(t) === null).map((t) => `clock figure: "${t}" is not a time`);
+  }
+  if (figure.kind === 'calendar') {
+    const [from, to] = [Number(figure.month), Number(figure.month) + (figure.months ?? 1) - 1];
+    if (!Number.isInteger(from) || from < 1 || to > 12) return ['calendar figure needs months from 1 to 12'];
+    return (figure.marks ?? []).filter(({ date }) => {
+      const d = parseDate(date);
+      return !d || d.day > daysIn(d.month) || d.month < from || d.month > to;
+    }).map(({ date }) => `calendar figure: "${date}" is not on the page`);
+  }
   if (figure.kind !== 'program') return [];
   const errors = [];
   if (!figure.grid && !figure.code) return ['program figure needs a grid, code, or both'];
@@ -54,7 +67,18 @@ function figureErrors(figure, question) {
   return errors;
 }
 
-function mathErrors(source) {
+/** What is wrong with one computed answer, or nothing. */
+function answerError(q) {
+  if (q.type === 'math') return Number.isInteger(q.answer) && q.answer >= 0 ? null : `answer ${q.answer} is not a whole number (${q.prompt})`;
+  if (!inRange(q.unit, q.answer)) return `answer ${q.answer} is not a ${q.unit} (${q.prompt})`;
+  if ((q.set || q.hours24) && q.unit !== 'clock') return 'set and hours24 are only for clock';
+  if (q.set && q.hours24) return 'hands cannot show 24 hours';
+  if (q.set && (q.answer % 5 || q.answer % 720 === 0)) return 'set needs an answer in steps of 5 minutes, and not 12:00';
+  const words = ` ${q.hint.replace(/[^\d:.\u05d0-\u05ea]+/g, ' ').replace(/[.:]+(?=\s|$)/g, '')} `;
+  return words.includes(` ${answerText(q)} `) ? `the hint gives away the answer (${answerText(q)})` : null;
+}
+
+function computedErrors(source) {
   const names = [...(source.vars ?? []), ...(source.derived ?? [])].map((v) => v.name);
   if (new Set(names).size !== names.length) return ['a variable name is used twice'];
   for (const v of source.vars ?? []) {
@@ -64,10 +88,13 @@ function mathErrors(source) {
   }
   for (let i = 0; i < SAMPLES; i++) {
     const q = instantiate(source);
-    const left = JSON.stringify(q).match(/\{[a-z]\}/);
+    const left = JSON.stringify(q).match(/\{[a-z](:\w+)?\}/);
     if (left) return [`unknown placeholder ${left[0]}`];
-    if (!Number.isInteger(q.answer) || q.answer < 0) return [`answer ${q.answer} is not a whole number (${q.prompt})`];
-    if (check(q, String(q.answer)).status !== 'correct') return ['its own answer is rejected'];
+    const error = answerError(q);
+    if (error) return [error];
+    if (check(q, answerText(q)).status !== 'correct') return ['its own answer is rejected'];
+    const figure = figureErrors(q.figure, q);
+    if (figure.length) return figure;
   }
   return [];
 }
@@ -77,7 +104,7 @@ function questionErrors(q) {
   for (const field of ['prompt', 'hint', 'explain']) {
     errors.push(...textErrors(q[field]).map((e) => `${field}: ${e}`));
   }
-  if (q.type === 'math') return [...errors, ...mathErrors(q), ...figureErrors(instantiate(q).figure, q)];
+  if (q.type === 'math' || q.type === 'time') return [...errors, ...computedErrors(q)];
   if (q.type === 'robot') {
     const problems = gridErrors(q.grid, { goal: true });
     if (problems.length) return [...errors, ...problems];
@@ -105,7 +132,8 @@ function questionErrors(q) {
 
 /** Text that identifies a question, used to find repeats across a whole subject. */
 export const fingerprint = (q) =>
-  normalize([q.prompt, q.sentence, q.say].filter(Boolean).join(' '), { caseSensitive: true }) + JSON.stringify(q.figure ?? q.grid ?? '') + (q.passage?.id ?? '');
+  normalize([q.prompt, q.sentence, q.say].filter(Boolean).join(' '), { caseSensitive: true }) + JSON.stringify(q.figure ?? q.grid ?? '')
+  + (q.passage?.id ?? '') + (q.type === 'time' ? JSON.stringify([q.vars, q.derived, q.set]) : ''); // full hours and quarters may share the words
 
 export function lessonErrors(source, { fileName, seen = new Map() } = {}) {
   const errors = schemaErrors(schema, source);

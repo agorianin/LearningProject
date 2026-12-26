@@ -1,0 +1,254 @@
+{
+  "id": "time-01",
+  "subject": "time",
+  "world": 1,
+  "order": 1,
+  "title": "ימי השבוע",
+  "topics": ["days-of-week", "yesterday-and-tomorrow", "counting-days", "weeks"],
+  "difficulty": 1,
+  "goal": "לדעת את ימי השבוע לפי הסדר, ולחשב איזה יום יהיה ואיזה יום היה",
+  "cards": [
+    {
+      "title": "שבעה ימים",
+      "text": "בשבוע יש **שבעה** ימים. השבוע מתחיל ביום **ראשון** ונגמר ב**שבת**. אחרי שבת מתחיל שבוע חדש.",
+      "example": "ראשון, שני, שלישי, רביעי, חמישי, שישי, שבת"
+    },
+    {
+      "title": "לכל יום יש אות",
+      "text": "בלוח השנה כותבים אותיות במקום שמות. א׳ היא יום ראשון, ב׳ היא יום שני, וכך הלאה עד ו׳. שבת היא ש׳.",
+      "figure": { "kind": "calendar", "month": "5" }
+    },
+    {
+      "title": "אתמול, היום, מחר",
+      "text": "**אתמול** הוא היום שעבר, ו**מחר** הוא היום הבא. **מחרתיים** בא אחרי מחר, ו**שלשום** היה לפני אתמול.",
+      "example": "היום יום שלישי? מחר יום רביעי, ומחרתיים יום חמישי."
+    },
+    {
+      "title": "קפיצה של שבוע",
+      "text": "אחרי 7 ימים חוזרים לאותו יום בשבוע. לכן בקפיצה ארוכה אפשר להוריד 7 ולספור רק את מה שנשאר.",
+      "example": "היום יום שני. בעוד 7 ימים שוב יום שני, ובעוד 8 ימים יום שלישי."
+    }
+  ],
+  "guided": [
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "היום יום {d:weekday}. איזה יום יהיה **מחר**?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }],
+      "derived": [{ "name": "e", "expr": "d + 1" }],
+      "answer": "d + 1",
+      "hint": "מהו היום הבא לפי הסדר? בסוף השבוע חוזרים להתחלה.",
+      "explain": "אחרי יום {d:weekday} בא יום {e:weekday}."
+    },
+    {
+      "type": "math",
+      "prompt": "כמה ימים יש בשבוע?",
+      "answer": "7",
+      "hint": "ספור על האצבעות, מיום ראשון ועד שבת.",
+      "explain": "שבעה ימים: מיום ראשון ועד שבת."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "היום יום {d:weekday}. איזה יום היה **אתמול**?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }],
+      "derived": [{ "name": "e", "expr": "d - 1" }],
+      "answer": "d - 1",
+      "hint": "לך יום אחד אחורה.",
+      "explain": "לפני יום {d:weekday} בא יום {e:weekday}."
+    }
+  ],
+  "practice": [
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "באיזה יום מתחיל השבוע?",
+      "answer": "1",
+      "hint": "בלוח השנה הוא מסומן באות א׳.",
+      "explain": "השבוע מתחיל ביום ראשון."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "מהו היום האחרון בשבוע?",
+      "answer": "7",
+      "hint": "ביום הזה אין בית ספר, והוא בא אחרי יום שישי.",
+      "explain": "שבת היא היום השביעי והאחרון."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "איזה יום בא **אחרי** יום {d:weekday}?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }],
+      "derived": [{ "name": "e", "expr": "d + 1" }],
+      "answer": "d + 1",
+      "hint": "אמור את הימים לפי הסדר, ועצור אחרי היום הזה.",
+      "explain": "הסדר הוא: {d:weekday}, {e:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "איזה יום בא **לפני** יום {d:weekday}?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }],
+      "derived": [{ "name": "e", "expr": "d - 1" }],
+      "answer": "d - 1",
+      "hint": "אמור את הימים לפי הסדר, ועצור לפני היום הזה.",
+      "explain": "הסדר הוא: {e:weekday}, {d:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "בלוח השנה כתוב ד׳. איזה יום זה?",
+      "answer": "4",
+      "hint": "ספור אותיות וימים ביחד: א׳, ב׳, ג׳, ד׳.",
+      "explain": "ד׳ היא האות הרביעית, ולכן זה יום רביעי."
+    },
+    {
+      "type": "fill",
+      "prompt": "השלם את היום החסר",
+      "sentence": "שני, שלישי, רביעי, ___, שישי",
+      "accept": ["חמישי", "יום חמישי"],
+      "hint": "הוא בא מיד אחרי יום רביעי.",
+      "explain": "הסדר הוא: רביעי, חמישי, שישי."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "היום יום {d:weekday}. איזה יום יהיה **מחרתיים**?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }],
+      "derived": [{ "name": "e", "expr": "d + 1" }, { "name": "f", "expr": "d + 2" }],
+      "answer": "d + 2",
+      "hint": "מחרתיים בא אחרי מחר. קפוץ יומיים קדימה.",
+      "explain": "מחר יום {e:weekday}, ומחרתיים יום {f:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "היום יום {d:weekday}. איזה יום היה **שלשום**?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }],
+      "derived": [{ "name": "e", "expr": "d - 1" }, { "name": "f", "expr": "d - 2" }],
+      "answer": "d - 2",
+      "hint": "שלשום היה לפני אתמול. קפוץ יומיים אחורה.",
+      "explain": "אתמול היה יום {e:weekday}, ושלשום היה יום {f:weekday}."
+    },
+    {
+      "type": "math",
+      "prompt": "כמה ימים יש ב-{w} שבועות?",
+      "vars": [{ "name": "w", "min": 2, "max": 6 }],
+      "derived": [{ "name": "n", "expr": "w * 7" }],
+      "answer": "w * 7",
+      "hint": "בכל שבוע יש 7 ימים.",
+      "explain": "`{w} × 7 = {n}`"
+    },
+    {
+      "type": "math",
+      "prompt": "עד הטיול נשארו {n} ימים. כמה שבועות אלה?",
+      "vars": [{ "name": "w", "min": 2, "max": 5 }],
+      "derived": [{ "name": "n", "expr": "w * 7" }],
+      "answer": "w",
+      "hint": "כמה פעמים 7 נכנס ב-{n}?",
+      "explain": "`{n} : 7 = {w}`"
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "היום יום {d:weekday}. איזה יום יהיה בעוד {n} ימים?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }, { "name": "n", "min": 3, "max": 6 }],
+      "derived": [{ "name": "e", "expr": "d + n" }],
+      "answer": "d + n",
+      "hint": "ספור קדימה יום אחרי יום. את היום עצמו לא סופרים.",
+      "explain": "סופרים {n} ימים אחרי יום {d:weekday} ומגיעים ליום {e:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "היום יום {d:weekday}. איזה יום היה לפני {n} ימים?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }, { "name": "n", "min": 3, "max": 6 }],
+      "derived": [{ "name": "e", "expr": "d - n" }],
+      "answer": "d - n",
+      "hint": "ספור אחורה יום אחרי יום. את היום עצמו לא סופרים.",
+      "explain": "סופרים {n} ימים אחורה מיום {d:weekday} ומגיעים ליום {e:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "היום יום {d:weekday}, והמשחק הגדול יהיה בעוד {n} ימים. באיזה יום המשחק?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }, { "name": "n", "min": 9, "max": 13 }],
+      "derived": [{ "name": "r", "expr": "n - 7" }, { "name": "e", "expr": "d + n" }],
+      "answer": "d + n",
+      "hint": "אחרי 7 ימים חוזרים לאותו יום. כמה ימים נשארו לספור?",
+      "explain": "7 ימים מחזירים ליום {d:weekday}. סופרים עוד {r} ומגיעים ליום {e:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "חידה: **מחר** יום {d:weekday}. איזה יום היה **אתמול**?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }],
+      "derived": [{ "name": "e", "expr": "d - 1" }, { "name": "f", "expr": "d - 2" }],
+      "answer": "d - 2",
+      "hint": "קודם מצא איזה יום היום.",
+      "explain": "מחר יום {d:weekday}, לכן היום יום {e:weekday}, ואתמול היה יום {f:weekday}."
+    }
+  ],
+  "exam": [
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "איזה יום נמצא בין יום {a:weekday} ליום {c:weekday}?",
+      "vars": [{ "name": "a", "min": 1, "max": 7 }],
+      "derived": [{ "name": "b", "expr": "a + 1" }, { "name": "c", "expr": "a + 2" }],
+      "answer": "a + 1",
+      "hint": "זה היום שבאמצע.",
+      "explain": "הסדר הוא: {a:weekday}, {b:weekday}, {c:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "אתמול היה חוג כדורגל. היום יום {d:weekday}. באיזה יום היה החוג?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }],
+      "derived": [{ "name": "e", "expr": "d - 1" }],
+      "answer": "d - 1",
+      "hint": "לך יום אחד אחורה.",
+      "explain": "לפני יום {d:weekday} בא יום {e:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "היום יום {d:weekday}, ובעוד {n} ימים יש לך יום הולדת. באיזה יום בשבוע?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }, { "name": "n", "min": 3, "max": 6 }],
+      "derived": [{ "name": "e", "expr": "d + n" }],
+      "answer": "d + n",
+      "hint": "ספור קדימה, ואל תספור את היום עצמו.",
+      "explain": "סופרים {n} ימים אחרי יום {d:weekday} ומגיעים ליום {e:weekday}."
+    },
+    {
+      "type": "math",
+      "prompt": "החופשה נמשכת {w} שבועות ועוד {d} ימים. כמה ימים ביחד?",
+      "vars": [{ "name": "w", "min": 2, "max": 4 }, { "name": "d", "min": 2, "max": 6 }],
+      "derived": [{ "name": "n", "expr": "w * 7 + d" }],
+      "answer": "w * 7 + d",
+      "hint": "קודם הפוך את השבועות לימים.",
+      "explain": "`{w} × 7 + {d} = {n}`"
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "היום יום {d:weekday}. הסרט החדש יוצא בעוד שבוע ועוד יום. באיזה יום?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }],
+      "derived": [{ "name": "e", "expr": "d + 1" }],
+      "answer": "d + 1",
+      "hint": "אחרי שבוע שלם חוזרים לאותו יום.",
+      "explain": "שבוע מחזיר ליום {d:weekday}, ועוד יום אחד הוא יום {e:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "**אתמול** היה יום {d:weekday}. איזה יום יהיה **מחר**?",
+      "vars": [{ "name": "d", "min": 1, "max": 7 }],
+      "derived": [{ "name": "e", "expr": "d + 1" }, { "name": "f", "expr": "d + 2" }],
+      "answer": "d + 2",
+      "hint": "קודם מצא איזה יום היום.",
+      "explain": "היום יום {e:weekday}, ומחר יום {f:weekday}."
+    }
+  ]
+}

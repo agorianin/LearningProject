@@ -76,6 +76,14 @@ export class PracticeSession {
     this.lastWrong = null;
   }
 
+  /** Back to the question before, to be answered again. Only guided questions, which give no points, can do this. */
+  back() {
+    if (!this.guided || this.index === 0) throw new Error('There is no question to go back to');
+    this.index--;
+    this.results.length = this.index;
+    this.#begin();
+  }
+
   get finished() { return this.index >= this.queue.length; }
   get current() { return this.queue[this.index]; }
   get firstTry() { return this.results.slice(0, this.length).filter((r) => r === 'first').length; }

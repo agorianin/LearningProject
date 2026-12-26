@@ -2,6 +2,7 @@
 import { evaluate } from './expr.js';
 import { checkNumber, checkText } from './answers.js';
 import { checkMissing, checkRobot, solve } from './robot.js';
+import { FORMATS, checkTime, settle, timeAnswer } from './time.js';
 
 export const randomInt = (min, max, rng = Math.random) => min + Math.floor(rng() * (max - min + 1));
 
@@ -28,7 +29,10 @@ function pickVars(question, rng) {
 
 function fillIn(value, vars) {
   if (typeof value === 'string') {
-    return value.replace(/\{(\w+)\}/g, (whole, name) => (Object.hasOwn(vars, name) ? String(vars[name]) : whole));
+    return value.replace(/\{(\w+)(?::(\w+))?\}/g, (whole, name, format) => {
+      if (!Object.hasOwn(vars, name) || (format && !Object.hasOwn(FORMATS, format))) return whole;
+      return format ? FORMATS[format](vars[name]) : String(vars[name]);
+    });
   }
   if (Array.isArray(value)) return value.map((v) => fillIn(v, vars));
   if (value && typeof value === 'object') {
@@ -46,19 +50,21 @@ export function withPassages(lesson) {
 
 /** Makes a concrete question: random numbers chosen, placeholders replaced, answer computed. */
 export function instantiate(question, rng = Math.random) {
-  if (question.type !== 'math') {
+  if (question.type !== 'math' && question.type !== 'time') {
     const q = structuredClone(question);
     if (q.type === 'choice') q.options = shuffle(q.options, rng);
     return q;
   }
   const { vars: _v, derived: _d, where: _w, answer, ...rest } = question;
   const vars = pickVars(question, rng);
-  return { ...fillIn(rest, vars), answer: evaluate(answer, vars) };
+  const value = evaluate(answer, vars);
+  return { ...fillIn(rest, vars), answer: question.type === 'time' ? settle(question.unit, value) : value };
 }
 
 export function check(question, raw) {
   switch (question.type) {
     case 'math': return checkNumber(raw, question.answer);
+    case 'time': return checkTime(raw, question);
     case 'robot': return checkRobot(raw, question);
     case 'choice': return { status: raw === question.answer ? 'correct' : 'wrong' };
     case 'listen': return checkText(raw, { ...question, lang: 'en', spelling: 'strict' });
@@ -69,6 +75,7 @@ export function check(question, raw) {
 /** The answer as shown to the player. Robot missions return several lines. */
 export function answerText(question) {
   if (question.type === 'math') return String(question.answer);
+  if (question.type === 'time') return timeAnswer(question);
   if (question.type === 'choice') return question.answer;
   if (question.type === 'robot') return (question.solution ?? solve(question.grid)).join('\n');
   return question.accept[0];

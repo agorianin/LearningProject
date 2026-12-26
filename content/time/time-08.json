@@ -1,0 +1,264 @@
+{
+  "id": "time-08",
+  "subject": "time",
+  "world": 2,
+  "order": 8,
+  "title": "קוראים בלוח שנה",
+  "topics": ["calendar", "dates", "date-notation", "weekday-of-date"],
+  "difficulty": 3,
+  "goal": "למצוא תאריך בלוח השנה, לדעת באיזה יום בשבוע הוא, ולכתוב תאריכים במספרים",
+  "cards": [
+    {
+      "title": "שורות ועמודות",
+      "text": "כל **שורה** בלוח היא שבוע. כל **עמודה** היא יום בשבוע: בצד ימין יום ראשון, ובצד שמאל שבת.",
+      "figure": { "kind": "calendar", "month": "3" }
+    },
+    {
+      "title": "איזה יום בשבוע?",
+      "text": "מצא את המספר בלוח, ואז עלה עם האצבע עד האות שלמעלה. האות היא היום בשבוע.",
+      "example": "12 במאי נמצא מתחת לאות ד׳, ולכן הוא יום רביעי.",
+      "figure": { "kind": "calendar", "month": "5", "marks": [{ "date": "12.5", "text": "🎂" }] }
+    },
+    {
+      "title": "תאריך במספרים",
+      "text": "כותבים קודם את **היום** ואחר כך את **החודש**, עם נקודה ביניהם. לפעמים מוסיפים גם שנה.",
+      "example": "5 במרץ הוא `5.3`, כי מרץ הוא חודש מספר 3. עם שנה: `5.3.2027`"
+    },
+    {
+      "title": "שבוע קדימה",
+      "text": "שורה אחת למטה היא אותו יום בשבוע הבא. לכן בשבוע קדימה מוסיפים 7 לתאריך.",
+      "example": "8 ביוני ועוד שבוע הם 15 ביוני. שניהם יום שלישי.",
+      "figure": { "kind": "calendar", "month": "6", "marks": [{ "date": "8.6" }, { "date": "15.6" }] }
+    }
+  ],
+  "guided": [
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "באיזה יום בשבוע חל {n:day}?",
+      "figure": { "kind": "calendar", "month": "{n:monthof}", "marks": [{ "date": "{n:date}" }] },
+      "vars": [{ "name": "n", "min": 1, "max": 365 }],
+      "derived": [{ "name": "w", "expr": "n + 5" }],
+      "answer": "n + 5",
+      "hint": "מצא את התאריך המסומן, ועלה עד האות שלמעלה.",
+      "explain": "{n:day} נמצא בעמודה של יום {w:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "כתוב במספרים: **{n:day}**",
+      "vars": [{ "name": "n", "min": 1, "max": 365 }],
+      "answer": "n",
+      "hint": "קודם היום, אחר כך נקודה, ואז המספר של החודש.",
+      "explain": "{n:monthname} הוא חודש מספר {n:monthof}, ולכן `{n:date}`."
+    },
+    {
+      "type": "time",
+      "unit": "month",
+      "prompt": "באיזה חודש התאריך `{d}.{m}`?",
+      "vars": [{ "name": "d", "min": 13, "max": 28 }, { "name": "m", "min": 1, "max": 12 }],
+      "answer": "m",
+      "hint": "המספר השני הוא החודש.",
+      "explain": "החודש הוא {m}, כלומר {m:month}."
+    }
+  ],
+  "practice": [
+    {
+      "type": "math",
+      "prompt": "כמה ימים יש בחודש שבלוח?",
+      "figure": { "kind": "calendar", "month": "{m}" },
+      "vars": [{ "name": "m", "values": [4, 6, 9, 11] }],
+      "answer": "30",
+      "hint": "הסתכל על המספר האחרון.",
+      "explain": "היום האחרון בלוח הוא 30."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "התאריך המסומן הוא {n:day}. באיזה יום בשבוע הוא?",
+      "figure": { "kind": "calendar", "month": "{n:monthof}", "marks": [{ "date": "{n:date}" }] },
+      "vars": [{ "name": "n", "min": 1, "max": 365 }],
+      "derived": [{ "name": "w", "expr": "n + 5" }],
+      "answer": "n + 5",
+      "hint": "עלה עם האצבע עד האות שלמעלה.",
+      "explain": "{n:day} נמצא בעמודה של יום {w:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "איך כותבים את {n:day} במספרים?",
+      "vars": [{ "name": "n", "min": 1, "max": 365 }],
+      "answer": "n",
+      "hint": "מה המספר של החודש הזה?",
+      "explain": "{n:monthname} הוא חודש מספר {n:monthof}, ולכן `{n:date}`."
+    },
+    {
+      "type": "time",
+      "unit": "month",
+      "prompt": "יום ההולדת של תום הוא ב-`{d}.{m}`. באיזה חודש זה?",
+      "vars": [{ "name": "d", "min": 13, "max": 28 }, { "name": "m", "min": 1, "max": 12 }],
+      "answer": "m",
+      "hint": "המספר הראשון הוא היום, והמספר השני הוא החודש.",
+      "explain": "חודש מספר {m} הוא {m:month}."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "מצא בלוח את {n:day}. באיזה יום בשבוע הוא?",
+      "figure": { "kind": "calendar", "month": "{n:monthof}" },
+      "vars": [{ "name": "n", "min": 1, "max": 365 }],
+      "derived": [{ "name": "w", "expr": "n + 5" }],
+      "answer": "n + 5",
+      "hint": "חפש את המספר, ואז עלה עד האות.",
+      "explain": "{n:day} נמצא בעמודה של יום {w:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "מה התאריך של משחק הכדורגל?",
+      "figure": { "kind": "calendar", "month": "4", "marks": [{ "date": "6.4", "text": "🎂" }, { "date": "15.4", "text": "⚽" }, { "date": "27.4", "text": "🚀" }] },
+      "answer": "105",
+      "hint": "חפש את הכדור בלוח. קודם היום, אחר כך החודש.",
+      "explain": "הכדור נמצא ב-15 באפריל: `15.4`"
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "באיזה יום בשבוע מתחיל החודש שבלוח?",
+      "figure": { "kind": "calendar", "month": "{n:monthof}" },
+      "vars": [{ "name": "n", "values": [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335] }],
+      "derived": [{ "name": "w", "expr": "n + 5" }],
+      "answer": "n + 5",
+      "hint": "חפש את המספר 1 בשורה הראשונה.",
+      "explain": "המספר 1 נמצא בעמודה של יום {w:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "היום {n:day}. מה יהיה התאריך בעוד **שבוע**?",
+      "figure": { "kind": "calendar", "month": "5", "marks": [{ "date": "{n:date}" }] },
+      "vars": [{ "name": "n", "min": 121, "max": 144 }],
+      "derived": [{ "name": "k", "expr": "n + 7" }],
+      "answer": "n + 7",
+      "hint": "רד שורה אחת בלוח.",
+      "explain": "שבוע הוא 7 ימים: מ-`{n:date}` ל-`{k:date}`."
+    },
+    {
+      "type": "math",
+      "prompt": "כמה פעמים יש **שבת** בחודש שבלוח?",
+      "figure": { "kind": "calendar", "month": "5" },
+      "answer": "5",
+      "hint": "ספור את המספרים בעמודה השמאלית.",
+      "explain": "השבתות הן: 1, 8, 15, 22 ו-29."
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "מה התאריך של יום **שישי הראשון** בחודש שבלוח?",
+      "figure": { "kind": "calendar", "month": "9" },
+      "answer": "246",
+      "hint": "מצא את העמודה של ו׳, וקרא את המספר העליון בה.",
+      "explain": "המספר העליון בעמודה ו׳ הוא 3, והחודש הוא ספטמבר: `3.9`"
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "היום {n:day}. מה היה התאריך לפני שבוע?",
+      "vars": [{ "name": "n", "min": 189, "max": 212 }],
+      "derived": [{ "name": "k", "expr": "n - 7" }],
+      "answer": "n - 7",
+      "hint": "הורד 7 ימים.",
+      "explain": "הולכים 7 ימים אחורה: מ-`{n:date}` ל-`{k:date}`."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "הטיול חל ב-`{n:date}`, ביום {w:weekday}. באיזה יום בשבוע יהיה `{k:date}`?",
+      "vars": [{ "name": "n", "min": 60, "max": 83 }],
+      "derived": [{ "name": "w", "expr": "n + 5" }, { "name": "k", "expr": "n + 7" }],
+      "answer": "n + 5",
+      "hint": "כמה ימים יש בין התאריכים?",
+      "explain": "בין התאריכים יש בדיוק 7 ימים, ולכן זה שוב יום {w:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "היום {n:day}. מה יהיה התאריך **מחרתיים**?",
+      "vars": [{ "name": "n", "min": 335, "max": 363 }],
+      "derived": [{ "name": "j", "expr": "n + 1" }, { "name": "k", "expr": "n + 2" }],
+      "answer": "n + 2",
+      "hint": "מחרתיים בא אחרי מחר.",
+      "explain": "מחר `{j:date}`, ומחרתיים `{k:date}`."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "הפעם בלי לוח! `{n:date}` חל ביום {w:weekday}. באיזה יום בשבוע יהיה `{k:date}`?",
+      "vars": [{ "name": "n", "min": 274, "max": 298 }, { "name": "j", "min": 2, "max": 5 }],
+      "derived": [{ "name": "w", "expr": "n + 5" }, { "name": "k", "expr": "n + j" }, { "name": "x", "expr": "n + 5 + j" }],
+      "answer": "n + 5 + j",
+      "hint": "כמה ימים יש בין התאריכים? ספור אותם קדימה.",
+      "explain": "עוברים {j} ימים מיום {w:weekday}, ומגיעים ליום {x:weekday}."
+    }
+  ],
+  "exam": [
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "כתוב את התאריך {n:day} במספרים.",
+      "vars": [{ "name": "n", "min": 1, "max": 365 }],
+      "answer": "n",
+      "hint": "קודם היום, אחר כך החודש.",
+      "explain": "{n:monthname} הוא חודש מספר {n:monthof}, ולכן `{n:date}`."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "הטיול מסומן באוטובוס. באיזה יום בשבוע הוא?",
+      "figure": { "kind": "calendar", "month": "{n:monthof}", "marks": [{ "date": "{n:date}", "text": "🚌" }] },
+      "vars": [{ "name": "n", "min": 1, "max": 365 }],
+      "derived": [{ "name": "w", "expr": "n + 5" }],
+      "answer": "n + 5",
+      "hint": "מצא את האוטובוס, ועלה עד האות.",
+      "explain": "האוטובוס נמצא בעמודה של יום {w:weekday}."
+    },
+    {
+      "type": "time",
+      "unit": "date",
+      "prompt": "היום `{n:date}`. בעוד שבוע יש מבחן. מה התאריך של המבחן?",
+      "vars": [{ "name": "n", "min": 1, "max": 24 }],
+      "derived": [{ "name": "k", "expr": "n + 7" }],
+      "answer": "n + 7",
+      "hint": "הוסף 7 ימים.",
+      "explain": "מוסיפים 7 ימים: `{k:date}`"
+    },
+    {
+      "type": "time",
+      "unit": "month",
+      "prompt": "על הכרטיס כתוב `{d}.{m}.2027`. באיזה חודש ההופעה?",
+      "vars": [{ "name": "d", "min": 13, "max": 28 }, { "name": "m", "min": 1, "max": 12 }],
+      "answer": "m",
+      "hint": "החודש כתוב באמצע.",
+      "explain": "חודש מספר {m} הוא {m:month}."
+    },
+    {
+      "type": "time",
+      "unit": "weekday",
+      "prompt": "באיזה יום בשבוע מתחיל החודש הזה?",
+      "figure": { "kind": "calendar", "month": "{n:monthof}" },
+      "vars": [{ "name": "n", "values": [1, 32, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335] }],
+      "derived": [{ "name": "w", "expr": "n + 5" }],
+      "answer": "n + 5",
+      "hint": "חפש את המספר 1.",
+      "explain": "המספר 1 נמצא בעמודה של יום {w:weekday}."
+    },
+    {
+      "type": "math",
+      "prompt": "כמה פעמים יש **יום שני** בחודש שבלוח?",
+      "figure": { "kind": "calendar", "month": "6" },
+      "answer": "4",
+      "hint": "ספור את המספרים בעמודה ב׳.",
+      "explain": "ימי שני הם: 7, 14, 21 ו-28."
+    }
+  ]
+}

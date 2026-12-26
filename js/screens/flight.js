@@ -190,7 +190,7 @@ export function flightScreen(ctx, [number]) {
       !kept[STARS.core] && wayForward(store.player, subjects, n),
       count === 3 && following === 'exam' && h('p', {}, 'המשימה הבאה תיפתח אחרי עוד מבחן שתעבור.'),
       count === 3 && n === LEVELS.length && h('p', {}, 'הדלקת את כל המגדלורים באזור הזה! משימות חדשות בדרך.'),
-      h('p', { class: 'small' }, result.fuel ? 'קיבלת כוכב חדש, ולכן הדלק חזר אליך. ' : '', fuel ? `נשאר דלק ל${amount(fuel, 'טיסה אחת', 'טיסות')}.` : NO_FUEL),
+      h('p', { class: 'small' }, result.fuel ? 'קיבלת כוכב חדש, ולכן הדלק חזר אליך. ' : '', fuel ? `נשאר דלק ל${fuel > 1 ? '-' : ''}${amount(fuel, 'טיסה אחת', 'טיסות')}.` : NO_FUEL),
       h('div', { class: 'row actions' }, buttons));
     // a moment later, so that fast shooting does not press it
     setTimeout(() => cover.querySelector('.btn-main')?.focus({ preventScroll: true }), 700);

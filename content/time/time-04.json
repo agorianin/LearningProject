@@ -1,0 +1,269 @@
+{
+  "id": "time-04",
+  "subject": "time",
+  "world": 1,
+  "order": 4,
+  "title": "דקות, רבע ורבע ל...",
+  "topics": ["analog-clock", "minutes-in-fives", "quarter-past", "quarter-to", "single-minutes"],
+  "difficulty": 3,
+  "goal": "לקרוא בשעון מחוגים כל שעה: בקפיצות של 5 דקות, ברבעים ואפילו דקה אחר דקה",
+  "cards": [
+    {
+      "title": "קופצים ב-5",
+      "text": "ממספר למספר עוברות 5 דקות. כדי למצוא את הדקות, כופלים ב-5 את המספר שהמחוג הארוך מראה.",
+      "example": "המחוג הארוך על 4: `4 × 5 = 20`. השעה `2:20`.",
+      "figure": { "kind": "clock", "times": ["2:20"], "ring": true }
+    },
+    {
+      "title": "ורבע",
+      "text": "כשהמחוג הארוך על 3, עברו 15 דקות. אומרים את השעה ומוסיפים **ורבע**.",
+      "example": "השעה `10:15`, עשר ורבע.",
+      "figure": { "kind": "clock", "times": ["10:15"], "ring": true }
+    },
+    {
+      "title": "רבע ל...",
+      "text": "כשהמחוג הארוך על 9, עברו 45 דקות. עד השעה הבאה חסרות 15 דקות, ולכן אומרים **רבע ל**שעה הבאה.",
+      "example": "השעה `7:45`, רבע לשמונה.",
+      "figure": { "kind": "clock", "times": ["7:45"], "ring": true }
+    },
+    {
+      "title": "תמיד שתי ספרות",
+      "text": "את הדקות כותבים תמיד בשתי ספרות. אם עברו פחות מ-10 דקות, כותבים 0 לפני הספרה.",
+      "example": "שש וחמש דקות: `6:05`",
+      "figure": { "kind": "clock", "times": ["6:05"], "face": "both" }
+    },
+    {
+      "title": "דקה אחר דקה",
+      "text": "כל קו קטן הוא דקה אחת. סופרים קודם בקפיצות של 5, ואז מוסיפים את הקווים הקטנים שנשארו.",
+      "example": "`20 + 3 = 23`, ולכן השעה `1:23`.",
+      "figure": { "kind": "clock", "times": ["1:23"] }
+    }
+  ],
+  "guided": [
+    {
+      "type": "math",
+      "prompt": "המחוג הארוך על {n}. כמה דקות עברו?",
+      "vars": [{ "name": "n", "min": 1, "max": 11 }],
+      "derived": [{ "name": "m", "expr": "n * 5" }],
+      "answer": "n * 5",
+      "hint": "ספור בקפיצות של 5, או כפול ב-5.",
+      "explain": "`{n} × 5 = {m}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "מה השעה בשעון?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"], "ring": true },
+      "vars": [{ "name": "h", "min": 1, "max": 12 }, { "name": "m", "values": [10, 15, 20, 25, 30, 35, 40, 45, 50, 55] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + m" }],
+      "answer": "t",
+      "hint": "קודם השעה: איזה מספר המחוג הקצר עבר? אחר כך הדקות, לפי המספרים הכחולים.",
+      "explain": "המחוג הקצר עבר את {h}, והארוך מראה {m} דקות: `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב בספרות: **שלוש ורבע**",
+      "answer": "195",
+      "hint": "רבע שעה היא 15 דקות.",
+      "explain": "שלוש ועוד 15 דקות: `3:15`."
+    }
+  ],
+  "practice": [
+    {
+      "type": "math",
+      "prompt": "כמה דקות עוברות כשהמחוג הארוך זז ממספר אחד למספר הבא?",
+      "answer": "5",
+      "hint": "ב-12 קפיצות כאלה עוברות 60 דקות.",
+      "explain": "`60 : 12 = 5`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "קרא את השעון. מה השעה?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"], "ring": true },
+      "vars": [{ "name": "h", "min": 1, "max": 12 }],
+      "derived": [{ "name": "t", "expr": "h * 60 + 15" }],
+      "answer": "t",
+      "hint": "המחוג הארוך על 3. כמה דקות אלה?",
+      "explain": "השעה {h} ועוד 15 דקות: `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "קרא את השעון. מה השעה?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"], "ring": true },
+      "vars": [{ "name": "h", "min": 1, "max": 12 }, { "name": "m", "values": [10, 20, 25] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + m" }],
+      "answer": "t",
+      "hint": "את הדקות קרא במספרים הכחולים שמסביב.",
+      "explain": "המחוג הקצר עבר את {h}, והארוך מראה {m} דקות: `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב בספרות: **שמונה ורבע**",
+      "answer": "495",
+      "hint": "רבע שעה היא 15 דקות.",
+      "explain": "שמונה ועוד 15 דקות: `8:15`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "set": true,
+      "prompt": "כוון את השעון לשעה `{t:clock}`.",
+      "vars": [{ "name": "h", "min": 1, "max": 11 }],
+      "derived": [{ "name": "t", "expr": "h * 60 + 15" }],
+      "answer": "t",
+      "hint": "15 דקות: המחוג הארוך על 3.",
+      "explain": "המחוג הארוך על 3, והקצר קצת אחרי {h}."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "קרא את השעון. מה השעה?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 12 }, { "name": "m", "values": [35, 40, 50, 55] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + m" }],
+      "answer": "t",
+      "hint": "כפול ב-5 את המספר שהמחוג הארוך מראה. המחוג הקצר עוד לא הגיע למספר הבא.",
+      "explain": "המחוג הקצר עבר את {h}, והארוך מראה {m} דקות: `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב בספרות: **רבע לחמש**",
+      "answer": "285",
+      "hint": "חסרות 15 דקות לשעה 5. איזו שעה כבר עברה?",
+      "explain": "רבע לחמש: 4 שעות ו-45 דקות, `4:45`."
+    },
+    {
+      "type": "math",
+      "prompt": "עכשיו `{t:clock}`. על איזה מספר נמצא המחוג הארוך?",
+      "vars": [{ "name": "h", "min": 1, "max": 12 }, { "name": "n", "min": 1, "max": 11 }],
+      "derived": [{ "name": "m", "expr": "n * 5" }, { "name": "t", "expr": "h * 60 + m" }],
+      "answer": "n",
+      "hint": "כמה פעמים 5 נכנס ב-{m}?",
+      "explain": "`{m} : 5 = {n}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "set": true,
+      "prompt": "כוון את השעון לשעה `{t:clock}`.",
+      "vars": [{ "name": "h", "min": 1, "max": 11 }, { "name": "n", "min": 7, "max": 11 }],
+      "derived": [{ "name": "t", "expr": "h * 60 + n * 5" }, { "name": "k", "expr": "h + 1" }],
+      "answer": "t",
+      "hint": "קודם הזז את המחוג הארוך ל-{n}, ואז בדוק את השעה.",
+      "explain": "המחוג הארוך על {n}, והקצר בין {h} ל-{k}."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב בספרות: **שש וחמש דקות**",
+      "answer": "365",
+      "hint": "את הדקות כותבים תמיד בשתי ספרות.",
+      "explain": "כותבים 0 לפני ה-5: `6:05`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב בספרות: **עשרה לתשע**",
+      "answer": "530",
+      "hint": "עד השעה 9 חסרות עוד 10 דקות. איזו שעה כבר עברה?",
+      "explain": "השעה 8 ועוד 50 דקות: `8:50`."
+    },
+    {
+      "type": "math",
+      "prompt": "השעה `{t:clock}`. כמה דקות חסרות עד השעה השלמה הבאה?",
+      "vars": [{ "name": "h", "min": 1, "max": 11 }, { "name": "m", "values": [35, 40, 45, 50, 55] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + m" }, { "name": "r", "expr": "60 - m" }],
+      "answer": "60 - m",
+      "hint": "בשעה יש 60 דקות, וכבר עברו {m}.",
+      "explain": "`60 - {m} = {r}`"
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "קרא גם את הקווים הקטנים. מה השעה בדיוק?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 12 }, { "name": "m", "min": 6, "max": 54 }],
+      "derived": [{ "name": "t", "expr": "h * 60 + m" }],
+      "where": ["m % 5 != 0"],
+      "answer": "t",
+      "hint": "ספור בקפיצות של 5 עד המספר האחרון, ואז הוסף קו אחרי קו.",
+      "explain": "המחוג הקצר עבר את {h}, והארוך מראה {m} דקות: `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "השעון הזה **מאחר** ב-5 דקות. מה השעה האמיתית?",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 11 }, { "name": "m", "values": [10, 15, 20, 25, 30, 35, 40, 45, 50] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + m" }, { "name": "u", "expr": "t + 5" }],
+      "answer": "t + 5",
+      "hint": "שעון שמאחר מראה שעה מוקדמת מדי. הוסף 5 דקות.",
+      "explain": "השעון מראה `{t:clock}`, ולכן השעה האמיתית `{u:clock}`."
+    }
+  ],
+  "exam": [
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב את השעה שבשעון.",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 12 }, { "name": "m", "values": [15, 45] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + m" }],
+      "answer": "t",
+      "hint": "המחוג הארוך על 3 או על 9?",
+      "explain": "המחוג הקצר עבר את {h}, והארוך מראה {m} דקות: `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב את השעה שבשעון.",
+      "figure": { "kind": "clock", "times": ["{t:clock}"] },
+      "vars": [{ "name": "h", "min": 1, "max": 12 }, { "name": "m", "values": [5, 10, 20, 25, 35, 40, 50, 55] }],
+      "derived": [{ "name": "t", "expr": "h * 60 + m" }],
+      "answer": "t",
+      "hint": "כפול ב-5 את המספר שהמחוג הארוך מראה.",
+      "explain": "המחוג הקצר עבר את {h}, והארוך מראה {m} דקות: `{t:clock}`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב בספרות: **רבע לעשר**",
+      "answer": "585",
+      "hint": "השעה 10 עוד לא הגיעה.",
+      "explain": "רבע לעשר: 9 שעות ו-45 דקות, `9:45`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "prompt": "כתוב בספרות: **שבע ועשרים**",
+      "answer": "440",
+      "hint": "קודם השעה, אחר כך הדקות.",
+      "explain": "שבע ועוד 20 דקות: `7:20`."
+    },
+    {
+      "type": "time",
+      "unit": "clock",
+      "set": true,
+      "prompt": "האוטובוס יוצא ב-`{t:clock}`. כוון את השעון.",
+      "vars": [{ "name": "h", "min": 1, "max": 11 }, { "name": "n", "min": 2, "max": 10 }],
+      "derived": [{ "name": "m", "expr": "n * 5" }, { "name": "t", "expr": "h * 60 + m" }],
+      "answer": "t",
+      "hint": "לאיזה מספר מגיע המחוג הארוך אחרי {m} דקות?",
+      "explain": "המחוג הארוך על {n}, והקצר אחרי {h}."
+    },
+    {
+      "type": "math",
+      "prompt": "המחוג הארוך זז מ-{a} עד {b}. כמה דקות עברו?",
+      "vars": [{ "name": "a", "min": 1, "max": 5 }, { "name": "b", "min": 7, "max": 11 }],
+      "derived": [{ "name": "k", "expr": "b - a" }, { "name": "n", "expr": "k * 5" }],
+      "answer": "(b - a) * 5",
+      "hint": "ספור כמה קפיצות של 5 יש בדרך.",
+      "explain": "`{k} × 5 = {n}`"
+    }
+  ]
+}

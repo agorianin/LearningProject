@@ -25,6 +25,7 @@ export function shipStats(parts, extraShield = 0) {
     speed: Math.min(200, 105 + 6 * level('math')),
     side: level('hebrew') ? power * (0.1 + 0.1 * level('hebrew')) : 0,
     pull: Math.min(170, 24 + 10 * level('english')),
+    pace: 1 - 0.02 * level('time'), // everything that is not the player's moves at this pace
     helperEvery: level('programming') ? Math.max(0.4, 2.5 - 0.19 * level('programming')) : Infinity,
   };
 }
@@ -195,18 +196,22 @@ export class Flight {
     return best;
   }
 
+  /** The step of time for foes. A space clock makes it shorter. */
+  get #slowTick() { return TICK * this.stats.pace; }
+
   #moveFoes() {
     const { ship } = this;
+    const tick = this.#slowTick;
     for (const f of this.foes) {
-      f.age += TICK;
+      f.age += tick;
       f.hurt = Math.max(0, f.hurt - TICK);
       if (f === this.boss) { this.#moveBoss(f); continue; }
       if (f.kind === 'gunship') { this.#moveGunship(f); continue; }
-      f.y += f.vy * TICK;
+      f.y += f.vy * tick;
       if (f.kind === 'scout') f.x = f.x0 + Math.sin(f.age * 1.7) * f.swing;
-      else if (f.kind === 'mine') f.x += Math.sign(ship.x - f.x) * 11 * TICK;
+      else if (f.kind === 'mine') f.x += Math.sign(ship.x - f.x) * 11 * tick;
       else {
-        f.x += f.vx * TICK;
+        f.x += f.vx * tick;
         if (f.x < f.r || f.x > W - f.r) f.vx = Math.abs(f.vx) * (f.x < f.r ? 1 : -1);
       }
     }
@@ -214,11 +219,12 @@ export class Flight {
   }
 
   #moveGunship(f) {
-    if (f.age > 15) f.y -= f.vy * TICK;
-    else if (f.y < f.stay) f.y += f.vy * TICK;
+    const tick = this.#slowTick;
+    if (f.age > 15) f.y -= f.vy * tick;
+    else if (f.y < f.stay) f.y += f.vy * tick;
     else {
-      f.x = Math.min(W - 16, Math.max(16, f.x + Math.sin(f.age * 0.9 + f.seed) * 26 * TICK));
-      f.wait -= TICK;
+      f.x = Math.min(W - 16, Math.max(16, f.x + Math.sin(f.age * 0.9 + f.seed) * 26 * tick));
+      f.wait -= tick;
       if (f.wait <= 0) { f.wait = 2.4; this.#aim(f, 78); }
     }
   }
@@ -229,7 +235,7 @@ export class Flight {
     if (f.y < 46) { f.y += f.vy * TICK; return; }
     const angry = f.hp < f.full / 2;
     f.x = W / 2 + Math.sin(f.age * (angry ? 0.65 : 0.45)) * 85;
-    f.wait -= TICK;
+    f.wait -= this.#slowTick;
     if (f.wait > 0) return;
     f.turn = ((f.turn ?? -1) + 1) % 4;
     f.wait = angry ? 1.5 : 1.9;
@@ -256,10 +262,10 @@ export class Flight {
   }
 
   #moveShots() {
-    const fly = (s) => { s.x += s.vx * TICK; s.y += s.vy * TICK; };
+    const fly = (tick) => (s) => { s.x += s.vx * tick; s.y += s.vy * tick; };
     const inside = (s) => s.x > -8 && s.x < W + 8 && s.y > -8 && s.y < H + 8;
-    this.shots.forEach(fly);
-    this.bolts.forEach(fly);
+    this.shots.forEach(fly(TICK));
+    this.bolts.forEach(fly(this.#slowTick));
     this.shots = this.shots.filter(inside);
     this.bolts = this.bolts.filter(inside);
   }

@@ -19,7 +19,7 @@ export function welcomeScreen(ctx) {
       h('div', { class: 'welcome-sky', 'aria-hidden': 'true' }, planet('english'), sprite('astronaut')),
       h('form', { class: 'panel', onsubmit: submit },
         h('h1', {}, 'ברוך הבא לצוות החלל!'),
-        h('p', {}, 'חמישה כוכבים מחכים לך. בכל כוכב לומדים, חופרים עפרות ובונים איתן חללית ובסיס.'),
+        h('p', {}, 'שישה כוכבים מחכים לך. בכל כוכב לומדים, חופרים עפרות ובונים איתן חללית ובסיס.'),
         h('label', { class: 'prompt' }, 'איך לקרוא לך?', input),
         error,
         h('button', { class: 'btn btn-main', type: 'submit' }, 'להמריא'))),

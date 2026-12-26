@@ -30,6 +30,7 @@ test('each part improves the ship at every level', () => {
       assert.ok(shipStats({ [part]: n })[stat] > shipStats({ [part]: n - 1 })[stat], `${part} ${n}`);
     }
     assert.ok(shipStats({ programming: n }).helperEvery < shipStats({ programming: n - 1 }).helperEvery);
+    assert.ok(shipStats({ time: n }).pace < shipStats({ time: n - 1 }).pace);
     assert.ok(shipStats({ english: n }).power > shipStats({ english: n - 1 }).power, 'strength adds firepower');
   }
   assert.ok(shipStats({ science: 10 }).shield > shipStats({ english: 10 }).shield);
